@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicle of the Earlier Past: Mastering the Past Perfect Simple</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ivory: {
+              50: '#FAF8F5',
+              100: '#F5F1EA',
+              200: '#EAE2D6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Warm ivory light theme with subtle sunlit editorial accents */
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(217, 119, 6, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 88% 25%, rgba(79, 70, 229, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(5, 150, 105, 0.04) 0%, transparent 50%);
+    }
+    .surface-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+    }
+    .archive-card {
+      background: linear-gradient(160deg, #FFFFFF 0%, #FBF9F4 100%);
+      border: 1px solid #E5DEC9;
+      box-shadow: 0 10px 30px -5px rgba(120, 90, 40, 0.07);
+    }
+    .tile-active {
+      box-shadow: 0 0 0 2px #D97706, 0 6px 16px -3px rgba(217, 119, 6, 0.25);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200/70 selection:text-slate-900">
+
+  <!-- Sticky Top Navigation & Progress Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Main Title & Attribution -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-100 border border-amber-300/70 text-amber-700">
+              <!-- Chronometer SVG -->
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2.5 2.5" stroke-linecap="round" />
+                <path d="M9.5 2h5M12 2v3M18.5 5.5l1.5-1.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+              Chronicle of the Earlier Past: Mastering the Past Perfect Simple
+            </h1>
+          </div>
+          <p class="text-sm text-slate-500 mt-1 pl-10">Designed by Babak Alaee</p>
+        </div>
+
+        <!-- Phase Quick Nav & Audio Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <nav aria-label="Lesson Phases" class="hidden md:flex items-center gap-1 bg-ivory-100 p-1 rounded-xl border border-slate-200">
+            <a href="#phase-1" data-nav="phase-1" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-800 bg-white shadow-xs transition">
+              1. Exposure
+            </a>
+            <a href="#phase-2" data-nav="phase-2" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+              2. Deconstruct
+            </a>
+            <a href="#phase-3" data-nav="phase-3" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+              3. Case Files (10)
+            </a>
+          </nav>
+
+          <!-- Audio Mute/Unmute Button -->
+          <button id="audio-toggle-btn" type="button" aria-label="Toggle sound effects"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 transition cursor-pointer shadow-2xs">
+            <span id="audio-icon-on">
+              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-linecap="round" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span id="audio-icon-off" class="hidden">
+              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round" />
+                <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span id="audio-label" class="hidden sm:inline">Sound On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Progress Bar -->
+      <div class="mt-3 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-200/80 rounded-full overflow-hidden p-0.5">
+          <div id="global-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-500 via-indigo-500 to-emerald-500 transition-all duration-500 ease-out"></div>
+        </div>
+        <span id="global-progress-text" class="text-xs font-mono text-slate-500 whitespace-nowrap">0 / 16 checkpoints</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- =================================================================== -->
+    <!-- PHASE 1: EXPOSURE — "THE CASE OF THE VANISHED MANUSCRIPT"           -->
+    <!-- =================================================================== -->
+    <section id="phase-1" class="scroll-mt-28 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-3 py-1 rounded-full">
+            Phase 01 · Exposure &amp; Context
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
+            The Case of the Vanished Manuscript
+          </h2>
+        </div>
+        <div class="text-xs text-slate-600 bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
+          Read the investigator’s report—notice how <span class="text-amber-700 font-semibold">earlier actions</span> anchor the timeline.
+        </div>
+      </div>
+
+      <!-- Narrative Card (Light Sunlit Archive Aesthetic) -->
+      <article class="archive-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+        <!-- Header Stamp & Archive Illustration -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-amber-900/10">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 border border-amber-300/70 text-amber-800 flex items-center justify-center shrink-0">
+              <!-- Sunlit Library Archive & Magnifying Glass SVG -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <circle cx="11.5" cy="14.5" r="2.5" />
+                <path d="M13.5 16.5L16 19" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-mono uppercase tracking-widest text-amber-800 font-semibold">Archive Dossier #409 · Sunlit Reading Room</p>
+              <h3 class="font-serif text-xl font-bold text-slate-900">Inspector Clara Vance’s Morning Notes</h3>
+            </div>
+          </div>
+          <span class="self-start sm:self-center font-mono text-xs px-3 py-1 rounded-lg bg-ivory-100 text-slate-700 border border-slate-200">
+            08:15 AM · Heritage Library
+          </span>
+        </div>
+
+        <!-- Story Body with Interactive Highlight Toggle -->
+        <div class="flex items-center justify-end mb-4">
+          <button id="toggle-story-highlights" type="button"
+            class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-xl bg-amber-600 text-white hover:bg-amber-700 transition cursor-pointer shadow-xs">
+            <span>🔍</span>
+            <span id="highlight-btn-label">Highlight Past Perfect Verbs</span>
+          </button>
+        </div>
+
+        <div id="story-text" class="space-y-4 text-slate-700 leading-relaxed text-base sm:text-[17px]">
+          <p>
+            When Inspector Clara Vance entered the sunlit east gallery at 8:15 AM, the tall oak shutters stood wide open, and the 15th-century Kepler manuscript <span class="pp-clue transition-all duration-300 rounded px-1">had vanished</span> from its glass display case. The library archivist, Julian, stood beside the oak desk looking pale. By the time Clara arrived, he <span class="pp-clue transition-all duration-300 rounded px-1">had already called</span> the museum director twice, yet nobody <span class="pp-clue transition-all duration-300 rounded px-1">had answered</span>.
+          </p>
+          <p>
+            Clara inspected the velvet cushion inside the display case. Someone <span class="pp-clue transition-all duration-300 rounded px-1">had left</span> the brass lock completely undamaged, which showed that the thief <span class="pp-clue transition-all duration-300 rounded px-1">had used</span> a spare key. Julian admitted he <span class="pp-clue transition-all duration-300 rounded px-1">hadn't noticed</span> anything unusual when he locked the wing at 6:00 PM because the heavy curtains <span class="pp-clue transition-all duration-300 rounded px-1">had already closed</span> automatically for the evening.
+          </p>
+          <p>
+            "I didn't suspect any of our visiting scholars," Julian explained quietly, "because I <span class="pp-clue transition-all duration-300 rounded px-1">had never seen</span> a security breach here in fifteen years." However, when Clara reviewed the digital entry log, she discovered that an unscheduled visitor <span class="pp-clue transition-all duration-300 rounded px-1">had entered</span> the archive twenty minutes before Julian locked the main doors.
+          </p>
+        </div>
+
+        <!-- Mini Visual Sequence Strip inside Story -->
+        <div class="mt-7 pt-5 border-t border-amber-900/10">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Reconstructed Sequence of Events:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200/80">
+              <span class="font-mono font-bold text-amber-800 block mb-1">1. EARLIER PAST (Before 8:15 AM)</span>
+              <span class="text-slate-700">Visitor entered &amp; manuscript taken (<em class="font-medium text-amber-900">had entered / had vanished</em>)</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-indigo-50/90 border border-indigo-200/80">
+              <span class="font-mono font-bold text-indigo-800 block mb-1">2. ANCHOR POINT (8:15 AM)</span>
+              <span class="text-slate-700">Inspector Clara Vance inspects gallery (<em class="font-medium text-indigo-900">entered / discovered</em>)</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200/80">
+              <span class="font-mono font-bold text-emerald-800 block mb-1">3. TIMELINE CONNECTION</span>
+              <span class="text-slate-700">Past Perfect links an earlier completed action to a later past moment.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 Interactive Context & Timeline Comprehension Questions -->
+      <div class="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-slate-900">Timeline Interrogation (4 Quick Checks)</h3>
+            <p class="text-sm text-slate-600">Identify which event happened earlier versus later in the narrative.</p>
+          </div>
+          <span id="exposure-score-badge" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-ivory-100 text-slate-700 border border-slate-200 font-semibold">
+            0 / 4 Solved
+          </span>
+        </div>
+
+        <div id="exposure-questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHASE 2: INTERACTIVE EXPLANATIONS — "DECONSTRUCTING THE TIMELINE"   -->
+    <!-- =================================================================== -->
+    <section id="phase-2" class="scroll-mt-28 space-y-8">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-100 border border-indigo-200 px-3 py-1 rounded-full">
+          Phase 02 · Interactive Mechanics
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
+          Deconstructing the Timeline
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1">
+          Explore how the Past Perfect organizes two past moments by marking the "past before the past."
+        </p>
+      </div>
+
+      <!-- 2A. Interactive Chronology Timeline Visualizer -->
+      <div class="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-slate-900">1. Interactive Chronology Timeline Visualizer</h3>
+            <p class="text-sm text-slate-600">Select a connector tab below to see how two past actions align on the timeline.</p>
+          </div>
+          <div id="connector-pills" class="flex flex-wrap gap-2">
+            <!-- Buttons rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Visual Timeline Box -->
+        <div class="relative bg-ivory-50 border border-slate-200 rounded-2xl p-5 sm:p-7 overflow-hidden">
+          <div class="relative py-4">
+            <div class="hidden sm:block absolute left-8 right-8 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-amber-400 via-indigo-400 to-emerald-400 rounded-full opacity-75"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 relative z-10">
+              <!-- Node 1: Earlier Past (Past Perfect) -->
+              <div class="p-4 rounded-xl bg-white border-2 border-amber-400 shadow-xs">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Action 1 · Earlier Past</span>
+                  <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                </div>
+                <p class="font-mono text-xs text-amber-700 font-medium mb-1">Past Perfect Simple</p>
+                <p id="tl-action1-text" class="text-sm font-semibold text-slate-900">the thief had already escaped.</p>
+              </div>
+
+              <!-- Node 2: Later Past (Past Simple) -->
+              <div class="p-4 rounded-xl bg-white border-2 border-indigo-400 shadow-xs">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">Action 2 · Later Past</span>
+                  <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+                </div>
+                <p class="font-mono text-xs text-indigo-700 font-medium mb-1">Past Simple (Anchor)</p>
+                <p id="tl-action2-text" class="text-sm font-semibold text-slate-900">By the time the curator arrived,</p>
+              </div>
+
+              <!-- Node 3: Present Moment -->
+              <div class="p-4 rounded-xl bg-white/80 border border-emerald-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Perspective · Now</span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <p class="font-mono text-xs text-emerald-700 font-medium mb-1">Point of Narration</p>
+                <p class="text-xs text-slate-600">Looking back at how Action 1 finished before Action 2 took place.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Combined Sentence & Nuance Box -->
+          <div class="mt-3 p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono uppercase text-slate-500 block mb-1">Combined Chronicle Sentence:</span>
+              <p id="tl-full-sentence" class="font-serif text-lg sm:text-xl text-slate-900">
+                "By the time the curator arrived, the thief <span class="text-amber-700 underline decoration-amber-400 underline-offset-4">had already escaped</span>."
+              </p>
+            </div>
+            <div id="tl-nuance-note" class="sm:max-w-xs text-xs text-slate-700 bg-ivory-100 p-3 rounded-xl border border-slate-200">
+              <strong>By the time / Before</strong> sets a past deadline; the Past Perfect shows the action was complete before that moment.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. Sentence Anatomy Explorer, Meaning-Shift Switcher & Flip Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Column: Sentence Anatomy Explorer + Meaning-Shift Switcher -->
+        <div class="surface-card rounded-2xl p-6 space-y-6">
+          <div class="space-y-4">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-slate-900">2. Interactive Sentence Anatomy Explorer</h3>
+              <p class="text-sm text-slate-600">Click each colored segment below to inspect its grammatical role.</p>
+            </div>
+
+            <!-- Interactive Sentence Chips -->
+            <div class="p-5 rounded-xl bg-ivory-50 border border-slate-200 space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-medium leading-loose">
+                <button type="button" data-anatomy="subject" class="anatomy-chip px-2.5 py-1 rounded-lg bg-slate-200/80 border border-slate-300 text-slate-800 hover:bg-slate-300/80 transition cursor-pointer font-mono text-sm">
+                  The archivist
+                </button>
+                <button type="button" data-anatomy="aux" class="anatomy-chip px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 hover:bg-amber-200/80 transition cursor-pointer font-mono text-sm">
+                  hadn't
+                </button>
+                <button type="button" data-anatomy="participle" class="anatomy-chip px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 hover:bg-emerald-200/80 transition cursor-pointer font-mono text-sm">
+                  locked
+                </button>
+                <span class="text-slate-700">the cabinet</span>
+                <button type="button" data-anatomy="anchor" class="anatomy-chip px-2.5 py-1 rounded-lg bg-indigo-100 border border-indigo-300 text-indigo-900 hover:bg-indigo-200/80 transition cursor-pointer font-mono text-sm">
+                  before the guests left.
+                </button>
+              </div>
+
+              <!-- Anatomy Inspector Readout -->
+              <div id="anatomy-detail-box" class="p-4 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 min-h-[112px] flex flex-col justify-center">
+                <span class="text-xs font-mono uppercase text-amber-700 font-semibold mb-1">Auxiliary: had / hadn't ('d)</span>
+                <p>The auxiliary <strong>had</strong> (negative <strong>hadn't</strong>) stays identical for every subject (<em>I, you, she, they</em>). Adverbs like <em>already, just,</em> and <em>never</em> sit directly between <strong>had</strong> and the past participle.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meaning-Shift Switcher -->
+          <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-indigo-800">3. Meaning-Shift Switcher</span>
+              <button id="toggle-contrast-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer shadow-2xs">
+                Switch Verb Tense
+              </button>
+            </div>
+            <p id="contrast-sentence" class="font-serif text-base sm:text-lg text-slate-900">
+              "When I arrived at the station, the train <span class="text-amber-700 font-bold">had left</span>."
+            </p>
+            <div id="contrast-timeline-visual" class="flex items-center gap-2 text-xs font-mono bg-white p-2.5 rounded-lg border border-indigo-200/70 text-slate-700">
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">1st: Train departed</span>
+              <span>→</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-semibold">2nd: I arrived</span>
+            </div>
+            <p id="contrast-meaning" class="text-xs text-slate-700">
+              <strong>Meaning:</strong> You missed the train. It departed <em>before</em> you reached the platform.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Common Pitfalls vs. Mastery Flip Cards -->
+        <div class="surface-card rounded-2xl p-6 space-y-5">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-slate-900">4. Common Pitfalls vs. Mastery</h3>
+            <p class="text-sm text-slate-600">Tap any card button to flip between a common error and its corrected form.</p>
+          </div>
+
+          <div id="pitfall-cards-container" class="space-y-3.5">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHASE 3: PRACTICE EXERCISES — "THE 10 CASE FILES"                   -->
+    <!-- =================================================================== -->
+    <section id="phase-3" class="scroll-mt-28 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full">
+            Phase 03 · Active Investigation
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
+            Case Files: 10 Interactive Practice Challenges
+          </h2>
+          <p class="text-slate-600 text-sm mt-1">
+            Apply the Past Perfect Simple across gap-fills, drag-and-drop sequence matching, sentence unscrambling, and sentence synthesis.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="practice-counter" class="text-xs font-mono font-semibold px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-amber-800 shadow-2xs">
+            0 / 10 Completed
+          </span>
+          <button id="reset-all-btn" type="button" class="text-xs font-medium px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition cursor-pointer shadow-2xs">
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- Exercises 1-3: Contextual Gap-Fill -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 text-amber-800 text-xs font-mono font-semibold uppercase tracking-wider">
+          <span>Part I · Contextual Gap-Fill (Affirmative Irregular, Negative &amp; Question Forms)</span>
+        </div>
+        <div id="gapfill-container" class="grid grid-cols-1 gap-5"></div>
+      </div>
+
+      <!-- Exercises 4-6: Drag-and-Drop / Tap-to-Place -->
+      <div class="space-y-4 pt-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-indigo-700 text-xs font-mono font-semibold uppercase tracking-wider">
+            Part II · Clause Ordering &amp; Earlier vs. Later Matching (Drag or Tap to Place)
+          </span>
+          <span class="text-xs text-slate-500">Tip: Tap a phrase chip and then tap a target slot on touchscreens or desktop!</span>
+        </div>
+        <div id="dnd-container" class="grid grid-cols-1 gap-5"></div>
+      </div>
+
+      <!-- Exercises 7-8: Sentence Unscrambling -->
+      <div class="space-y-4 pt-4">
+        <div class="text-emerald-800 text-xs font-mono font-semibold uppercase tracking-wider">
+          Part III · Sentence Unscrambling (Tap Word Tiles in Order)
+        </div>
+        <div id="unscramble-container" class="grid grid-cols-1 gap-5"></div>
+      </div>
+
+      <!-- Exercises 9-10: Sentence Synthesis / Rewriting -->
+      <div class="space-y-4 pt-4">
+        <div class="text-amber-800 text-xs font-mono font-semibold uppercase tracking-wider">
+          Part IV · Sentence Synthesis (Combine Two Past Events into One Cohesive Sentence)
+        </div>
+        <div id="transform-container" class="grid grid-cols-1 gap-5"></div>
+      </div>
+
+      <!-- Final Summary Banner (Revealed once all 10 are checked/completed) -->
+      <div id="final-summary-banner" class="hidden archive-card rounded-2xl p-6 sm:p-8 border-2 border-amber-400">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <span class="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold">
+              Investigation Concluded
+            </span>
+            <h3 class="font-serif text-2xl font-bold text-slate-900" id="summary-headline">
+              Case Dossier Complete!
+            </h3>
+            <p class="text-slate-700 text-sm max-w-2xl" id="summary-message">
+              You have completed all 10 timeline challenges. Review any highlighted red items above if you wish to refine your accuracy, or reset to practice again.
+            </p>
+            <div class="pt-2">
+              <button id="banner-reset-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition cursor-pointer shadow-xs">
+                Reset Practice Exercises
+              </button>
+            </div>
+          </div>
+          <div class="shrink-0 bg-white border border-amber-200 text-slate-900 px-6 py-4 rounded-2xl text-center shadow-sm">
+            <span class="block text-xs font-mono uppercase text-slate-500">Resolved Cases</span>
+            <span id="summary-tally" class="font-serif text-3xl font-bold text-amber-700">10 / 10</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 mt-16 py-8 text-center text-xs text-slate-500 bg-white/60">
+    <p>Chronicle of the Earlier Past: Mastering the Past Perfect Simple</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT MODULE (STATE, WEB AUDIO & VALIDATION)             -->
+  <!-- ===================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      // ===================================================================
+      // 1. WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO FILES)
+      // ===================================================================
+      let audioCtx = null;
+      let isMuted = false;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playFeedbackSound(isCorrect) {
+        if (isMuted) return;
+        ensureAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+
+        if (isCorrect) {
+          // Pleasant two-note chime (C5 -> E5)
+          const freqs = [523.25, 659.25];
+          freqs.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.13, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.42);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.45);
+          });
+        } else {
+          // Soft low buzz
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.24);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      }
+
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      audioToggleBtn.addEventListener('click', () => {
+        ensureAudioContext();
+        isMuted = !isMuted;
+        document.getElementById('audio-icon-on').classList.toggle('hidden', isMuted);
+        document.getElementById('audio-icon-off').classList.toggle('hidden', !isMuted);
+        document.getElementById('audio-label').textContent = isMuted ? 'Muted' : 'Sound On';
+      });
+
+      // ===================================================================
+      // 2. PROGRESS TRACKING STATE (16 CHECKPOINTS TOTAL)
+      // ===================================================================
+      const state = {
+        exposureSolved: new Set(),
+        timelineExplored: false,
+        pitfallsExplored: false,
+        exercisesSolved: new Map(), // id -> boolean
+      };
+
+      function updateGlobalProgress() {
+        const totalCheckpoints = 16; // 4 exposure + 2 explanation interactions + 10 exercises
+        let completed = state.exposureSolved.size;
+        if (state.timelineExplored) completed += 1;
+        if (state.pitfallsExplored) completed += 1;
+        state.exercisesSolved.forEach((isRight) => {
+          if (isRight) completed += 1;
+        });
+
+        const pct = Math.min(100, Math.round((completed / totalCheckpoints) * 100));
+        document.getElementById('global-progress-bar').style.width = `${pct}%`;
+        document.getElementById('global-progress-text').textContent = `${completed} / ${totalCheckpoints} checkpoints`;
+
+        let solvedCount = 0;
+        state.exercisesSolved.forEach((v) => { if (v) solvedCount++; });
+        document.getElementById('practice-counter').textContent = `${solvedCount} / 10 Completed`;
+
+        const banner = document.getElementById('final-summary-banner');
+        if (state.exercisesSolved.size === 10) {
+          banner.classList.remove('hidden');
+          document.getElementById('summary-tally').textContent = `${solvedCount} / 10`;
+          document.getElementById('summary-headline').textContent =
+            solvedCount === 10
+              ? 'Flawless Chronology — Case Closed!'
+              : 'Investigation Concluded — Review Your Clues';
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      // ===================================================================
+      // 3. PHASE 1: EXPOSURE STORY & 4 COMPREHENSION QUESTIONS
+      // ===================================================================
+      let highlightsVisible = false;
+      const highlightBtn = document.getElementById('toggle-story-highlights');
+      highlightBtn.addEventListener('click', () => {
+        highlightsVisible = !highlightsVisible;
+        const clues = document.querySelectorAll('.pp-clue');
+        clues.forEach((el) => {
+          if (highlightsVisible) {
+            el.classList.add('bg-amber-200/80', 'text-amber-950', 'font-semibold', 'ring-1', 'ring-amber-400');
+          } else {
+            el.classList.remove('bg-amber-200/80', 'text-amber-950', 'font-semibold', 'ring-1', 'ring-amber-400');
+          }
+        });
+        document.getElementById('highlight-btn-label').textContent = highlightsVisible
+          ? 'Hide Past Perfect Verbs'
+          : 'Highlight Past Perfect Verbs';
+      });
+
+      const exposureQuestions = [
+        {
+          id: 'exp-1',
+          prompt: 'Which event happened FIRST in the story?',
+          quote: '"By the time Clara arrived, he had already called the museum director twice."',
+          options: [
+            'Julian called the museum director twice.',
+            'Inspector Clara Vance arrived at the sunlit east gallery.',
+            'Both events happened at the exact same moment.'
+          ],
+          correctIdx: 0,
+          explanation: '"Had already called" (Past Perfect) shows Julian’s phone calls happened before Clara’s arrival (Past Simple).'
+        },
+        {
+          id: 'exp-2',
+          prompt: 'Why did Julian fail to notice anything unusual at 6:00 PM?',
+          quote: '"...he hadn\'t noticed anything unusual when he locked the wing at 6:00 PM because the heavy curtains had already closed..."',
+          options: [
+            'He left the building early at noon.',
+            'The curtains had closed earlier, blocking his view of the gallery.',
+            'Clara told him not to look at the display case.'
+          ],
+          correctIdx: 1,
+          explanation: 'The Past Perfect ("had already closed") explains the earlier condition that existed before Julian locked the wing.'
+        },
+        {
+          id: 'exp-3',
+          prompt: 'What does "I had never seen a security breach here in fifteen years" tell us?',
+          quote: '"I didn\'t suspect any of our visiting scholars because I had never seen a security breach here in fifteen years."',
+          options: [
+            'Julian had no experience of a security breach at any time before that morning.',
+            'Julian sees security breaches every week.',
+            'Julian started working at the library yesterday.'
+          ],
+          correctIdx: 0,
+          explanation: 'Past Perfect with "never" describes life experience across a period leading up to a specific past moment.'
+        },
+        {
+          id: 'exp-4',
+          prompt: 'When did the unscheduled visitor enter the archive?',
+          quote: '"...an unscheduled visitor had entered the archive twenty minutes before Julian locked the main doors."',
+          options: [
+            'After Julian locked the main doors at 6:00 PM.',
+            'While Clara was reading the entry log at 8:15 AM.',
+            'Twenty minutes prior to Julian locking the main doors.'
+          ],
+          correctIdx: 2,
+          explanation: '"Had entered" places the visitor’s arrival clearly before the Past Simple anchor ("locked the main doors").'
+        }
+      ];
+
+      const exposureContainer = document.getElementById('exposure-questions-container');
+      exposureQuestions.forEach((q, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-xl bg-ivory-50 border border-slate-200 flex flex-col justify-between space-y-4';
+
+        const headerHtml = `
+          <div class="space-y-2">
+            <span class="text-xs font-mono font-semibold text-amber-700">Clue Check 0${qIndex + 1}</span>
+            <p class="text-sm font-semibold text-slate-900">${q.prompt}</p>
+            <blockquote class="text-xs italic text-slate-600 border-l-2 border-amber-400 pl-3 py-0.5">${q.quote}</blockquote>
+          </div>
+        `;
+
+        const optionsWrap = document.createElement('div');
+        optionsWrap.className = 'space-y-2';
+
+        const feedbackEl = document.createElement('div');
+        feedbackEl.className = 'hidden text-xs p-3 rounded-lg border';
+
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left text-xs sm:text-sm p-3 rounded-xl bg-white hover:bg-amber-50/60 border border-slate-200 text-slate-700 transition cursor-pointer';
+          btn.textContent = optText;
+
+          btn.addEventListener('click', () => {
+            const isCorrect = optIdx === q.correctIdx;
+            playFeedbackSound(isCorrect);
+
+            Array.from(optionsWrap.children).forEach((b) => {
+              b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+            });
+
+            if (isCorrect) {
+              btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
+              feedbackEl.className = 'text-xs p-3 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 block';
+              feedbackEl.innerHTML = `<strong>Accurate Deduction:</strong> ${q.explanation}`;
+              state.exposureSolved.add(q.id);
+              document.getElementById('exposure-score-badge').textContent = `${state.exposureSolved.size} / 4 Solved`;
+              updateGlobalProgress();
+            } else {
+              btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+              feedbackEl.className = 'text-xs p-3 rounded-lg border border-rose-300 bg-rose-50 text-rose-900 block';
+              feedbackEl.innerHTML = `<strong>Check the timeline again:</strong> Look for the verb formed with <em>had + past participle</em>—that marks the earlier action.`;
+            }
+          });
+
+          optionsWrap.appendChild(btn);
+        });
+
+        card.innerHTML = headerHtml;
+        card.appendChild(optionsWrap);
+        card.appendChild(feedbackEl);
+        exposureContainer.appendChild(card);
+      });
+
+      // ===================================================================
+      // 4. PHASE 2: INTERACTIVE EXPLANATIONS (ZERO INVERSION)
+      // ===================================================================
+      const timelineScenarios = [
+        {
+          label: 'By the time / Before',
+          a1: 'the thief had already escaped.',
+          a2: 'By the time the curator arrived,',
+          full: '"By the time the curator arrived, the thief <span class="text-amber-700 underline decoration-amber-400 underline-offset-4">had already escaped</span>."',
+          note: '<strong>By the time / Before</strong> introduces a Past Simple milestone; the Past Perfect shows the earlier action was already finished.'
+        },
+        {
+          label: 'Realized / Discovered / Noticed',
+          a1: 'someone had unlocked the glass display case.',
+          a2: 'She realized',
+          full: '"She realized someone <span class="text-amber-700 underline decoration-amber-400 underline-offset-4">had unlocked</span> the glass display case."',
+          note: 'Verbs of discovery in the Past Simple (<em>realized, discovered, noticed</em>) naturally look backward to an earlier action in the Past Perfect.'
+        },
+        {
+          label: 'Experience (Never / Already / Just)',
+          a1: 'he had never examined such an old manuscript.',
+          a2: 'Until that evening,',
+          full: '"Until that evening, he <span class="text-amber-700 underline decoration-amber-400 underline-offset-4">had never examined</span> such an old manuscript."',
+          note: 'Use <strong>had + never / already / just + past participle</strong> to describe life experience up to a specific moment in the past.'
+        },
+        {
+          label: 'Cause & Effect (Because / Since)',
+          a1: 'because someone had cut the wire earlier.',
+          a2: "The alarm didn't ring",
+          full: '"The alarm didn\'t ring because someone <span class="text-amber-700 underline decoration-amber-400 underline-offset-4">had cut</span> the wire earlier."',
+          note: '<strong>Because / Since</strong> introduces the earlier cause in the Past Perfect that explains a later Past Simple result.'
+        }
+      ];
+
+      const connectorPills = document.getElementById('connector-pills');
+      timelineScenarios.forEach((sc, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = idx === 0
+          ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white transition cursor-pointer shadow-2xs'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-amber-400 transition cursor-pointer';
+        btn.textContent = sc.label;
+
+        btn.addEventListener('click', () => {
+          state.timelineExplored = true;
+          updateGlobalProgress();
+
+          Array.from(connectorPills.children).forEach((b) => {
+            b.className = 'px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-amber-400 transition cursor-pointer';
+          });
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white transition cursor-pointer shadow-2xs';
+
+          document.getElementById('tl-action1-text').textContent = sc.a1;
+          document.getElementById('tl-action2-text').textContent = sc.a2;
+          document.getElementById('tl-full-sentence').innerHTML = sc.full;
+          document.getElementById('tl-nuance-note').innerHTML = sc.note;
+        });
+
+        connectorPills.appendChild(btn);
+      });
+
+      // Sentence Anatomy Explorer Details
+      const anatomyNotes = {
+        subject: {
+          title: 'Subject: Any Person or Number',
+          color: 'text-slate-700',
+          body: 'Whether the subject is singular (<em>The archivist, she, it</em>) or plural (<em>The guards, we, they</em>), the Past Perfect form never changes.'
+        },
+        aux: {
+          title: 'Auxiliary: had / hadn\'t (\'d)',
+          color: 'text-amber-700',
+          body: 'The auxiliary <strong>had</strong> (negative <strong>hadn\'t</strong>) stays identical for every subject. Adverbs like <em>already, just,</em> and <em>never</em> sit directly between <strong>had</strong> and the past participle.'
+        },
+        participle: {
+          title: 'Past Participle (V3)',
+          color: 'text-emerald-700',
+          body: 'Regular verbs end in <strong>-ed</strong> (<em>locked, closed, vanished</em>), while irregular verbs require their third form (<em>gone, written, taken, seen</em>).'
+        },
+        anchor: {
+          title: 'Past Simple Anchor Clause',
+          color: 'text-indigo-700',
+          body: 'A Past Simple clause (<em>before the guests left</em>) provides the later reference point in time so the reader knows what the earlier action preceded.'
+        }
+      };
+
+      document.querySelectorAll('.anatomy-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const info = anatomyNotes[chip.dataset.anatomy];
+          const box = document.getElementById('anatomy-detail-box');
+          box.innerHTML = `
+            <span class="text-xs font-mono uppercase ${info.color} font-semibold mb-1">${info.title}</span>
+            <p>${info.body}</p>
+          `;
+        });
+      });
+
+      // Meaning-Shift Switcher
+      let contrastFlipped = false;
+      document.getElementById('toggle-contrast-btn').addEventListener('click', () => {
+        contrastFlipped = !contrastFlipped;
+        const sEl = document.getElementById('contrast-sentence');
+        const tEl = document.getElementById('contrast-timeline-visual');
+        const mEl = document.getElementById('contrast-meaning');
+        if (!contrastFlipped) {
+          sEl.innerHTML = '"When I arrived at the station, the train <span class="text-amber-700 font-bold">had left</span>."';
+          tEl.innerHTML = `
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">1st: Train departed</span>
+            <span>→</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-semibold">2nd: I arrived</span>
+          `;
+          mEl.innerHTML = '<strong>Meaning:</strong> You missed the train. It departed <em>before</em> you reached the platform.';
+        } else {
+          sEl.innerHTML = '"When I arrived at the station, the train <span class="text-indigo-700 font-bold">left</span>."';
+          tEl.innerHTML = `
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-semibold">1st: I arrived</span>
+            <span>→</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">2nd: Train departed</span>
+          `;
+          mEl.innerHTML = '<strong>Meaning:</strong> You arrived just in time, and the train departed right after your arrival.';
+        }
+      });
+
+      // Common Pitfalls vs. Mastery Flip Cards
+      const pitfalls = [
+        {
+          title: 'Pitfall 1: Past Simple Instead of Past Participle',
+          wrong: 'When we called the office, the manager had already went home.',
+          right: 'When we called the office, the manager had already gone home.',
+          why: 'Always pair <strong>had</strong> with the past participle (<em>gone, written, spoken, taken</em>), never the simple past form (<em>went, wrote, spoke, took</em>).'
+        },
+        {
+          title: 'Pitfall 2: Overusing Past Perfect in Chronological Order',
+          wrong: 'She had opened the envelope, had read the letter, and had smiled.',
+          right: 'She opened the envelope, read the letter, and smiled.',
+          why: 'When actions happen one after another in forward order, use the <strong>Past Simple</strong>. Reserve Past Perfect for looking backward to an earlier event.'
+        },
+        {
+          title: 'Pitfall 3: Omitting "had" Before a Past Anchor',
+          wrong: 'Before she visited Rome last summer, she never tasted authentic gelato.',
+          right: 'Before she visited Rome last summer, she had never tasted authentic gelato.',
+          why: 'When describing an experience up to a specific past moment (<em>visited Rome</em>), include <strong>had</strong> before <em>never / already</em>.'
+        }
+      ];
+
+      const pitfallContainer = document.getElementById('pitfall-cards-container');
+      pitfalls.forEach((pf) => {
+        let showingCorrected = false;
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-ivory-50 border border-slate-200 space-y-2.5 transition';
+
+        const renderCard = () => {
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-800">${pf.title}</span>
+              <button type="button" class="flip-btn text-xs font-mono font-semibold px-2.5 py-1 rounded-lg ${showingCorrected ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'} cursor-pointer transition">
+                ${showingCorrected ? '✓ Mastery Form' : '✕ Common Slip (Tap to Fix)'}
+              </button>
+            </div>
+            <p class="text-sm font-medium ${showingCorrected ? 'text-emerald-900' : 'text-rose-800 line-through decoration-rose-400'}">
+              "${showingCorrected ? pf.right : pf.wrong}"
+            </p>
+            <p class="text-xs text-slate-600">${pf.why}</p>
+          `;
+          card.querySelector('.flip-btn').addEventListener('click', () => {
+            showingCorrected = !showingCorrected;
+            state.pitfallsExplored = true;
+            updateGlobalProgress();
+            renderCard();
+          });
+        };
+
+        renderCard();
+        pitfallContainer.appendChild(card);
+      });
+
+      // ===================================================================
+      // 5. PHASE 3: 10 INTERACTIVE PRACTICE EXERCISES (ZERO INVERSION)
+      // ===================================================================
+      function normalizeText(str) {
+        return str
+          .trim()
+          .toLowerCase()
+          .replace(/’/g, "'")
+          .replace(/\bhad not\b/g, "hadn't")
+          .replace(/\b(i|you|he|she|it|we|they)'d\b/g, '$1 had')
+          .replace(/[.?!]+$/g, '')
+          .replace(/\s+/g, ' ');
+      }
+
+      const exerciseResetters = [];
+
+      // -------------------------------------------------------------------
+      // EXERCISES 1–3: CONTEXTUAL GAP-FILL (NO ANSWER HINTING IN HTML)
+      // -------------------------------------------------------------------
+      const gapFillExercises = [
+        {
+          num: 1,
+          context: 'Library Inventory Report (Affirmative Irregular Verb)',
+          promptCue: 'Verb: take',
+          before: 'When the curator checked the vault, she realized someone',
+          after: 'the rarest map from the top shelf.',
+          answers: ['had taken'],
+          explanation: 'The past participle of <em>take</em> is <strong>taken</strong>, giving <strong>had taken</strong>.'
+        },
+        {
+          num: 2,
+          context: 'Evening Closing Shift (Negative Form)',
+          promptCue: 'Verb: not / lock',
+          before: 'The alarm sounded at midnight because the new assistant',
+          after: 'the side courtyard gate before leaving.',
+          answers: ["hadn't locked", 'had not locked'],
+          explanation: 'The negative Past Perfect of <em>lock</em> is <strong>hadn\'t locked</strong> (or <strong>had not locked</strong>).'
+        },
+        {
+          num: 3,
+          context: 'Morning Investigation Interview (Standard Question Form)',
+          promptCue: 'Subject & Verb: the guard / check',
+          before: '',
+          after: 'all the gallery windows before he went home at 7:00 PM?',
+          answers: ['had the guard checked'],
+          explanation: 'Standard Past Perfect questions place <strong>Had</strong> before the subject: <strong>Had the guard checked</strong>.'
+        }
+      ];
+
+      const gapfillContainer = document.getElementById('gapfill-container');
+
+      gapFillExercises.forEach((ex) => {
+        const card = document.createElement('div');
+        card.className = 'surface-card rounded-2xl p-5 sm:p-6 space-y-4';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-semibold uppercase text-amber-800">Case #0${ex.num} · ${ex.context}</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900">${ex.promptCue}</span>
+            </div>
+            <span class="status-badge text-xs font-mono text-slate-400">Unresolved</span>
+          </div>
+          <div class="text-sm sm:text-base text-slate-800 leading-relaxed flex flex-wrap items-center gap-2">
+            ${ex.before ? `<span>${ex.before}</span>` : ''}
+            <input type="text" aria-label="Case ${ex.num} verb input" placeholder="Type verb phrase..."
+              class="gap-input font-mono text-sm px-3.5 py-1.5 rounded-xl bg-ivory-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white w-56 sm:w-64 transition" />
+            <span>${ex.after}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="check-btn px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition cursor-pointer shadow-2xs">
+              Verify Entry
+            </button>
+          </div>
+          <div class="feedback-box hidden text-xs p-3.5 rounded-xl border"></div>
+        `;
+
+        const input = card.querySelector('.gap-input');
+        const checkBtn = card.querySelector('.check-btn');
+        const feedback = card.querySelector('.feedback-box');
+        const badge = card.querySelector('.status-badge');
+
+        const evaluate = () => {
+          const userVal = normalizeText(input.value);
+          if (!userVal) return;
+
+          const isCorrect = ex.answers.some((ans) => normalizeText(ans) === userVal);
+          playFeedbackSound(isCorrect);
+          state.exercisesSolved.set(ex.num, isCorrect);
+          updateGlobalProgress();
+
+          input.classList.remove('border-slate-300', 'bg-ivory-50', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+          if (isCorrect) {
+            input.classList.add('border-emerald-500', 'bg-emerald-50');
+            badge.textContent = '✓ Verified';
+            badge.className = 'status-badge text-xs font-mono font-semibold text-emerald-700';
+            feedback.className = 'feedback-box text-xs p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 block';
+            feedback.innerHTML = `<strong>Spot on!</strong> ${ex.explanation}`;
+          } else {
+            input.classList.add('border-rose-500', 'bg-rose-50');
+            badge.textContent = '✕ Mismatch';
+            badge.className = 'status-badge text-xs font-mono font-semibold text-rose-700';
+            feedback.className = 'feedback-box text-xs p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 block';
+            feedback.innerHTML = `<strong>Not quite.</strong> Expected form: <span class="font-mono font-semibold underline">${ex.answers[0]}</span>. ${ex.explanation}`;
+          }
+        };
+
+        checkBtn.addEventListener('click', evaluate);
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') evaluate();
+        });
+
+        exerciseResetters.push(() => {
+          input.value = '';
+          input.className = 'gap-input font-mono text-sm px-3.5 py-1.5 rounded-xl bg-ivory-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white w-56 sm:w-64 transition';
+          feedback.classList.add('hidden');
+          badge.textContent = 'Unresolved';
+          badge.className = 'status-badge text-xs font-mono text-slate-400';
+        });
+
+        gapfillContainer.appendChild(card);
+      });
+
+      // -------------------------------------------------------------------
+      // EXERCISES 4–6: DRAG-AND-DROP & TAP-TO-PLACE
+      // -------------------------------------------------------------------
+      const dndExercises = [
+        {
+          num: 4,
+          title: 'Airport Departure Gate — Chronological Clauses',
+          instruction: 'Place each verb phrase into the matching gap.',
+          chips: ['had already boarded', 'had just closed', "hadn't checked"],
+          segments: [
+            'When Maya reached Gate 14, most passengers ',
+            ' the plane. She ',
+            ' her departure screen during breakfast, and the gate agent ',
+            ' the boarding door two minutes earlier.'
+          ],
+          solutionOrder: ['had already boarded', "hadn't checked", 'had just closed'],
+          explanation: 'All three actions happened or started before Maya arrived at Gate 14.'
+        },
+        {
+          num: 5,
+          title: 'Archive Detective Work — Earlier Cause vs. Later Discovery',
+          instruction: 'Match each Past Perfect cause to the Past Simple discovery.',
+          chips: ['someone had torn out the index page', 'the ink had faded over time', 'he had hidden the key inside a book'],
+          segments: [
+            '1. Clara couldn’t read the date because ',
+            '.  2. We knew the catalog was incomplete when we saw ',
+            '.  3. Nobody found the spare key until Julian remembered ',
+            '.'
+          ],
+          solutionOrder: [
+            'the ink had faded over time',
+            'someone had torn out the index page',
+            'he had hidden the key inside a book'
+          ],
+          explanation: 'Each Past Perfect clause explains the earlier event behind the Past Simple observation.'
+        },
+        {
+          num: 6,
+          title: 'Museum Restoration — Earlier vs. Later Events',
+          instruction: 'Place the correct tense form into each part of the timeline.',
+          chips: ['had restored', 'opened', 'had inspected'],
+          segments: [
+            'Before the museum ',
+            ' the new wing to visitors, specialists ',
+            ' every painting and conservators ',
+            ' the damaged ceiling murals.'
+          ],
+          solutionOrder: ['opened', 'had inspected', 'had restored'],
+          explanation: '<em>Before</em> takes the Past Simple (<em>opened</em>), while both earlier preparations take the Past Perfect (<em>had inspected, had restored</em>).'
+        }
+      ];
+
+      const dndContainer = document.getElementById('dnd-container');
+
+      dndExercises.forEach((ex) => {
+        const card = document.createElement('div');
+        card.className = 'surface-card rounded-2xl p-5 sm:p-6 space-y-4';
+
+        let selectedChipText = null;
+        const slotValues = [null, null, null];
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2';
+        header.innerHTML = `
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase text-indigo-700">Case #0${ex.num} · ${ex.title}</span>
+            <p class="text-xs text-slate-600 mt-0.5">${ex.instruction}</p>
+          </div>
+          <span class="status-badge text-xs font-mono text-slate-400">Unresolved</span>
+        `;
+
+        const bank = document.createElement('div');
+        bank.className = 'flex flex-wrap gap-2.5 p-3.5 rounded-xl bg-ivory-50 border border-slate-200';
+
+        const para = document.createElement('div');
+        para.className = 'text-sm sm:text-base text-slate-800 leading-loose';
+
+        const slotButtons = [];
+        ex.segments.forEach((segText, idx) => {
+          const span = document.createElement('span');
+          span.textContent = segText;
+          para.appendChild(span);
+
+          if (idx < 3) {
+            const slot = document.createElement('button');
+            slot.type = 'button';
+            slot.className = 'inline-flex items-center justify-center min-w-[165px] px-3 py-1 mx-1 my-1 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 text-xs sm:text-sm font-mono text-slate-500 hover:border-indigo-500 transition cursor-pointer align-middle';
+            slot.textContent = `[ Slot ${idx + 1} ]`;
+
+            slot.addEventListener('dragover', (e) => {
+              e.preventDefault();
+              slot.classList.add('border-amber-500', 'bg-amber-50');
+            });
+            slot.addEventListener('dragleave', () => {
+              slot.classList.remove('border-amber-500', 'bg-amber-50');
+            });
+            slot.addEventListener('drop', (e) => {
+              e.preventDefault();
+              slot.classList.remove('border-amber-500', 'bg-amber-50');
+              const dropped = e.dataTransfer.getData('text/plain');
+              if (dropped) placeIntoSlot(idx, dropped);
+            });
+
+            slot.addEventListener('click', () => {
+              if (selectedChipText) {
+                placeIntoSlot(idx, selectedChipText);
+                selectedChipText = null;
+                refreshBankUI();
+              } else if (slotValues[idx]) {
+                slotValues[idx] = null;
+                refreshSlotsUI();
+                refreshBankUI();
+              }
+            });
+
+            slotButtons.push(slot);
+            para.appendChild(slot);
+          }
+        });
+
+        function placeIntoSlot(slotIdx, text) {
+          for (let i = 0; i < slotValues.length; i++) {
+            if (slotValues[i] === text) slotValues[i] = null;
+          }
+          slotValues[slotIdx] = text;
+          refreshSlotsUI();
+          refreshBankUI();
+        }
+
+        function refreshSlotsUI() {
+          slotButtons.forEach((btn, idx) => {
+            if (slotValues[idx]) {
+              btn.textContent = slotValues[idx];
+              btn.className = 'inline-flex items-center justify-center min-w-[165px] px-3 py-1 mx-1 my-1 rounded-xl border border-indigo-400 bg-indigo-50 text-xs sm:text-sm font-mono font-medium text-indigo-900 transition cursor-pointer align-middle';
+            } else {
+              btn.textContent = `[ Slot ${idx + 1} ]`;
+              btn.className = 'inline-flex items-center justify-center min-w-[165px] px-3 py-1 mx-1 my-1 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 text-xs sm:text-sm font-mono text-slate-500 hover:border-indigo-500 transition cursor-pointer align-middle';
+            }
+          });
+        }
+
+        const displayChips = [...ex.chips].sort((a, b) => a.length - b.length);
+
+        function refreshBankUI() {
+          bank.innerHTML = '';
+          displayChips.forEach((chipText) => {
+            const isUsed = slotValues.includes(chipText);
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.draggable = !isUsed;
+            chip.textContent = chipText;
+
+            if (isUsed) {
+              chip.className = 'px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 border border-slate-200 text-slate-400 cursor-default';
+            } else {
+              const isSelected = selectedChipText === chipText;
+              chip.className = `px-3 py-1.5 rounded-xl text-xs font-mono bg-white hover:bg-amber-50 border ${isSelected ? 'border-amber-500 text-amber-900 tile-active font-semibold' : 'border-slate-300 text-slate-800'} transition cursor-grab shadow-2xs`;
+
+              chip.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', chipText);
+              });
+
+              chip.addEventListener('click', () => {
+                selectedChipText = selectedChipText === chipText ? null : chipText;
+                refreshBankUI();
+              });
+            }
+            bank.appendChild(chip);
+          });
+        }
+
+        refreshBankUI();
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-3';
+        actions.innerHTML = `
+          <button type="button" class="check-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition cursor-pointer shadow-2xs">
+            Verify Sequence
+          </button>
+          <button type="button" class="clear-btn px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-xs transition cursor-pointer">
+            Clear Slots
+          </button>
+        `;
+
+        const feedback = document.createElement('div');
+        feedback.className = 'hidden text-xs p-3.5 rounded-xl border';
+        const badge = header.querySelector('.status-badge');
+
+        actions.querySelector('.check-btn').addEventListener('click', () => {
+          if (slotValues.some((v) => !v)) return;
+          const isCorrect = slotValues.every((v, i) => v === ex.solutionOrder[i]);
+          playFeedbackSound(isCorrect);
+          state.exercisesSolved.set(ex.num, isCorrect);
+          updateGlobalProgress();
+
+          slotButtons.forEach((btn, i) => {
+            const slotRight = slotValues[i] === ex.solutionOrder[i];
+            btn.classList.remove('border-indigo-400', 'bg-indigo-50', 'text-indigo-900', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+            if (slotRight) {
+              btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+            } else {
+              btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+            }
+          });
+
+          if (isCorrect) {
+            badge.textContent = '✓ Verified';
+            badge.className = 'status-badge text-xs font-mono font-semibold text-emerald-700';
+            feedback.className = 'text-xs p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 block';
+            feedback.innerHTML = `<strong>Sequence Locked!</strong> ${ex.explanation}`;
+          } else {
+            badge.textContent = '✕ Out of Order';
+            badge.className = 'status-badge text-xs font-mono font-semibold text-rose-700';
+            feedback.className = 'text-xs p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 block';
+            feedback.innerHTML = `<strong>Check the red slots:</strong> Correct order is <em>${ex.solutionOrder.join(' → ')}</em>. ${ex.explanation}`;
+          }
+        });
+
+        const clearFn = () => {
+          slotValues.fill(null);
+          selectedChipText = null;
+          refreshSlotsUI();
+          refreshBankUI();
+          feedback.classList.add('hidden');
+          badge.textContent = 'Unresolved';
+          badge.className = 'status-badge text-xs font-mono text-slate-400';
+        };
+
+        actions.querySelector('.clear-btn').addEventListener('click', clearFn);
+        exerciseResetters.push(clearFn);
+
+        card.appendChild(header);
+        card.appendChild(bank);
+        card.appendChild(para);
+        card.appendChild(actions);
+        card.appendChild(feedback);
+        dndContainer.appendChild(card);
+      });
+
+      // -------------------------------------------------------------------
+      // EXERCISES 7–8: SENTENCE UNSCRAMBLING (STANDARD WORD ORDER ONLY)
+      // -------------------------------------------------------------------
+      const unscrambleExercises = [
+        {
+          num: 7,
+          context: 'Deadline Clause with "By the time"',
+          tiles: ['By the time', 'the rescue team', 'reached the cabin,', 'the snowstorm', 'had already stopped.'],
+          shuffled: ['the snowstorm', 'reached the cabin,', 'had already stopped.', 'By the time', 'the rescue team'],
+          explanation: '<em>By the time</em> introduces the Past Simple event (<em>reached</em>), followed by the earlier completed condition (<em>had already stopped</em>).'
+        },
+        {
+          num: 8,
+          context: 'Cause & Effect Clause with "Because"',
+          tiles: ['She couldn’t open', 'the archive drawer', 'because she', 'had left', 'her keys at home.'],
+          shuffled: ['because she', 'her keys at home.', 'She couldn’t open', 'had left', 'the archive drawer'],
+          explanation: 'The main clause describes the Past Simple result (<em>couldn’t open</em>), while <em>because</em> introduces the earlier cause (<em>had left</em>).'
+        }
+      ];
+
+      const unscrambleContainer = document.getElementById('unscramble-container');
+
+      unscrambleExercises.forEach((ex) => {
+        const card = document.createElement('div');
+        card.className = 'surface-card rounded-2xl p-5 sm:p-6 space-y-4';
+
+        let assembled = [];
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2';
+        header.innerHTML = `
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase text-emerald-800">Case #0${ex.num} · ${ex.context}</span>
+            <p class="text-xs text-slate-600 mt-0.5">Tap tiles from the tray below to build the sentence in clear chronological order.</p>
+          </div>
+          <span class="status-badge text-xs font-mono text-slate-400">Unresolved</span>
+        `;
+
+        const assemblyZone = document.createElement('div');
+        assemblyZone.className = 'min-h-[56px] p-3.5 rounded-xl bg-ivory-50 border border-emerald-200 flex flex-wrap items-center gap-2';
+
+        const tileTray = document.createElement('div');
+        tileTray.className = 'flex flex-wrap gap-2';
+
+        function renderTiles() {
+          assemblyZone.innerHTML = '';
+          if (assembled.length === 0) {
+            assemblyZone.innerHTML = '<span class="text-xs font-mono text-slate-400">Tap tiles below to construct your sentence...</span>';
+          } else {
+            assembled.forEach((chunk, idx) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-emerald-100 border border-emerald-300 text-emerald-950 hover:bg-rose-100 hover:border-rose-300 transition cursor-pointer';
+              btn.textContent = chunk;
+              btn.title = 'Tap to remove';
+              btn.addEventListener('click', () => {
+                assembled.splice(idx, 1);
+                renderTiles();
+              });
+              assemblyZone.appendChild(btn);
+            });
+          }
+
+          tileTray.innerHTML = '';
+          ex.shuffled.forEach((chunk) => {
+            const usedCount = assembled.filter((x) => x === chunk).length;
+            const totalCount = ex.shuffled.filter((x) => x === chunk).length;
+            const isDisabled = usedCount >= totalCount;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = isDisabled;
+            btn.textContent = chunk;
+            btn.className = isDisabled
+              ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm bg-slate-100 border border-slate-200 text-slate-400 cursor-default'
+              : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm bg-white hover:bg-emerald-50 border border-slate-300 text-slate-800 transition cursor-pointer shadow-2xs';
+
+            btn.addEventListener('click', () => {
+              assembled.push(chunk);
+              renderTiles();
+            });
+            tileTray.appendChild(btn);
+          });
+        }
+
+        renderTiles();
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-3';
+        actions.innerHTML = `
+          <button type="button" class="check-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition cursor-pointer shadow-2xs">
+            Verify Sentence
+          </button>
+          <button type="button" class="clear-btn px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-xs transition cursor-pointer">
+            Reset Tiles
+          </button>
+        `;
+
+        const feedback = document.createElement('div');
+        feedback.className = 'hidden text-xs p-3.5 rounded-xl border';
+        const badge = header.querySelector('.status-badge');
+
+        actions.querySelector('.check-btn').addEventListener('click', () => {
+          if (assembled.length !== ex.tiles.length) return;
+          const isCorrect = assembled.every((val, idx) => val === ex.tiles[idx]);
+          playFeedbackSound(isCorrect);
+          state.exercisesSolved.set(ex.num, isCorrect);
+          updateGlobalProgress();
+
+          assemblyZone.classList.remove('border-emerald-200', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+          if (isCorrect) {
+            assemblyZone.classList.add('border-emerald-500', 'bg-emerald-50');
+            badge.textContent = '✓ Verified';
+            badge.className = 'status-badge text-xs font-mono font-semibold text-emerald-700';
+            feedback.className = 'text-xs p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 block';
+            feedback.innerHTML = `<strong>Sentence Verified!</strong> ${ex.explanation}`;
+          } else {
+            assemblyZone.classList.add('border-rose-500', 'bg-rose-50');
+            badge.textContent = '✕ Reorder';
+            badge.className = 'status-badge text-xs font-mono font-semibold text-rose-700';
+            feedback.className = 'text-xs p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 block';
+            feedback.innerHTML = `<strong>Target order:</strong> "${ex.tiles.join(' ')}" — ${ex.explanation}`;
+          }
+        });
+
+        const clearFn = () => {
+          assembled = [];
+          assemblyZone.className = 'min-h-[56px] p-3.5 rounded-xl bg-ivory-50 border border-emerald-200 flex flex-wrap items-center gap-2';
+          renderTiles();
+          feedback.classList.add('hidden');
+          badge.textContent = 'Unresolved';
+          badge.className = 'status-badge text-xs font-mono text-slate-400';
+        };
+
+        actions.querySelector('.clear-btn').addEventListener('click', clearFn);
+        exerciseResetters.push(clearFn);
+
+        card.appendChild(header);
+        card.appendChild(assemblyZone);
+        card.appendChild(tileTray);
+        card.appendChild(actions);
+        card.appendChild(feedback);
+        unscrambleContainer.appendChild(card);
+      });
+
+      // -------------------------------------------------------------------
+      // EXERCISES 9–10: SENTENCE SYNTHESIS / REWRITING
+      // -------------------------------------------------------------------
+      const transformExercises = [
+        {
+          num: 9,
+          eventA: '1st Event: The suspect deleted all the emails.',
+          eventB: '2nd Event: Police arrived at the office.',
+          cueWord: 'BY THE TIME',
+          promptHint: 'Combine both events into one cohesive sentence using "by the time".',
+          validAnswers: [
+            'by the time police arrived at the office, the suspect had deleted all the emails',
+            'by the time the police arrived at the office, the suspect had deleted all the emails',
+            'by the time police arrived at the office, the suspect had deleted all emails',
+            'by the time the police arrived at the office, the suspect had deleted all emails',
+            'the suspect had deleted all the emails by the time police arrived at the office',
+            'the suspect had deleted all the emails by the time the police arrived at the office',
+            'the suspect had deleted all emails by the time police arrived at the office',
+            'the suspect had deleted all emails by the time the police arrived at the office'
+          ],
+          modelAnswer: 'By the time police arrived at the office, the suspect had deleted all the emails.',
+          explanation: 'Use Past Simple after <em>by the time</em> (<em>arrived</em>) and Past Perfect for the earlier deletion (<em>had deleted</em>).'
+        },
+        {
+          num: 10,
+          eventA: '1st Event: Miriam did not taste authentic Italian espresso before that trip.',
+          eventB: '2nd Event: She visited Milan last autumn.',
+          cueWord: 'NEVER ... BEFORE',
+          promptHint: 'Combine both events into one sentence using "had never tasted ... before".',
+          validAnswers: [
+            'miriam had never tasted authentic italian espresso before she visited milan last autumn',
+            'miriam had never tasted authentic italian espresso before visiting milan last autumn',
+            'before she visited milan last autumn, miriam had never tasted authentic italian espresso',
+            'before visiting milan last autumn, miriam had never tasted authentic italian espresso'
+          ],
+          modelAnswer: 'Miriam had never tasted authentic Italian espresso before she visited Milan last autumn.',
+          explanation: 'Combine <strong>had never + past participle</strong> (<em>had never tasted</em>) with the Past Simple anchor (<em>before she visited Milan last autumn</em>).'
+        }
+      ];
+
+      const transformContainer = document.getElementById('transform-container');
+
+      transformExercises.forEach((ex) => {
+        const card = document.createElement('div');
+        card.className = 'surface-card rounded-2xl p-5 sm:p-6 space-y-4';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono font-semibold uppercase text-amber-800">Case #${ex.num} · Sentence Synthesis</span>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-200">
+              Connector: ${ex.cueWord}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-medium">${ex.eventA}</div>
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 font-medium">${ex.eventB}</div>
+          </div>
+          <p class="text-xs text-slate-600">${ex.promptHint}</p>
+          <input type="text" aria-label="Case ${ex.num} sentence synthesis input" placeholder="Type your combined sentence here..."
+            class="synth-input w-full text-sm px-4 py-2.5 rounded-xl bg-ivory-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" class="check-btn px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition cursor-pointer shadow-2xs">
+              Verify Synthesis
+            </button>
+            <span class="status-badge text-xs font-mono text-slate-400">Unresolved</span>
+          </div>
+          <div class="feedback-box hidden text-xs p-3.5 rounded-xl border"></div>
+        `;
+
+        const input = card.querySelector('.synth-input');
+        const checkBtn = card.querySelector('.check-btn');
+        const feedback = card.querySelector('.feedback-box');
+        const badge = card.querySelector('.status-badge');
+
+        const evaluate = () => {
+          const cleaned = normalizeText(input.value).replace(/,/g, '');
+          if (!cleaned) return;
+
+          const isCorrect = ex.validAnswers.some((ans) => normalizeText(ans).replace(/,/g, '') === cleaned);
+          playFeedbackSound(isCorrect);
+          state.exercisesSolved.set(ex.num, isCorrect);
+          updateGlobalProgress();
+
+          input.classList.remove('border-slate-300', 'bg-ivory-50', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+          if (isCorrect) {
+            input.classList.add('border-emerald-500', 'bg-emerald-50');
+            badge.textContent = '✓ Verified';
+            badge.className = 'status-badge text-xs font-mono font-semibold text-emerald-700';
+            feedback.className = 'feedback-box text-xs p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 block';
+            feedback.innerHTML = `<strong>Masterfully Synthesized!</strong> ${ex.explanation}`;
+          } else {
+            input.classList.add('border-rose-500', 'bg-rose-50');
+            badge.textContent = '✕ Needs Refinement';
+            badge.className = 'status-badge text-xs font-mono font-semibold text-rose-700';
+            feedback.className = 'feedback-box text-xs p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 block';
+            feedback.innerHTML = `<strong>Model Answer:</strong> "${ex.modelAnswer}"<br/><span class="text-slate-700 mt-1 block">${ex.explanation}</span>`;
+          }
+        };
+
+        checkBtn.addEventListener('click', evaluate);
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') evaluate();
+        });
+
+        exerciseResetters.push(() => {
+          input.value = '';
+          input.className = 'synth-input w-full text-sm px-4 py-2.5 rounded-xl bg-ivory-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition';
+          feedback.classList.add('hidden');
+          badge.textContent = 'Unresolved';
+          badge.className = 'status-badge text-xs font-mono text-slate-400';
+        });
+
+        transformContainer.appendChild(card);
+      });
+
+      // Reset All Practice Exercises
+      function resetAllPractice() {
+        state.exercisesSolved.clear();
+        exerciseResetters.forEach((fn) => fn());
+        updateGlobalProgress();
+      }
+
+      document.getElementById('reset-all-btn').addEventListener('click', resetAllPractice);
+      document.getElementById('banner-reset-btn').addEventListener('click', resetAllPractice);
+
+      // Scroll-spy for Top Navigation Pills
+      const sections = ['phase-1', 'phase-2', 'phase-3'];
+      window.addEventListener('scroll', () => {
+        let current = 'phase-1';
+        sections.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && window.scrollY >= el.offsetTop - 160) {
+            current = id;
+          }
+        });
+        document.querySelectorAll('.nav-pill').forEach((pill) => {
+          if (pill.dataset.nav === current) {
+            pill.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-800 bg-white shadow-xs transition';
+          } else {
+            pill.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+          }
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
