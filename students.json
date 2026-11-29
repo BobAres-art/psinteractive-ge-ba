@@ -64,7 +64,14 @@
       "less-fewer-piechart-ielts1",
       "some-much-many-ielts1"
     ]
-  },  
+  },
+  
+  "ielts2": {
+    "name": "IELTS 2",
+    "topics": [
+      "will-going-to-ielts2"
+    ]
+  },
   
   "ielts3": {
     "name": "IELTS 3",
