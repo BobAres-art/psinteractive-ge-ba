@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Forms: Will vs. Going to — Shopping Mall Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid #e2e8f0;
+    }
+    .tooltip-trigger {
+      position: relative;
+      cursor: help;
+      border-bottom: 2px dashed #0284c7;
+    }
+    .tooltip-box {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      transform: translateY(4px);
+    }
+    .tooltip-trigger:hover .tooltip-box,
+    .tooltip-trigger:focus .tooltip-box {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .word-chip {
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .word-chip:active {
+      transform: scale(0.96);
+    }
+    .drop-zone-active {
+      border-color: #0284c7 !important;
+      background-color: #e0f2fe !important;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Progress Bar -->
+  <div class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+        <div class="flex items-center gap-4">
+          <button onclick="scrollToSection('sec-exposure')" class="hover:text-sky-600 transition flex items-center gap-1">
+            <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> 1. Exposure
+          </button>
+          <button onclick="scrollToSection('sec-explanation')" class="hover:text-sky-600 transition flex items-center gap-1">
+            <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> 2. Grammar Lab
+          </button>
+          <button onclick="scrollToSection('sec-practice')" class="hover:text-sky-600 transition flex items-center gap-1">
+            <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> 3. Practice (<span id="practice-count">0</span>/10)
+          </button>
+        </div>
+        <span id="progress-label" class="text-sky-700 font-bold">0% Complete</span>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+        <div id="progress-bar" class="bg-gradient-to-r from-sky-500 via-teal-500 to-amber-500 h-2 rounded-full transition-all duration-500" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-br from-slate-900 via-sky-950 to-teal-900 text-white py-10 px-4 shadow-md">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-1 rounded-full text-xs font-medium text-sky-200 mb-4">
+        <span>🛍️</span>
+        <span>Future Tenses in Context</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-1">
+        The Future of Shopping Malls: <span class="text-amber-400">Will</span> vs. <span class="text-teal-300">Going to</span>
+      </h1>
+      <p class="text-sm text-gray-400 mt-1">Designed by Babak Alaee</p>
+      <p class="text-slate-300 max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-relaxed">
+        Explore how mall designers, shop owners, and shoppers talk about upcoming changes, plans, and predictions.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 space-y-12">
+
+    <!-- SECTION 1: EXPOSURE PHASE -->
+    <section id="sec-exposure" class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-sky-100 text-sky-700 font-bold text-lg">1</span>
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Exposure: Grandview Plaza Newsletter</h2>
+          <p class="text-xs text-slate-500">Read the community update about a local shopping center and answer the quick check questions below.</p>
+        </div>
+      </div>
+
+      <!-- Visual Mall Banner SVG -->
+      <div class="bg-gradient-to-r from-sky-50 to-teal-50 border border-sky-100 rounded-xl p-5 mb-6">
+        <div class="flex flex-col md:flex-row items-center gap-5">
+          <div class="shrink-0">
+            <svg width="110" height="90" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="10" y="30" width="100" height="60" rx="6" fill="#0284C7"/>
+              <rect x="20" y="18" width="80" height="16" rx="4" fill="#F59E0B"/>
+              <text x="60" y="29" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold" font-family="sans-serif">GRANDVIEW MALL</text>
+              <rect x="22" y="42" width="22" height="24" rx="2" fill="#E0F2FE"/>
+              <rect x="49" y="42" width="22" height="24" rx="2" fill="#E0F2FE"/>
+              <rect x="76" y="42" width="22" height="24" rx="2" fill="#E0F2FE"/>
+              <rect x="48" y="72" width="24" height="18" rx="2" fill="#0F172A"/>
+              <circle cx="18" cy="78" r="7" fill="#10B981"/>
+              <rect x="16" y="83" width="4" height="7" fill="#78350F"/>
+              <circle cx="102" cy="78" r="7" fill="#10B981"/>
+              <rect x="100" y="83" width="4" height="7" fill="#78350F"/>
+            </svg>
+          </div>
+          <article class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-3">
+            <p>
+              Shopping habits are changing fast, and <strong class="text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">mall owners are going to need to</strong> think of fresh ideas to stay popular. At Grandview Plaza, construction workers have already arrived on the third floor! Next month, the management <strong class="text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">is going to open</strong> a huge indoor climbing wall and an international street-food hall.
+            </p>
+            <p>
+              "We have already signed contracts with twelve local chefs," says manager Elena Vance. "Look at those empty spaces near the fountain—they <strong class="text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">are going to become</strong> pop-up art studios by Friday."
+            </p>
+            <p>
+              What about the distant future? Retail experts believe that traditional malls <strong class="text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">will turn</strong> into social community hubs rather than just places to buy clothes. Elena agrees: "People always enjoy meeting friends in person. I'm sure Grandview Plaza <strong class="text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">will go</strong> from strength to strength over the next decade."
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Context Comprehension Questions -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Context Check — Spot the Link to the Present</h3>
+        <div id="exposure-questions" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE EXPLANATIONS -->
+    <section id="sec-explanation" class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-teal-100 text-teal-700 font-bold text-lg">2</span>
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Grammar Lab: How They Work</h2>
+          <p class="text-xs text-slate-500">Interact with the cards, hover over clues, and inspect positive, negative, and question transformations.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Tabs -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Going to Card -->
+        <div class="rounded-xl border-2 border-teal-200 bg-teal-50/40 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-bold">BE GOING TO + INFINITIVE</span>
+              <span class="text-xl">🏗️</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-lg mb-2">Link to the Present</h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-4">
+              Use <strong class="text-teal-800">going to</strong> when there is a connection to the present moment—for example, when something is <strong>already planned</strong>, contracts are signed, or a <strong>change has already started</strong>.
+            </p>
+          </div>
+          <div class="bg-white rounded-lg p-3.5 border border-teal-100 text-sm space-y-2">
+            <p class="font-medium text-slate-800">
+              "Mall owners
+              <span class="tooltip-trigger font-bold text-teal-700" tabindex="0">
+                are going to need to
+                <span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2.5 bg-slate-900 text-white text-xs rounded-lg shadow-lg z-20 font-normal">
+                  Many malls have already started thinking of new ideas—this change is underway!
+                </span>
+              </span>
+              think of new ideas to remain in business."
+            </p>
+            <p class="text-xs text-slate-500 italic">💡 Hover or tap the underlined phrase to see the present link.</p>
+          </div>
+        </div>
+
+        <!-- Will Card -->
+        <div class="rounded-xl border-2 border-amber-200 bg-amber-50/40 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold">WILL + INFINITIVE</span>
+              <span class="text-xl">🔮</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-lg mb-2">Prediction or Belief</h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-4">
+              Use <strong class="text-amber-800">will</strong> for predictions—something the speaker or writer <strong>believes or expects</strong> about the future. It does <strong>not</strong> need to be based on present physical evidence.
+            </p>
+          </div>
+          <div class="bg-white rounded-lg p-3.5 border border-amber-100 text-sm space-y-2">
+            <p class="font-medium text-slate-800">
+              "...the mall
+              <span class="tooltip-trigger font-bold text-amber-700" tabindex="0">
+                will go
+                <span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2.5 bg-slate-900 text-white text-xs rounded-lg shadow-lg z-20 font-normal">
+                  This is the speaker's personal belief and prediction about the future.
+                </span>
+              </span>
+              from strength to strength."
+            </p>
+            <p class="text-xs text-slate-500 italic">💡 Hover or tap the underlined phrase to see why "will" fits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Sentence X-Ray & Transformation Switcher -->
+      <div class="bg-slate-900 text-white rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col gap-4 mb-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-base text-sky-300">Interactive Sentence X-Ray & Transformation Lab</h3>
+              <p class="text-xs text-slate-400">Switch between forms and polarity (+ / − / ?), then click any word block to inspect it.</p>
+            </div>
+            <!-- Meaning Mode Toggle -->
+            <div class="inline-flex rounded-lg bg-slate-800 p-1 self-start">
+              <button id="toggle-going" onclick="setXrayMode('going')" class="px-3 py-1.5 rounded-md text-xs font-bold bg-teal-600 text-white transition">
+                Planned / Present Link
+              </button>
+              <button id="toggle-will" onclick="setXrayMode('will')" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition">
+                General Belief / Prediction
+              </button>
+            </div>
+          </div>
+
+          <!-- Sentence Form Transformation Controls (+ / - / ?) -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
+            <span class="text-xs font-semibold text-slate-400 mr-1">Transform sentence:</span>
+            <button id="form-pos" onclick="setXrayForm('positive')" class="px-3 py-1 rounded-md text-xs font-bold bg-sky-600 text-white transition">
+              + Positive
+            </button>
+            <button id="form-neg" onclick="setXrayForm('negative')" class="px-3 py-1 rounded-md text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+              − Negative
+            </button>
+            <button id="form-que" onclick="setXrayForm('question')" class="px-3 py-1 rounded-md text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+              ? Question
+            </button>
+          </div>
+        </div>
+
+        <div id="xray-sentence" class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-semibold py-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="xray-inspector" class="mt-3 p-3.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm text-slate-200">
+          👆 Click a colored block above to inspect how the structure is built!
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRACTICE EXERCISES (10 MIXED ITEMS) -->
+    <section id="sec-practice" class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 text-amber-700 font-bold text-lg">3</span>
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Practice Zone: 10 Mall Challenges</h2>
+            <p class="text-xs text-slate-500">Complete all 10 interactive tasks covering positive, negative, and question forms.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="sound-toggle" onclick="toggleSound()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+            🔊 Sound: ON
+          </button>
+          <button onclick="resetAllPractice()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:text-rose-600 transition">
+            ↻ Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="exercises-container" class="space-y-6"></div>
+
+      <!-- Final Score Summary Banner -->
+      <div id="final-banner" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-sky-600 to-teal-600 text-white text-center shadow-lg animate-pop">
+        <div class="text-3xl mb-2">🎉</div>
+        <h3 class="text-xl font-extrabold mb-1">All 10 Challenges Completed!</h3>
+        <p id="final-score-text" class="text-sky-100 text-sm mb-4"></p>
+        <button onclick="resetAllPractice()" class="px-5 py-2 rounded-xl bg-white text-teal-800 font-bold text-sm hover:bg-sky-50 transition shadow">
+          Practice Again
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 text-xs text-slate-400">
+    Interactive Grammar Practice • Shopping Mall Edition
+  </footer>
+
+  <script>
+    // --- WEB AUDIO API SOUND EFFECTS ---
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked by browser policy
+      }
+    }
+
+    // --- PROGRESS TRACKING ---
+    const progressState = {
+      exposureSolved: new Set(),
+      xrayExplored: false,
+      practiceSolved: new Set(),
+      practiceCorrect: new Set()
+    };
+
+    function updateProgress() {
+      const expCount = progressState.exposureSolved.size;
+      const xrayCount = progressState.xrayExplored ? 1 : 0;
+      const pracCount = progressState.practiceSolved.size;
+
+      document.getElementById('practice-count').textContent = pracCount;
+
+      document.getElementById('dot-1').className = expCount === 2
+        ? 'w-2.5 h-2.5 rounded-full bg-emerald-500'
+        : 'w-2.5 h-2.5 rounded-full bg-sky-500';
+      document.getElementById('dot-2').className = xrayCount === 1
+        ? 'w-2.5 h-2.5 rounded-full bg-emerald-500'
+        : 'w-2.5 h-2.5 rounded-full bg-slate-300';
+      document.getElementById('dot-3').className = pracCount === 10
+        ? 'w-2.5 h-2.5 rounded-full bg-emerald-500'
+        : (pracCount > 0 ? 'w-2.5 h-2.5 rounded-full bg-amber-500' : 'w-2.5 h-2.5 rounded-full bg-slate-300');
+
+      const pct = Math.round(((expCount + xrayCount + pracCount) / 13) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = pct + '% Complete';
+
+      if (pracCount === 10) {
+        const banner = document.getElementById('final-banner');
+        banner.classList.remove('hidden');
+        document.getElementById('final-score-text').textContent =
+          `You answered ${progressState.practiceCorrect.size} out of 10 exercises accurately on your check!`;
+      }
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- SECTION 1: EXPOSURE QUESTIONS ---
+    const exposureItems = [
+      {
+        id: 'exp1',
+        question: 'Why does the article say "the management is going to open a huge indoor climbing wall"?',
+        options: [
+          'Because workers have already arrived and plans are underway.',
+          'Because it is a random guess with no preparation yet.'
+        ],
+        answerIndex: 0,
+        explanation: 'Spot on! Construction has already started, so there is a clear link to the present.'
+      },
+      {
+        id: 'exp2',
+        question: 'Why does Elena say "Grandview Plaza will go from strength to strength"?',
+        options: [
+          'Because she is holding a signed contract for the next ten years.',
+          'Because it expresses her personal belief and prediction about the future.'
+        ],
+        answerIndex: 1,
+        explanation: 'Exactly! "Will + infinitive" expresses a speaker’s belief or prediction about the future.'
+      }
+    ];
+
+    function renderExposure() {
+      const container = document.getElementById('exposure-questions');
+      container.innerHTML = exposureItems.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3" id="${item.id}-card">
+          <p class="text-sm font-semibold text-slate-800">${idx + 1}. ${item.question}</p>
+          <div class="space-y-2">
+            ${item.options.map((opt, oIdx) => `
+              <button
+                onclick="checkExposure('${item.id}', ${oIdx})"
+                class="w-full text-left px-3.5 py-2.5 rounded-lg border border-slate-200 text-xs sm:text-sm hover:border-sky-400 hover:bg-sky-50/50 transition"
+                id="${item.id}-opt-${oIdx}">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <p id="${item.id}-fb" class="hidden text-xs font-medium rounded-lg p-2.5"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkExposure(id, selectedIdx) {
+      const item = exposureItems.find(x => x.id === id);
+      const fb = document.getElementById(`${id}-fb`);
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`${id}-opt-${idx}`);
+        btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+      });
+
+      const chosenBtn = document.getElementById(`${id}-opt-${selectedIdx}`);
+      if (selectedIdx === item.answerIndex) {
+        chosenBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-semibold');
+        fb.textContent = '✓ ' + item.explanation;
+        fb.className = 'text-xs font-medium rounded-lg p-2.5 bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+        playTone('correct');
+        progressState.exposureSolved.add(id);
+        updateProgress();
+      } else {
+        chosenBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+        fb.textContent = '✕ Look again at the clues in the newsletter and try the other option.';
+        fb.className = 'text-xs font-medium rounded-lg p-2.5 bg-rose-50 text-rose-800 border border-rose-200 block';
+        playTone('wrong');
+      }
+    }
+
+    // --- SECTION 2: INTERACTIVE X-RAY & TRANSFORMATION LAB ---
+    const xrayData = {
+      going: {
+        positive: {
+          summary: '<strong>Positive (+):</strong> Subject + <em>am / is / are</em> + <strong>going to</strong> + base verb. Used when plans or evidence already exist in the present.',
+          tokens: [
+            { text: 'The new sneaker store', role: 'Subject (singular noun → takes "is")', color: 'bg-slate-700 text-slate-200' },
+            { text: 'is', role: 'Present form of "be" (links the plan to right now)', color: 'bg-teal-600 text-white' },
+            { text: 'going to', role: 'Future intention / present evidence marker', color: 'bg-teal-500 text-white' },
+            { text: 'open', role: 'Base infinitive verb (never add -s or -ed here)', color: 'bg-sky-600 text-white' },
+            { text: 'next Saturday.', role: 'Future time phrase', color: 'bg-slate-700 text-slate-200' }
+          ]
+        },
+        negative: {
+          summary: '<strong>Negative (−):</strong> Add <strong>not</strong> right after <em>am / is / are</em> (<em>isn’t / aren’t</em>) before <strong>going to</strong> + base verb.',
+          tokens: [
+            { text: 'The new sneaker store', role: 'Subject (singular noun)', color: 'bg-slate-700 text-slate-200' },
+            { text: 'is not (isn’t)', role: 'Present "be" + not (makes the planned action negative)', color: 'bg-rose-600 text-white' },
+            { text: 'going to', role: 'Stays unchanged after "is not / isn’t"', color: 'bg-teal-500 text-white' },
+            { text: 'open', role: 'Base infinitive verb (stays in base form)', color: 'bg-sky-600 text-white' },
+            { text: 'this weekend.', role: 'Future time phrase', color: 'bg-slate-700 text-slate-200' }
+          ]
+        },
+        question: {
+          summary: '<strong>Question (?):</strong> Invert <strong>Am / Is / Are</strong> before the subject, followed by <strong>going to</strong> + base verb.',
+          tokens: [
+            { text: 'Is', role: 'Present "be" moves before the subject to form a question', color: 'bg-indigo-600 text-white' },
+            { text: 'the new sneaker store', role: 'Subject (placed between "Is" and "going to")', color: 'bg-slate-700 text-slate-200' },
+            { text: 'going to', role: 'Future marker after the subject', color: 'bg-teal-500 text-white' },
+            { text: 'open', role: 'Base infinitive verb', color: 'bg-sky-600 text-white' },
+            { text: 'next Saturday?', role: 'Future time phrase + question mark', color: 'bg-slate-700 text-slate-200' }
+          ]
+        }
+      },
+      will: {
+        positive: {
+          summary: '<strong>Positive (+):</strong> Subject + <strong>will</strong> + base verb. Expresses a prediction or belief about the future.',
+          tokens: [
+            { text: 'Shoppers', role: 'Subject (same form for all subjects: I, you, he, they...)', color: 'bg-slate-700 text-slate-200' },
+            { text: 'will', role: 'Modal auxiliary for predictions & beliefs', color: 'bg-amber-600 text-white' },
+            { text: 'love', role: 'Base infinitive verb (always base form after "will")', color: 'bg-sky-600 text-white' },
+            { text: 'the new rooftop garden.', role: 'Object / complement of the prediction', color: 'bg-slate-700 text-slate-200' }
+          ]
+        },
+        negative: {
+          summary: '<strong>Negative (−):</strong> Subject + <strong>will not (won’t)</strong> + base verb. Never use "don’t will".',
+          tokens: [
+            { text: 'Shoppers', role: 'Subject', color: 'bg-slate-700 text-slate-200' },
+            { text: 'will not (won’t)', role: 'Negative modal ("will + not" contracts to "won’t")', color: 'bg-rose-600 text-white' },
+            { text: 'visit', role: 'Base infinitive verb (unchanged after "won’t")', color: 'bg-sky-600 text-white' },
+            { text: 'boring malls anymore.', role: 'Object / complement', color: 'bg-slate-700 text-slate-200' }
+          ]
+        },
+        question: {
+          summary: '<strong>Question (?):</strong> Move <strong>Will</strong> before the subject + base verb. No extra auxiliary (like "do") is needed.',
+          tokens: [
+            { text: 'Will', role: 'Modal "Will" moves to the front to ask about a prediction', color: 'bg-indigo-600 text-white' },
+            { text: 'shoppers', role: 'Subject (placed directly after "Will")', color: 'bg-slate-700 text-slate-200' },
+            { text: 'love', role: 'Base infinitive verb', color: 'bg-sky-600 text-white' },
+            { text: 'the new rooftop garden?', role: 'Object / complement + question mark', color: 'bg-slate-700 text-slate-200' }
+          ]
+        }
+      }
+    };
+
+    let currentXray = 'going';
+    let currentForm = 'positive';
+
+    function setXrayMode(mode) {
+      currentXray = mode;
+      const btnGoing = document.getElementById('toggle-going');
+      const btnWill = document.getElementById('toggle-will');
+      if (mode === 'going') {
+        btnGoing.className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-teal-600 text-white transition';
+        btnWill.className = 'px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition';
+      } else {
+        btnWill.className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-amber-600 text-white transition';
+        btnGoing.className = 'px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition';
+      }
+      renderXray();
+    }
+
+    function setXrayForm(form) {
+      currentForm = form;
+      const map = { positive: 'form-pos', negative: 'form-neg', question: 'form-que' };
+      Object.entries(map).forEach(([key, id]) => {
+        const btn = document.getElementById(id);
+        if (key === form) {
+          btn.className = 'px-3 py-1 rounded-md text-xs font-bold bg-sky-600 text-white transition';
+        } else {
+          btn.className = 'px-3 py-1 rounded-md text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition';
+        }
+      });
+      progressState.xrayExplored = true;
+      updateProgress();
+      renderXray();
+    }
+
+    function renderXray() {
+      const container = document.getElementById('xray-sentence');
+      const data = xrayData[currentXray][currentForm];
+      container.innerHTML = data.tokens.map((tok, idx) => `
+        <button onclick="inspectToken(${idx})" class="px-3 py-1.5 rounded-lg ${tok.color} hover:opacity-90 transition shadow-sm cursor-pointer">
+          ${tok.text}
+        </button>
+      `).join('');
+      document.getElementById('xray-inspector').innerHTML = data.summary;
+    }
+
+    function inspectToken(idx) {
+      const data = xrayData[currentXray][currentForm];
+      const tok = data.tokens[idx];
+      document.getElementById('xray-inspector').innerHTML =
+        `<span class="text-sky-300 font-bold">"${tok.text}"</span> → ${tok.role}<br><span class="text-slate-400 text-xs mt-1 block">${data.summary}</span>`;
+      progressState.xrayExplored = true;
+      updateProgress();
+    }
+
+    // --- SECTION 3: 10 MIXED PRACTICE EXERCISES (WITH NEGATIVE & QUESTION FORMS) ---
+    const exercises = [
+      {
+        id: 1,
+        type: 'choice',
+        badge: 'Multiple Choice • Present Evidence (+)',
+        prompt: 'Look at those huge crowds outside the electronics shop! The doors ______ in two minutes.',
+        options: ['will open', 'are going to open'],
+        answer: 1,
+        feedback: 'Correct! You can see the crowds waiting right now—there is clear present evidence.'
+      },
+      {
+        id: 2,
+        type: 'choice',
+        badge: 'Multiple Choice • Negative Prediction (−)',
+        prompt: 'In my opinion, robot cashiers ______ completely replace friendly human staff in luxury boutiques.',
+        options: ["won't", "aren't going"],
+        answer: 0,
+        feedback: 'Great job! "In my opinion" signals a negative prediction/belief ("won’t + infinitive").'
+      },
+      {
+        id: 3,
+        type: 'fill',
+        badge: 'Contextual Gap-Fill • Negative Plan (−)',
+        prompt: 'The mall cancelled the renovation budget yesterday, so they __________ (not / build) the ice rink this winter.',
+        acceptable: ['are not going to build', "aren't going to build", "'re not going to build"],
+        hint: 'Use the negative form of "be going to + build" because the decision is already made.',
+        feedback: 'Spot on! "Aren’t going to build" shows a negative plan linked to yesterday’s cancellation.'
+      },
+      {
+        id: 4,
+        type: 'fill',
+        badge: 'Contextual Gap-Fill • Question About a Plan (?)',
+        prompt: 'I heard the mall management signed a deal with a new cinema chain. When __________ (they / open) the new screens?',
+        acceptable: ['are they going to open'],
+        hint: 'Invert "are" and "they" + going to + open.',
+        feedback: 'Well done! "When are they going to open..." asks about an arrangement already in motion.'
+      },
+      {
+        id: 5,
+        type: 'dragdrop',
+        badge: 'Drag & Drop • Question Builder (?)',
+        prompt: 'Arrange the words to ask about a future prediction for shopping malls:',
+        words: ['Will', 'traditional malls', 'survive', 'in the', 'digital age?'],
+        feedback: 'Excellent! "Will traditional malls survive in the digital age?"'
+      },
+      {
+        id: 6,
+        type: 'dragdrop',
+        badge: 'Drag & Drop • Negative Plan Builder (−)',
+        prompt: 'Build the negative sentence showing a decision already made by the café:',
+        words: ['The café', 'isn’t going to', 'serve', 'plastic cups', 'anymore.'],
+        feedback: 'Nice work! "The café isn’t going to serve plastic cups anymore."'
+      },
+      {
+        id: 7,
+        type: 'categorize',
+        badge: 'Sort the Clues • Questions & Negatives',
+        prompt: 'Sort each question or negative sentence into the right future form:',
+        cards: [
+          { id: 'c1', text: 'Are they going to close the food court for repairs next week?', bucket: 'going' },
+          { id: 'c2', text: 'Ticket prices won’t stay this low once the new IMAX opens.', bucket: 'will' }
+        ],
+        feedback: 'Both sorted accurately! Scheduled repairs use "going to"; general beliefs use "will / won’t".'
+      },
+      {
+        id: 8,
+        type: 'choice',
+        badge: 'Multiple Choice • Question with Present Clue (?)',
+        prompt: 'Look at all those empty boxes in the bookshop window. ______ close down soon?',
+        options: ['Is it going to', 'Will it'],
+        answer: 0,
+        feedback: 'Yes! You can see physical evidence right now, so "Is it going to..." is the natural question.'
+      },
+      {
+        id: 9,
+        type: 'fill',
+        badge: 'Sentence Transformation • Positive → Question (?)',
+        prompt: 'Transform into a question: "The rooftop garden will attract more families." → __________ more families?',
+        acceptable: ['will the rooftop garden attract'],
+        hint: 'Move "Will" before "the rooftop garden" and keep the base verb.',
+        feedback: 'Exactly! "Will the rooftop garden attract more families?"'
+      },
+      {
+        id: 10,
+        type: 'sentence',
+        badge: 'Guided Sentence Writing • Negative or Question',
+        prompt: 'Write ONE negative sentence (−) OR ONE question (?) about shopping malls using either "going to" (for plans/evidence) or "will / won’t" (for predictions).',
+        feedback: 'Great job! You accurately formed a negative or question structure with a future form.'
+      }
+    ];
+
+    // State for interactive exercises
+    const dragState = {};
+    const catState = {};
+
+    function renderExercises() {
+      const container = document.getElementById('exercises-container');
+      container.innerHTML = exercises.map(ex => {
+        let bodyHtml = '';
+
+        if (ex.type === 'choice') {
+          bodyHtml = `
+            <div class="flex flex-wrap gap-3 mt-3">
+              ${ex.options.map((opt, idx) => `
+                <button
+                  onclick="submitChoice(${ex.id}, ${idx})"
+                  id="ex-${ex.id}-opt-${idx}"
+                  class="px-4 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-sky-400 transition">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else if (ex.type === 'fill') {
+          bodyHtml = `
+            <div class="mt-3 flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                id="ex-${ex.id}-input"
+                placeholder="Type your answer..."
+                onkeydown="if(event.key==='Enter') submitFill(${ex.id})"
+                class="flex-1 px-4 py-2 rounded-xl border-2 border-slate-200 text-sm focus:outline-none focus:border-sky-500" />
+              <button
+                onclick="submitFill(${ex.id})"
+                class="px-5 py-2 rounded-xl bg-sky-600 text-white text-sm font-bold hover:bg-sky-700 transition">
+                Check
+              </button>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">Hint: ${ex.hint}</p>
+          `;
+        } else if (ex.type === 'dragdrop') {
+          const shuffled = [...ex.words].sort(() => Math.random() - 0.5);
+          dragState[ex.id] = { pool: shuffled, built: [] };
+          bodyHtml = `
+            <div class="mt-3 space-y-3">
+              <div
+                id="ex-${ex.id}-dropzone"
+                ondragover="event.preventDefault(); this.classList.add('drop-zone-active')"
+                ondragleave="this.classList.remove('drop-zone-active')"
+                ondrop="handleWordDrop(event, ${ex.id})"
+                class="min-h-[52px] p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-wrap items-center gap-2">
+                <span class="text-xs text-slate-400">Drag words here or tap chips below to build the sentence...</span>
+              </div>
+              <div id="ex-${ex.id}-pool" class="flex flex-wrap gap-2"></div>
+              <div class="flex gap-2">
+                <button onclick="submitDragDrop(${ex.id})" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition">
+                  Check Sentence
+                </button>
+                <button onclick="resetDragDrop(${ex.id})" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+                  Clear
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (ex.type === 'categorize') {
+          catState[ex.id] = { c1: null, c2: null, selectedCard: null };
+          bodyHtml = `
+            <div class="mt-3 space-y-4">
+              <div id="ex-${ex.id}-cards" class="flex flex-col sm:flex-row gap-2.5">
+                ${ex.cards.map(c => `
+                  <div
+                    id="cat-card-${c.id}"
+                    draggable="true"
+                    ondragstart="handleCatDragStart(event, '${c.id}')"
+                    onclick="selectCatCard(${ex.id}, '${c.id}')"
+                    class="word-chip flex-1 p-3 rounded-xl border-2 border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-800 cursor-grab shadow-sm hover:border-sky-400">
+                    🏷️ ${c.text}
+                  </div>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div
+                  ondragover="event.preventDefault(); this.classList.add('drop-zone-active')"
+                  ondragleave="this.classList.remove('drop-zone-active')"
+                  ondrop="handleCatDrop(event, ${ex.id}, 'going')"
+                  onclick="assignCatBucket(${ex.id}, 'going')"
+                  class="p-3.5 rounded-xl border-2 border-dashed border-teal-300 bg-teal-50/40 min-h-[84px] cursor-pointer">
+                  <div class="text-xs font-bold text-teal-800 mb-2">🏗️ Going to (Present Link / Plan)</div>
+                  <div id="ex-${ex.id}-bucket-going" class="space-y-1.5 text-xs"></div>
+                </div>
+                <div
+                  ondragover="event.preventDefault(); this.classList.add('drop-zone-active')"
+                  ondragleave="this.classList.remove('drop-zone-active')"
+                  ondrop="handleCatDrop(event, ${ex.id}, 'will')"
+                  onclick="assignCatBucket(${ex.id}, 'will')"
+                  class="p-3.5 rounded-xl border-2 border-dashed border-amber-300 bg-amber-50/40 min-h-[84px] cursor-pointer">
+                  <div class="text-xs font-bold text-amber-800 mb-2">🔮 Will (Prediction / Belief)</div>
+                  <div id="ex-${ex.id}-bucket-will" class="space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400">Tip: Drag each card into a box, or tap a card and then tap a box.</p>
+              <button onclick="submitCategorize(${ex.id})" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition">
+                Check Categories
+              </button>
+            </div>
+          `;
+        } else if (ex.type === 'sentence') {
+          bodyHtml = `
+            <div class="mt-3 space-y-2.5">
+              <textarea
+                id="ex-${ex.id}-textarea"
+                rows="2"
+                placeholder="Examples: Are they going to build a rooftop park? / Malls won't disappear in the future."
+                class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 text-sm focus:outline-none focus:border-sky-500"></textarea>
+              <button onclick="submitSentence(${ex.id})" class="px-5 py-2 rounded-xl bg-sky-600 text-white text-sm font-bold hover:bg-sky-700 transition">
+                Submit My Sentence
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <div id="ex-card-${ex.id}" class="p-5 rounded-2xl border-2 border-slate-200 bg-white transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md">
+                #${ex.id} • ${ex.badge}
+              </span>
+              <span id="ex-status-${ex.id}" class="text-xs font-bold"></span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-800">${ex.prompt}</p>
+            ${bodyHtml}
+            <div id="ex-fb-${ex.id}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
+          </div>
+        `;
+      }).join('');
+
+      exercises.filter(e => e.type === 'dragdrop').forEach(e => renderDragDropUI(e.id));
+    }
+
+    function markExerciseResult(id, isCorrect, message) {
+      const card = document.getElementById(`ex-card-${id}`);
+      const fb = document.getElementById(`ex-fb-${id}`);
+      const status = document.getElementById(`ex-status-${id}`);
+
+      card.classList.remove('border-slate-200', 'border-emerald-500', 'border-rose-500', 'bg-emerald-50/20', 'bg-rose-50/20');
+      if (isCorrect) {
+        card.classList.add('border-emerald-500', 'bg-emerald-50/20');
+        fb.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-emerald-100 text-emerald-900 block';
+        fb.textContent = '✓ ' + message;
+        status.textContent = '✅ Solved';
+        status.className = 'text-xs font-bold text-emerald-700';
+        playTone('correct');
+        progressState.practiceSolved.add(id);
+        progressState.practiceCorrect.add(id);
+      } else {
+        card.classList.add('border-rose-500', 'bg-rose-50/20');
+        fb.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-rose-100 text-rose-900 block';
+        fb.textContent = '✕ ' + message;
+        status.textContent = '❌ Try Again';
+        status.className = 'text-xs font-bold text-rose-600';
+        playTone('wrong');
+      }
+      updateProgress();
+    }
+
+    // 1. Choice Handler
+    function submitChoice(id, selectedIdx) {
+      const ex = exercises.find(e => e.id === id);
+      ex.options.forEach((_, idx) => {
+        const btn = document.getElementById(`ex-${id}-opt-${idx}`);
+        btn.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+      });
+      const chosen = document.getElementById(`ex-${id}-opt-${selectedIdx}`);
+      if (selectedIdx === ex.answer) {
+        chosen.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900');
+        markExerciseResult(id, true, ex.feedback);
+      } else {
+        chosen.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+        markExerciseResult(id, false, 'Not quite! Check whether there is present evidence or just a belief/prediction.');
+      }
+    }
+
+    // 2. Gap-Fill Handler
+    function submitFill(id) {
+      const ex = exercises.find(e => e.id === id);
+      const input = document.getElementById(`ex-${id}-input`);
+      const val = input.value.trim().toLowerCase().replace(/\s+/g, ' ').replace(/’/g, "'").replace(/\?$/, '');
+      if (!val) {
+        markExerciseResult(id, false, 'Please type your answer in the box first.');
+        return;
+      }
+      const isMatch = ex.acceptable.some(acc => acc.toLowerCase() === val);
+      if (isMatch) {
+        input.classList.remove('border-rose-500');
+        input.classList.add('border-emerald-500', 'bg-emerald-50');
+        markExerciseResult(id, true, ex.feedback);
+      } else {
+        input.classList.remove('border-emerald-500');
+        input.classList.add('border-rose-500', 'bg-rose-50');
+        markExerciseResult(id, false, 'Check your word order and verb form, then try again.');
+      }
+    }
+
+    // 3. Drag & Drop Sentence Builder Handlers
+    function renderDragDropUI(id) {
+      const state = dragState[id];
+      const dropzone = document.getElementById(`ex-${id}-dropzone`);
+      const pool = document.getElementById(`ex-${id}-pool`);
+
+      if (state.built.length === 0) {
+        dropzone.innerHTML = '<span class="text-xs text-slate-400">Drag words here or tap chips below to build the sentence...</span>';
+      } else {
+        dropzone.innerHTML = state.built.map((w, idx) => `
+          <button
+            onclick="moveWordBack(${id}, ${idx})"
+            class="word-chip px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs sm:text-sm font-semibold shadow-sm hover:bg-sky-700">
+            ${w}
+          </button>
+        `).join('');
+      }
+
+      pool.innerHTML = state.pool.map((w, idx) => `
+        <button
+          draggable="true"
+          ondragstart="handleWordDragStart(event, ${id}, ${idx})"
+          onclick="moveWordToBuilt(${id}, ${idx})"
+          class="word-chip px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-semibold shadow-sm hover:border-sky-400 cursor-grab">
+          ${w}
+        </button>
+      `).join('');
+    }
+
+    let draggedWordInfo = null;
+    function handleWordDragStart(e, exId, poolIdx) {
+      draggedWordInfo = { exId, poolIdx };
+      e.dataTransfer.setData('text/plain', `${exId}:${poolIdx}`);
+    }
+
+    function handleWordDrop(e, exId) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drop-zone-active');
+      if (draggedWordInfo && draggedWordInfo.exId === exId) {
+        moveWordToBuilt(exId, draggedWordInfo.poolIdx);
+        draggedWordInfo = null;
+      }
+    }
+
+    function moveWordToBuilt(exId, poolIdx) {
+      const state = dragState[exId];
+      const [word] = state.pool.splice(poolIdx, 1);
+      if (word !== undefined) {
+        state.built.push(word);
+        renderDragDropUI(exId);
+      }
+    }
+
+    function moveWordBack(exId, builtIdx) {
+      const state = dragState[exId];
+      const [word] = state.built.splice(builtIdx, 1);
+      if (word !== undefined) {
+        state.pool.push(word);
+        renderDragDropUI(exId);
+      }
+    }
+
+    function resetDragDrop(exId) {
+      const ex = exercises.find(e => e.id === exId);
+      dragState[exId] = {
+        pool: [...ex.words].sort(() => Math.random() - 0.5),
+        built: []
+      };
+      renderDragDropUI(exId);
+    }
+
+    function submitDragDrop(id) {
+      const ex = exercises.find(e => e.id === id);
+      const attempt = dragState[id].built.join(' ');
+      const target = ex.words.join(' ');
+      if (attempt === target) {
+        markExerciseResult(id, true, ex.feedback);
+      } else {
+        markExerciseResult(id, false, 'The word order is not quite right yet. Tap any word in the box to return it and reorder.');
+      }
+    }
+
+    // 4. Categorization Drag/Tap Handlers
+    let draggedCatCardId = null;
+    function handleCatDragStart(e, cardId) {
+      draggedCatCardId = cardId;
+      e.dataTransfer.setData('text/plain', cardId);
+    }
+
+    function selectCatCard(exId, cardId) {
+      catState[exId].selectedCard = cardId;
+      ['c1', 'c2'].forEach(cid => {
+        const el = document.getElementById(`cat-card-${cid}`);
+        if (el) {
+          el.classList.toggle('ring-2', cid === cardId);
+          el.classList.toggle('ring-sky-500', cid === cardId);
+        }
+      });
+    }
+
+    function handleCatDrop(e, exId, bucket) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drop-zone-active');
+      const cardId = draggedCatCardId || e.dataTransfer.getData('text/plain');
+      if (cardId) {
+        placeCatCard(exId, cardId, bucket);
+        draggedCatCardId = null;
+      }
+    }
+
+    function assignCatBucket(exId, bucket) {
+      const cardId = catState[exId].selectedCard;
+      if (cardId) {
+        placeCatCard(exId, cardId, bucket);
+        catState[exId].selectedCard = null;
+      }
+    }
+
+    function placeCatCard(exId, cardId, bucket) {
+      catState[exId][cardId] = bucket;
+      renderCatBuckets(exId);
+    }
+
+    function renderCatBuckets(exId) {
+      const ex = exercises.find(e => e.id === exId);
+      const goingBox = document.getElementById(`ex-${exId}-bucket-going`);
+      const willBox = document.getElementById(`ex-${exId}-bucket-will`);
+      goingBox.innerHTML = '';
+      willBox.innerHTML = '';
+
+      ex.cards.forEach(c => {
+        const assigned = catState[exId][c.id];
+        const cardEl = document.getElementById(`cat-card-${c.id}`);
+        if (assigned) {
+          cardEl.classList.add('opacity-40');
+          cardEl.classList.remove('ring-2', 'ring-sky-500');
+          const chip = `<div class="p-2 rounded-lg bg-white border border-slate-200 font-medium text-slate-800 shadow-xs">${c.text}</div>`;
+          if (assigned === 'going') goingBox.innerHTML += chip;
+          else willBox.innerHTML += chip;
+        } else {
+          cardEl.classList.remove('opacity-40');
+        }
+      });
+    }
+
+    function submitCategorize(id) {
+      const ex = exercises.find(e => e.id === id);
+      const st = catState[id];
+      if (!st.c1 || !st.c2) {
+        markExerciseResult(id, false, 'Place both cards into a category box before checking.');
+        return;
+      }
+      const allRight = ex.cards.every(c => st[c.id] === c.bucket);
+      if (allRight) {
+        markExerciseResult(id, true, ex.feedback);
+      } else {
+        markExerciseResult(id, false, 'One or both cards are in the wrong box. Check which one has a present arrangement!');
+      }
+    }
+
+    // 5. Guided Sentence Writing Handler (Checks for Negative or Question Form)
+    function submitSentence(id) {
+      const ex = exercises.find(e => e.id === id);
+      const val = document.getElementById(`ex-${id}-textarea`).value.trim();
+      const lower = val.toLowerCase().replace(/’/g, "'");
+      const wordCount = val.split(/\s+/).filter(Boolean).length;
+
+      const isNegGoingTo = /(am not|'m not|is not|isn't|are not|aren't)\s+going\s+to\s+[a-z]{2,}/.test(lower);
+      const isNegWill = /(will not|won't)\s+[a-z]{2,}/.test(lower);
+      const isQueGoingTo = /(am|is|are)\s+[a-z0-9'\s]+\s+going\s+to\s+[a-z]{2,}.*\?$/.test(lower);
+      const isQueWill = /will\s+[a-z0-9'\s]+\s+[a-z]{2,}.*\?$/.test(lower);
+
+      if (wordCount >= 4 && (isNegGoingTo || isNegWill || isQueGoingTo || isQueWill)) {
+        markExerciseResult(id, true, ex.feedback);
+      } else {
+        markExerciseResult(
+          id,
+          false,
+          'Make sure you write a negative sentence (e.g., "isn’t going to..." / "won’t...") OR a question ending with "?" (e.g., "Is ... going to...?" / "Will ...?").'
+        );
+      }
+    }
+
+    function resetAllPractice() {
+      progressState.practiceSolved.clear();
+      progressState.practiceCorrect.clear();
+      document.getElementById('final-banner').classList.add('hidden');
+      renderExercises();
+      updateProgress();
+    }
+
+    // Initialize App
+    renderExposure();
+    renderXray();
+    renderExercises();
+    updateProgress();
+  </script>
+</body>
+</html>
