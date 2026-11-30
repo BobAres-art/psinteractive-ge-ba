@@ -12,7 +12,9 @@
       "question-tags-b12",
       "passive-practice-b12",
       "task1-trend-vocabulary-ielts3",
-      "articles-b12"
+      "articles-b12",
+      "task2-ad-disad-paragraph-sorter-ielts4",
+      "past-perfect-b12"
       
     ]
   },
@@ -24,7 +26,8 @@
       "causative-fuel-b12",
       "neither-so-b12",
       "pastsimple-perfect-presentperfect-linegraph-b12",
-      "that-of-demonstrative"
+      "that-of-demonstrative",
+      "past-perfect-b12"
     ]
   },
   "lavin": {
@@ -47,7 +50,8 @@
       "causative-art-b12",
       "articles-b12",
       "common-mistakes-c11",
-      "present-participle-clauses"
+      "present-participle-clauses",
+      "past-perfect-b12"
     ]
   },
   
@@ -90,6 +94,7 @@
     "name": "IELTS 4",
     "topics": [
       "will-goingto-ielts4",
+      "task2-ad-disad-paragraph-sorter-ielts4",
       "quantifiers-ielts4",
       "must-haveto-ielts4",
       "first-second-conditional-ielts4",
