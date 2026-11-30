@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Task 2 Essay Paragraph Sorter</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather for crisp academic reading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth card transitions and drag visuals */
+    .paragraph-card {
+      transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+    }
+    .paragraph-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.985);
+      box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.2);
+    }
+    .paragraph-card.drag-over {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+      transform: translateY(-2px);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">IELTS Writing Task 2</h1>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Cohesion &amp; Structure
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">Advantage / Disadvantage Essay Paragraph Sorter</p>
+            <p class="text-xs font-medium text-indigo-600 mt-0.5">Designed by Babak Alaee</p>
+          </div>
+        </div>
+
+        <!-- Overall Progress Tracker -->
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-100/80 px-3.5 py-2 rounded-xl border border-slate-200/80">
+          <div class="text-xs font-medium text-slate-600">
+            Completed: <span id="progress-count" class="font-bold text-indigo-700">0</span> / 3 Essays
+          </div>
+          <div class="flex items-center gap-1.5" id="progress-dots" aria-label="Essay completion indicators">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Essay Selector Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2" aria-label="Essay selection tabs" id="essay-tabs">
+        <!-- Populated dynamically -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Essay Prompt Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 px-5 py-3 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          IELTS Task 2 Essay Prompt
+        </span>
+        <span id="essay-status-pill" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-white">
+          In Progress
+        </span>
+      </div>
+      <div class="p-5 sm:p-6">
+        <p id="essay-prompt-text" class="font-serif text-base sm:text-lg text-slate-900 leading-relaxed font-normal">
+          <!-- Prompt injected here -->
+        </p>
+      </div>
+    </section>
+
+    <!-- Instructions & Controls Bar -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <strong class="text-slate-800">Task:</strong> Drag and drop the cards—or use the <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs">↑</span> / <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs">↓</span> buttons—to arrange the paragraphs into a logical 4-paragraph IELTS essay structure.
+      </p>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Toggle Cohesion Hints Button -->
+        <button
+          id="toggle-hints-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition cursor-pointer"
+          aria-pressed="false"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          <span id="hints-btn-label">Show Cohesion Hints</span>
+        </button>
+
+        <!-- Shuffle / Reset Button -->
+        <button
+          id="shuffle-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Shuffle / Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback Banner (Hidden until Check Order is clicked) -->
+    <div id="feedback-banner" class="hidden rounded-2xl p-4 sm:p-5 border animate-fade-in" role="status" aria-live="polite">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+            <!-- Icon injected dynamically -->
+          </div>
+          <div>
+            <h2 id="feedback-title" class="text-base font-bold"></h2>
+            <p id="feedback-subtitle" class="text-xs sm:text-sm mt-0.5"></p>
+          </div>
+        </div>
+        <button
+          id="next-essay-btn"
+          type="button"
+          class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition cursor-pointer shrink-0"
+        >
+          <span>Next Essay</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sortable Paragraphs Container -->
+    <section aria-label="Sortable essay paragraphs" class="space-y-4" id="paragraphs-list">
+      <!-- Paragraph cards injected dynamically -->
+    </section>
+
+    <!-- Primary Action Footer -->
+    <section class="pt-2 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs text-slate-500 flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-indigo-500"></span>
+        <span>Tip: Look for discourse markers (e.g., <em>On the one hand</em>, <em>Conversely</em>, <em>In conclusion</em>).</span>
+      </div>
+
+      <button
+        id="check-order-btn"
+        type="button"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800 shadow-md shadow-indigo-600/15 transition cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Check Order</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    IELTS Academic Writing Task 2 Practice • Advantage &amp; Disadvantage Essay Structure
+  </footer>
+
+  <script>
+    /**
+     * Exact three 4-paragraph IELTS Task 2 Advantage/Disadvantage essays
+     * along with structural roles and cohesion explanations for learning feedback.
+     */
+    const ESSAYS = [
+      {
+        id: 'remote-work',
+        tabTitle: 'Essay 1: Remote Work',
+        fullTitle: 'Remote Work and Telecommuting',
+        prompt: 'In many countries, working from home has become increasingly common. Do the advantages of this trend outweigh the disadvantages?',
+        paragraphs: [
+          {
+            id: 'rw-1',
+            correctIndex: 0,
+            role: 'Introduction',
+            text: 'The rapid advancement of digital communication technologies has enabled millions of employees to perform their duties from home rather than commuting to a traditional office. While this shift toward remote work presents certain challenges for workplace cohesion and work-life boundaries, I believe that its benefits for both workers and employers far outweigh the drawbacks.',
+            hint: 'Background context ("rapid advancement of digital communication...") + clear thesis statement answering whether advantages outweigh disadvantages ("I believe that its benefits... far outweigh the drawbacks").',
+            cohesiveMarkers: ['While this shift...', 'I believe that...']
+          },
+          {
+            id: 'rw-2',
+            correctIndex: 1,
+            role: 'Body Paragraph 1 (Advantages)',
+            text: 'On the one hand, telecommuting offers substantial advantages in terms of flexibility, cost savings, and productivity. Eliminating the daily commute saves employees significant amounts of time and money spent on fuel or public transit, which directly reduces stress and improves overall job satisfaction. Furthermore, many professionals find that working in a quiet home environment allows them to concentrate more deeply without the frequent interruptions common in open-plan offices. Companies also benefit financially, as having fewer staff members on-site lowers overhead expenses related to office space, utilities, and maintenance.',
+            hint: 'Opens with the contrasting framing marker "On the one hand" and a clear topic sentence introducing advantages (flexibility, cost savings, productivity), followed by supporting examples for both employees and companies.',
+            cohesiveMarkers: ['On the one hand', 'Furthermore', 'also']
+          },
+          {
+            id: 'rw-3',
+            correctIndex: 2,
+            role: 'Body Paragraph 2 (Disadvantages)',
+            text: 'On the other hand, working remotely can lead to feelings of social isolation and hinder spontaneous collaboration. Without face-to-face interaction, employees may struggle to build strong professional relationships, and newly hired staff often find it harder to absorb company culture or receive informal mentorship. Additionally, when the physical boundary between the office and the living room disappears, many individuals find themselves checking emails late at night, leading to burnout and an inability to truly disconnect from work.',
+            hint: 'Pairs directly with the previous paragraph using "On the other hand" to pivot to the drawbacks (social isolation, blurred work-life boundaries), reinforced by "Additionally".',
+            cohesiveMarkers: ['On the other hand', 'Without face-to-face interaction', 'Additionally']
+          },
+          {
+            id: 'rw-4',
+            correctIndex: 3,
+            role: 'Conclusion',
+            text: 'In conclusion, although remote work can foster isolation and blur the lines between personal and professional life, these issues can be mitigated through intentional communication and clear boundaries. Ultimately, the gains in financial efficiency, employee well-being, and environmental sustainability make telecommuting a predominantly positive development.',
+            hint: 'Signals the end of the essay with "In conclusion", summarizes both sides concisely, and reiterates the final verdict ("predominantly positive development").',
+            cohesiveMarkers: ['In conclusion', 'although', 'Ultimately']
+          }
+        ]
+      },
+      {
+        id: 'international-tourism',
+        tabTitle: 'Essay 2: International Tourism',
+        fullTitle: 'International Tourism',
+        prompt: 'International tourism has become a huge industry in the modern world. What are the advantages and disadvantages of this development for host countries?',
+        paragraphs: [
+          {
+            id: 'it-1',
+            correctIndex: 0,
+            role: 'Introduction',
+            text: 'Over the past few decades, affordable air travel and rising disposable incomes have transformed international tourism into one of the largest global industries. While the influx of foreign visitors provides a vital economic boost to host nations, it also brings significant environmental and cultural drawbacks that must be carefully managed.',
+            hint: 'Introduces the global trend ("Over the past few decades...") and outlines both sides of the prompt (economic boost vs. environmental and cultural drawbacks).',
+            cohesiveMarkers: ['Over the past few decades', 'While the influx...']
+          },
+          {
+            id: 'it-2',
+            correctIndex: 1,
+            role: 'Body Paragraph 1 (Advantages)',
+            text: 'The primary benefit of international tourism is its capacity to generate substantial revenue and create employment opportunities. Foreign visitors spend money on accommodation, dining, transportation, and local attractions, which stimulates economic growth and supports millions of jobs in the hospitality and service sectors. Moreover, the tax revenues collected from tourism allow governments to invest in better public infrastructure, such as modern airports, roads, and healthcare facilities, which ultimately improves the standard of living for local residents as well.',
+            hint: 'Topic sentence directly states "The primary benefit of international tourism..." and develops economic advantages using "Moreover" and "ultimately".',
+            cohesiveMarkers: ['The primary benefit', 'Moreover', 'ultimately']
+          },
+          {
+            id: 'it-3',
+            correctIndex: 2,
+            role: 'Body Paragraph 2 (Disadvantages)',
+            text: 'Conversely, unchecked mass tourism can severely damage natural ecosystems and erode local culture. Popular destinations often suffer from overcrowding, excessive waste, and pollution, putting immense strain on fragile habitats and local water supplies. In addition, traditional neighborhoods can lose their authentic character when local shops are replaced by souvenir stalls and international hotel chains, leading to resentment among residents who feel priced out of their own communities.',
+            hint: 'Uses the contrast linker "Conversely" to transition from economic benefits to environmental and cultural disadvantages, supported by "In addition".',
+            cohesiveMarkers: ['Conversely', 'In addition']
+          },
+          {
+            id: 'it-4',
+            correctIndex: 3,
+            role: 'Conclusion',
+            text: 'In summary, international tourism acts as a powerful engine for economic development and job creation, yet it poses serious threats to environmental sustainability and cultural heritage. Therefore, host countries must adopt sustainable tourism policies to maximize these financial rewards while protecting their natural and social environments.',
+            hint: 'Concludes with "In summary", synthesizes both advantages and disadvantages, and offers a balanced recommendation introduced by "Therefore".',
+            cohesiveMarkers: ['In summary', 'yet', 'Therefore']
+          }
+        ]
+      },
+      {
+        id: 'cashless-societies',
+        tabTitle: 'Essay 3: Cashless Societies',
+        fullTitle: 'Cashless Societies',
+        prompt: 'Many societies are moving toward a cashless economy where all transactions are made digitally. Do the advantages of this trend outweigh the disadvantages?',
+        paragraphs: [
+          {
+            id: 'cs-1',
+            correctIndex: 0,
+            role: 'Introduction',
+            text: 'With the widespread adoption of contactless cards, mobile wallets, and online banking, physical currency is rapidly disappearing from everyday commerce in many parts of the world. Although transitioning to a completely cashless society introduces valid concerns regarding privacy and digital exclusion, I contend that the advantages of convenience, security, and economic transparency outweigh these risks.',
+            hint: 'Sets the real-world context ("With the widespread adoption...") and presents a clear opinion thesis ("I contend that the advantages... outweigh these risks").',
+            cohesiveMarkers: ['With the widespread adoption', 'Although', 'I contend that']
+          },
+          {
+            id: 'cs-2',
+            correctIndex: 1,
+            role: 'Body Paragraph 1 (Advantages)',
+            text: 'The most evident advantage of digital payments is the unmatched convenience and efficiency they bring to daily transactions. Consumers no longer need to carry bulky wallets or search for exact change, while businesses benefit from faster checkout times and reduced costs associated with handling, storing, and transporting physical cash. Furthermore, electronic transactions leave a clear digital trail, which makes it significantly harder for criminals to engage in tax evasion, money laundering, and other illicit financial activities.',
+            hint: 'Begins with "The most evident advantage..." to introduce convenience, efficiency, and financial transparency, expanding with "Furthermore".',
+            cohesiveMarkers: ['The most evident advantage', 'while', 'Furthermore']
+          },
+          {
+            id: 'cs-3',
+            correctIndex: 2,
+            role: 'Body Paragraph 2 (Disadvantages)',
+            text: 'Nevertheless, relying exclusively on electronic payment systems presents notable vulnerabilities and social challenges. Technical outages, power failures, or cyberattacks can instantly paralyze commerce, leaving people unable to purchase basic necessities. Equally concerning is the marginalization of vulnerable populations, such as the elderly, low-income individuals, and those living in rural areas with poor internet connectivity, who may lack access to smartphones or bank accounts and thus face exclusion from the modern economy.',
+            hint: 'Transitions to drawbacks using "Nevertheless" and builds a second point on digital exclusion with "Equally concerning is...".',
+            cohesiveMarkers: ['Nevertheless', 'Equally concerning is']
+          },
+          {
+            id: 'cs-4',
+            correctIndex: 3,
+            role: 'Conclusion',
+            text: 'To conclude, while system failures and the exclusion of non-digital users represent serious hurdles for a cashless economy, these problems can be addressed through robust cybersecurity and inclusive banking initiatives. On balance, the superior speed, convenience, and financial accountability of digital transactions make a cashless future largely advantageous.',
+            hint: 'Opens with "To conclude", acknowledges the counterarguments briefly, and delivers a decisive final judgment using "On balance".',
+            cohesiveMarkers: ['To conclude', 'while', 'On balance']
+          }
+        ]
+      }
+    ];
+
+    const SLOT_LABELS = [
+      { number: 1, title: 'Position 1', subtitle: 'Introduction' },
+      { number: 2, title: 'Position 2', subtitle: 'Body Paragraph 1' },
+      { number: 3, title: 'Position 3', subtitle: 'Body Paragraph 2' },
+      { number: 4, title: 'Position 4', subtitle: 'Conclusion' }
+    ];
+
+    // Application State
+    let state = {
+      currentEssayIndex: 0,
+      // Store current paragraph order per essay ID so switching tabs preserves user work
+      ordersByEssay: {},
+      // Store evaluation results per essay ID: null or array of booleans [true, false, ...]
+      checkedResultsByEssay: {},
+      // Track which essays have been solved 100% correctly
+      solvedEssays: new Set(),
+      // Toggleable cohesion hints
+      showHints: false,
+      // Drag-and-drop tracking
+      draggedIndex: null
+    };
+
+    // DOM Elements
+    const essayTabsEl = document.getElementById('essay-tabs');
+    const progressCountEl = document.getElementById('progress-count');
+    const progressDotsEl = document.getElementById('progress-dots');
+    const essayPromptTextEl = document.getElementById('essay-prompt-text');
+    const essayStatusPillEl = document.getElementById('essay-status-pill');
+    const paragraphsListEl = document.getElementById('paragraphs-list');
+    const checkOrderBtn = document.getElementById('check-order-btn');
+    const shuffleBtn = document.getElementById('shuffle-btn');
+    const toggleHintsBtn = document.getElementById('toggle-hints-btn');
+    const hintsBtnLabel = document.getElementById('hints-btn-label');
+    const feedbackBannerEl = document.getElementById('feedback-banner');
+    const feedbackIconEl = document.getElementById('feedback-icon');
+    const feedbackTitleEl = document.getElementById('feedback-title');
+    const feedbackSubtitleEl = document.getElementById('feedback-subtitle');
+    const nextEssayBtn = document.getElementById('next-essay-btn');
+
+    /**
+     * Shuffles an array using Fisher-Yates and guarantees the resulting order
+     * is NOT already in the exact solved [0, 1, 2, 3] sequence.
+     */
+    function createScrambledOrder(paragraphs) {
+      const copy = [...paragraphs];
+      let isAlreadySolved = true;
+
+      while (isAlreadySolved) {
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        isAlreadySolved = copy.every((p, idx) => p.correctIndex === idx);
+      }
+      return copy;
+    }
+
+    /**
+     * Initializes scrambled orders for all 3 essays on startup.
+     */
+    function initializeApp() {
+      ESSAYS.forEach((essay) => {
+        state.ordersByEssay[essay.id] = createScrambledOrder(essay.paragraphs);
+        state.checkedResultsByEssay[essay.id] = null;
+      });
+      renderAll();
+    }
+
+    /**
+     * Renders header tabs, progress tracker, prompt, feedback, and sortable paragraph cards.
+     */
+    function renderAll() {
+      renderProgress();
+      renderTabs();
+      renderPromptSection();
+      renderFeedbackBanner();
+      renderParagraphCards();
+    }
+
+    /**
+     * Updates the overall progress bar / dots in the top-right header.
+     */
+    function renderProgress() {
+      progressCountEl.textContent = state.solvedEssays.size;
+      progressDotsEl.innerHTML = ESSAYS.map((essay, idx) => {
+        const isSolved = state.solvedEssays.has(essay.id);
+        const isCurrent = idx === state.currentEssayIndex;
+        return `
+          <span
+            title="${essay.tabTitle}: ${isSolved ? 'Solved' : 'Unsolved'}"
+            class="w-3 h-3 rounded-full transition-all ${
+              isSolved
+                ? 'bg-emerald-500 ring-2 ring-emerald-200'
+                : isCurrent
+                ? 'bg-indigo-500 ring-2 ring-indigo-200'
+                : 'bg-slate-300'
+            }"
+          ></span>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Renders navigation tabs for switching between the 3 essays.
+     */
+    function renderTabs() {
+      essayTabsEl.innerHTML = ESSAYS.map((essay, idx) => {
+        const isActive = idx === state.currentEssayIndex;
+        const isSolved = state.solvedEssays.has(essay.id);
+
+        return `
+          <button
+            type="button"
+            onclick="selectEssay(${idx})"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border ${
+              isActive
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+            }"
+          >
+            <span>${essay.tabTitle}</span>
+            ${
+              isSolved
+                ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${
+                    isActive ? 'bg-white text-emerald-600' : 'bg-emerald-100 text-emerald-700'
+                  }">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                  </span>`
+                : ''
+            }
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Updates the prompt box and solved/in-progress pill for the active essay.
+     */
+    function renderPromptSection() {
+      const currentEssay = ESSAYS[state.currentEssayIndex];
+      const isSolved = state.solvedEssays.has(currentEssay.id);
+
+      essayPromptTextEl.textContent = currentEssay.prompt;
+
+      if (isSolved) {
+        essayStatusPillEl.textContent = 'Solved ✓';
+        essayStatusPillEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-50 border border-emerald-300/40';
+      } else {
+        essayStatusPillEl.textContent = 'In Progress';
+        essayStatusPillEl.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-white';
+      }
+    }
+
+    /**
+     * Renders the feedback summary banner when the user has clicked "Check Order".
+     */
+    function renderFeedbackBanner() {
+      const currentEssay = ESSAYS[state.currentEssayIndex];
+      const results = state.checkedResultsByEssay[currentEssay.id];
+
+      if (!results) {
+        feedbackBannerEl.classList.add('hidden');
+        return;
+      }
+
+      const correctCount = results.filter(Boolean).length;
+      const allCorrect = correctCount === 4;
+
+      feedbackBannerEl.classList.remove('hidden');
+
+      if (allCorrect) {
+        feedbackBannerEl.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/90 text-emerald-950 animate-fade-in';
+        feedbackIconEl.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-emerald-600 text-white';
+        feedbackIconEl.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        `;
+        feedbackTitleEl.textContent = 'Excellent work! All 4 paragraphs are in the ideal IELTS order.';
+        feedbackSubtitleEl.textContent = 'Review the structural explanations below each paragraph to reinforce how cohesive devices link the essay together.';
+        feedbackSubtitleEl.className = 'text-xs sm:text-sm mt-0.5 text-emerald-800';
+
+        // Show "Next Essay" button if there is another unsolved or next essay
+        if (state.currentEssayIndex < ESSAYS.length - 1) {
+          nextEssayBtn.classList.remove('hidden');
+          nextEssayBtn.querySelector('span').textContent = `Continue to Essay ${state.currentEssayIndex + 2}`;
+        } else if (state.solvedEssays.size < ESSAYS.length) {
+          const firstUnsolvedIdx = ESSAYS.findIndex((e) => !state.solvedEssays.has(e.id));
+          nextEssayBtn.classList.remove('hidden');
+          nextEssayBtn.querySelector('span').textContent = `Go to Essay ${firstUnsolvedIdx + 1}`;
+        } else {
+          nextEssayBtn.classList.add('hidden');
+        }
+      } else {
+        feedbackBannerEl.className = 'rounded-2xl p-4 sm:p-5 border border-amber-200 bg-amber-50/90 text-amber-950 animate-fade-in';
+        feedbackIconEl.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-amber-500 text-white';
+        feedbackIconEl.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        `;
+        feedbackTitleEl.textContent = `${correctCount} of 4 paragraphs are in the correct position.`;
+        feedbackSubtitleEl.textContent = 'Adjust the highlighted cards below using drag-and-drop or the Up/Down arrows, then click "Check Order" again.';
+        feedbackSubtitleEl.className = 'text-xs sm:text-sm mt-0.5 text-amber-800';
+        nextEssayBtn.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Renders the 4 sortable paragraph cards with slot badges, drag handlers,
+     * Up/Down buttons, evaluation states, and structural tips.
+     */
+    function renderParagraphCards() {
+      const currentEssay = ESSAYS[state.currentEssayIndex];
+      const currentOrder = state.ordersByEssay[currentEssay.id];
+      const results = state.checkedResultsByEssay[currentEssay.id];
+
+      paragraphsListEl.innerHTML = currentOrder.map((paragraph, index) => {
+        const slot = SLOT_LABELS[index];
+        const isChecked = Array.isArray(results);
+        const isCorrect = isChecked ? results[index] : null;
+
+        // Card styling based on check status
+        let borderClasses = 'border-slate-200 bg-white hover:border-indigo-300';
+        let slotBadgeClasses = 'bg-slate-100 text-slate-700 border-slate-200';
+        let statusBadgeHtml = '';
+
+        if (isChecked) {
+          if (isCorrect) {
+            borderClasses = 'border-emerald-400 bg-emerald-50/35 ring-1 ring-emerald-400/30';
+            slotBadgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+            statusBadgeHtml = `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Correct: ${paragraph.role}
+              </span>
+            `;
+          } else {
+            borderClasses = 'border-rose-300 bg-rose-50/35 ring-1 ring-rose-300/30';
+            slotBadgeClasses = 'bg-rose-600 text-white border-rose-600';
+            statusBadgeHtml = `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-rose-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+                Incorrect position
+              </span>
+            `;
+          }
+        }
+
+        // Show structural explanation if either:
+        // 1. User toggled "Show Cohesion Hints" ON (shows cohesive markers/clue without giving away slot number directly), OR
+        // 2. The card has been checked and is in the correct position (shows full role + explanation)
+        const showExplanationBox = (isChecked && isCorrect) || state.showHints;
+
+        return `
+          <article
+            class="paragraph-card rounded-2xl border-2 p-4 sm:p-5 shadow-xs ${borderClasses}"
+            draggable="true"
+            data-index="${index}"
+            ondragstart="handleDragStart(event, ${index})"
+            ondragover="handleDragOver(event)"
+            ondragenter="handleDragEnter(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event, ${index})"
+            ondragend="handleDragEnd(event)"
+          >
+            <div class="flex flex-col sm:flex-row gap-4">
+              <!-- Left Column: Slot Indicator + Drag Handle -->
+              <div class="flex sm:flex-col items-center justify-between sm:justify-start gap-2 sm:w-32 shrink-0 border-b sm:border-b-0 sm:border-r border-slate-100 pb-3 sm:pb-0 sm:pr-4">
+                <div class="flex items-center sm:flex-col sm:items-start gap-2 w-full">
+                  <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-bold border ${slotBadgeClasses}">
+                    ${slot.title}
+                  </span>
+                  <span class="text-xs font-medium text-slate-500">
+                    ${slot.subtitle}
+                  </span>
+                </div>
+
+                <!-- Drag Grip Visual Cue (Desktop & Touch friendly) -->
+                <div class="flex items-center gap-1.5 text-slate-400 hover:text-indigo-600 cursor-grab active:cursor-grabbing select-none sm:mt-auto pt-0.5" title="Drag to reorder">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+                  </svg>
+                  <span class="text-[11px] font-medium uppercase tracking-wider">Drag</span>
+                </div>
+              </div>
+
+              <!-- Center Column: Paragraph Text & Optional Structural Feedback -->
+              <div class="flex-1 min-w-0 space-y-3">
+                ${statusBadgeHtml ? `<div class="flex flex-wrap items-center gap-2">${statusBadgeHtml}</div>` : ''}
+
+                <p class="font-serif text-[15px] sm:text-base text-slate-800 leading-relaxed">
+                  ${paragraph.text}
+                </p>
+
+                ${
+                  showExplanationBox
+                    ? `
+                    <div class="rounded-xl p-3.5 text-xs sm:text-sm border ${
+                      isChecked && isCorrect
+                        ? 'bg-emerald-50/90 border-emerald-200 text-emerald-900'
+                        : 'bg-amber-50/80 border-amber-200/90 text-amber-950'
+                    } animate-fade-in">
+                      <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                        <span class="font-bold">
+                          ${isChecked && isCorrect ? 'Structural Analysis:' : 'Cohesion Clue:'}
+                        </span>
+                        ${paragraph.cohesiveMarkers
+                          .map(
+                            (marker) =>
+                              `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/80 border border-current/15">${marker}</span>`
+                          )
+                          .join('')}
+                      </div>
+                      <p class="leading-relaxed opacity-95">${paragraph.hint}</p>
+                    </div>
+                  `
+                    : ''
+                }
+              </div>
+
+              <!-- Right Column: Accessible Up / Down Reorder Buttons -->
+              <div class="flex sm:flex-col items-center justify-end sm:justify-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                <button
+                  type="button"
+                  onclick="moveParagraph(${index}, -1)"
+                  ${index === 0 ? 'disabled' : ''}
+                  aria-label="Move paragraph up to Position ${index}"
+                  title="Move Up"
+                  class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="moveParagraph(${index}, 1)"
+                  ${index === currentOrder.length - 1 ? 'disabled' : ''}
+                  aria-label="Move paragraph down to Position ${index + 2}"
+                  title="Move Down"
+                  class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Switches the active essay tab.
+     */
+    function selectEssay(index) {
+      state.currentEssayIndex = index;
+      renderAll();
+    }
+
+    /**
+     * Moves a paragraph up (-1) or down (+1) via button click.
+     */
+    function moveParagraph(fromIndex, direction) {
+      const toIndex = fromIndex + direction;
+      const currentEssay = ESSAYS[state.currentEssayIndex];
+      const list = state.ordersByEssay[currentEssay.id];
+
+      if (toIndex < 0 || toIndex >= list.length) return;
+
+      // Swap items
+      const updated = [...list];
+      const [movedItem] = updated.splice(fromIndex, 1);
+      updated.splice(toIndex, 0, movedItem);
+
+      state.ordersByEssay[currentEssay.id] = updated;
+      // Clear previous check highlights when user modifies order
+      state.checkedResultsByEssay[currentEssay.id] = null;
+
+      renderAll();
+    }
+
+    /* ==========================================================================
+       Drag-and-Drop Event Handlers
+       ========================================================================== */
+    function handleDragStart(event, index) {
+      state.draggedIndex = index;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', String(index));
+      // Add subtle visual styling after drag image capture
+      requestAnimationFrame(() => {
+        event.target.classList.add('dragging');
+      });
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+    }
+
+    function handleDragEnter(event) {
+      event.preventDefault();
+      const card = event.target.closest('.paragraph-card');
+      if (card && Number(card.dataset.index) !== state.draggedIndex) {
+        card.classList.add('drag-over');
+      }
+    }
+
+    function handleDragLeave(event) {
+      const card = event.target.closest('.paragraph-card');
+      if (card && !card.contains(event.relatedTarget)) {
+        card.classList.remove('drag-over');
+      }
+    }
+
+    function handleDrop(event, dropIndex) {
+      event.preventDefault();
+      const card = event.target.closest('.paragraph-card');
+      if (card) card.classList.remove('drag-over');
+
+      const fromIndex = state.draggedIndex;
+      if (fromIndex === null || fromIndex === dropIndex) return;
+
+      const currentEssay = ESSAYS[state.currentEssayIndex];
+      const updated = [...state.ordersByEssay[currentEssay.id]];
+      const [draggedItem] = updated.splice(fromIndex, 1);
+      updated.splice(dropIndex, 0, draggedItem);
+
+      state.ordersByEssay[currentEssay.id] = updated;
+      state.checkedResultsByEssay[currentEssay.id] = null;
+      state.draggedIndex = null;
+
+      renderAll();
+    }
+
+    function handleDragEnd(event) {
+      state.draggedIndex = null;
+      document.querySelectorAll('.paragraph-card').forEach((el) => {
+        el.classList.remove('dragging', 'drag-over');
+      });
+    }
+
+    /* ==========================================================================
+       Action Button Listeners
+       ========================================================================== */
+    checkOrderBtn.addEventListener('click', () => {
+      const currentEssay = ESSAYS[state.currentEssayIndex];
+      const currentOrder = state.ordersByEssay[currentEssay.id];
+
+      const results = currentOrder.map((paragraph, idx) => paragraph.correctIndex === idx);
+      state.checkedResultsByEssay[currentEssay.id] = results;
+
+      if (results.every(Boolean)) {
+        state.solvedEssays.add(currentEssay.id);
+      }
+
+      renderAll();
+      feedbackBannerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    shuffleBtn.addEventListener('click', () => {
+      const currentEssay = ESSAYS[state.currentEssayIndex];
+      state.ordersByEssay[currentEssay.id] = createScrambledOrder(currentEssay.paragraphs);
+      state.checkedResultsByEssay[currentEssay.id] = null;
+      renderAll();
+    });
+
+    toggleHintsBtn.addEventListener('click', () => {
+      state.showHints = !state.showHints;
+      toggleHintsBtn.setAttribute('aria-pressed', String(state.showHints));
+
+      if (state.showHints) {
+        toggleHintsBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+        toggleHintsBtn.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+        hintsBtnLabel.textContent = 'Hide Cohesion Hints';
+      } else {
+        toggleHintsBtn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        toggleHintsBtn.classList.remove('bg-amber-50', 'text-amber-900', 'border-amber-300');
+        hintsBtnLabel.textContent = 'Show Cohesion Hints';
+      }
+
+      renderParagraphCards();
+    });
+
+    nextEssayBtn.addEventListener('click', () => {
+      if (state.currentEssayIndex < ESSAYS.length - 1) {
+        selectEssay(state.currentEssayIndex + 1);
+      } else {
+        const firstUnsolvedIdx = ESSAYS.findIndex((e) => !state.solvedEssays.has(e.id));
+        if (firstUnsolvedIdx !== -1) {
+          selectEssay(firstUnsolvedIdx);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Boot application
+    initializeApp();
+  </script>
+</body>
+</html>
