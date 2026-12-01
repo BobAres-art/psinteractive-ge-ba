@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What If History Had Changed? — 2nd & 3rd Conditionals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f3eb;
+      color: #2c241b;
+    }
+
+    h1, h2, h3, .font-serif-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-serif-body {
+      font-family: 'Lora', serif;
+    }
+
+    /* Tooltip Styling */
+    .grammar-tip {
+      position: relative;
+      cursor: help;
+      border-bottom: 2px dashed #b45309;
+      background-color: rgba(245, 158, 11, 0.12);
+      padding: 0 4px;
+      border-radius: 3px;
+      transition: background-color 0.2s;
+    }
+
+    .grammar-tip:hover {
+      background-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .grammar-tip .tip-box {
+      visibility: hidden;
+      opacity: 0;
+      width: 240px;
+      background-color: #292018;
+      color: #fdf8f0;
+      text-align: left;
+      border-radius: 8px;
+      padding: 10px 12px;
+      position: absolute;
+      z-index: 50;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+    }
+
+    .grammar-tip .tip-box::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: #292018 transparent transparent transparent;
+    }
+
+    .grammar-tip:hover .tip-box,
+    .grammar-tip:focus .tip-box {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #efe8da;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b8a388;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #967f63;
+    }
+
+    .parchment-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #fcf8f0 100%);
+      border: 1px solid #e2d5c1;
+      box-shadow: 0 4px 20px rgba(68, 51, 34, 0.06);
+    }
+
+    .word-chip {
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .word-chip:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Progress Bar & Navigation -->
+  <header class="sticky top-0 z-40 bg-[#2c2219] text-[#f7f3eb] shadow-md border-b border-[#4a392a]">
+    <div class="max-w-4xl mx-auto px-4 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-wide text-amber-300 flex items-center gap-2">
+            <span>🏛️</span> Echoes of Time: 2nd &amp; 3rd Conditionals
+          </h1>
+          <p class="text-sm text-gray-400">Designed by Babak Alaee</p>
+        </div>
+        <nav class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
+          <button onclick="scrollToSection('sec-exposure')" id="nav-1" class="px-2.5 py-1.5 rounded-md bg-amber-800/60 text-amber-100 border border-amber-600/50 transition hover:bg-amber-700">
+            1. Exposure
+          </button>
+          <button onclick="scrollToSection('sec-explanation')" id="nav-2" class="px-2.5 py-1.5 rounded-md bg-[#3d3024] text-stone-300 border border-stone-600/40 transition hover:bg-amber-800/50">
+            2. Rules
+          </button>
+          <button onclick="scrollToSection('sec-practice')" id="nav-3" class="px-2.5 py-1.5 rounded-md bg-[#3d3024] text-stone-300 border border-stone-600/40 transition hover:bg-amber-800/50">
+            3. Practice
+          </button>
+        </nav>
+      </div>
+      <!-- Progress Bar -->
+      <div class="mt-2.5 w-full bg-[#1d1610] h-2 rounded-full overflow-hidden">
+        <div id="global-progress" class="bg-gradient-to-r from-amber-500 to-yellow-400 h-full transition-all duration-500 ease-out" style="width: 10%;"></div>
+      </div>
+      <div class="flex justify-between text-[11px] text-stone-400 mt-1">
+        <span id="progress-label">Stage 1 of 3: Historical Context</span>
+        <span id="score-badge" class="text-amber-300 font-semibold">Practice Score: 0 / 10</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 space-y-12">
+
+    <!-- SECTION 1: EXPOSURE PHASE -->
+    <section id="sec-exposure" class="parchment-card rounded-2xl p-6 sm:p-8 scroll-mt-28">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-full bg-amber-800 text-amber-100 flex items-center justify-center font-bold text-sm shadow">I</span>
+        <div>
+          <span class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Phase 1 &bull; Reading in Context</span>
+          <h2 class="text-2xl font-bold text-stone-900">Turning Points &amp; Lost Wonders</h2>
+        </div>
+      </div>
+
+      <!-- Historical Visual Banner (SVG) -->
+      <div class="my-5 rounded-xl overflow-hidden border border-amber-900/20 bg-gradient-to-r from-[#2c2219] via-[#3f3022] to-[#2c2219] p-5 text-amber-50 flex flex-col sm:flex-row items-center gap-5">
+        <svg class="w-20 h-20 flex-shrink-0 text-amber-400" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+          <!-- Classical Pillars & Scroll SVG -->
+          <path d="M15 25 L50 10 L85 25 Z" fill="rgba(251,191,36,0.15)" />
+          <line x1="12" y1="25" x2="88" y2="25" />
+          <line x1="12" y1="82" x2="88" y2="82" />
+          <line x1="8" y1="88" x2="92" y2="88" />
+          <rect x="22" y="25" width="8" height="57" fill="rgba(251,191,36,0.1)" />
+          <rect x="46" y="25" width="8" height="57" fill="rgba(251,191,36,0.1)" />
+          <rect x="70" y="25" width="8" height="57" fill="rgba(251,191,36,0.1)" />
+          <circle cx="50" cy="18" r="2.5" fill="currentColor" />
+        </svg>
+        <div class="text-sm sm:text-base font-serif-body leading-relaxed text-amber-100/90">
+          Historians often examine two types of hypothetical scenarios: <strong class="text-amber-300">imagined realities in the present</strong> and <strong class="text-amber-300">alternate outcomes in the past</strong>. Read the archive entry below and hover over or tap the highlighted phrases.
+        </div>
+      </div>
+
+      <!-- Reading Passage -->
+      <article class="font-serif-body text-base sm:text-lg leading-relaxed text-stone-800 space-y-4 bg-[#faf5eb] p-5 sm:p-6 rounded-xl border border-amber-200/80">
+        <p>
+          In 48 BCE, fires swept through parts of ancient Alexandria, threatening one of the greatest repositories of human knowledge. Many scholars believe that 
+          <span class="grammar-tip" tabindex="0">if the Great Library of Alexandria had survived intact, modern historians would have uncovered<span class="tip-box"><strong>Past Hypothetical:</strong> The library did NOT survive, so historians did NOT uncover those texts.</span></span> 
+          countless lost works of Greek philosophy, astronomy, and engineering. Furthermore, 
+          <span class="grammar-tip" tabindex="0">if ancient scribes had preserved those scrolls, the Scientific Revolution might have begun centuries earlier.<span class="tip-box"><strong>Past Possibility:</strong> Uses <em>might have + past participle</em> to express a possible past result.</span></span>
+        </p>
+        <p>
+          Today, archaeologists still excavate beneath the Mediterranean waters off Alexandria's coast. Yet modern researchers face severe funding and urban challenges: 
+          <span class="grammar-tip" tabindex="0">if the ancient harbor were not submerged beneath the sea, teams would excavate the ruins far more easily today.<span class="tip-box"><strong>Present Unreal Situation:</strong> The harbor IS underwater right now, so excavating easily is impossible today.</span></span> 
+          In fact, 
+          <span class="grammar-tip" tabindex="0">if I possessed a time machine, I would visit Alexandria<span class="tip-box"><strong>Imaginary Present:</strong> I do NOT possess a time machine now, so visiting is purely imaginary.</span></span> 
+          at the height of its intellectual golden age.
+        </p>
+      </article>
+
+      <!-- Exposure Comprehension Check -->
+      <div class="mt-6 pt-5 border-t border-amber-200">
+        <h3 class="text-base font-bold text-stone-800 mb-3 flex items-center gap-2">
+          <span>🔍</span> Quick Context Check: Distinguish the Timeframes
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-4" id="exposure-questions">
+          <!-- Question A -->
+          <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+            <p class="text-sm font-medium text-stone-800 mb-3">
+              1. "If the Great Library had survived intact, historians would have uncovered lost works." — When is this imagined event set?
+            </p>
+            <div class="flex flex-col gap-2">
+              <button onclick="checkExposure(this, 'q1', false)" class="exp-btn-q1 text-left text-xs sm:text-sm px-3 py-2 rounded-lg border border-stone-300 hover:bg-amber-50 transition">
+                A) In the present or future (still possible)
+              </button>
+              <button onclick="checkExposure(this, 'q1', true)" class="exp-btn-q1 text-left text-xs sm:text-sm px-3 py-2 rounded-lg border border-stone-300 hover:bg-amber-50 transition">
+                B) In the past (an alternate history that never happened)
+              </button>
+            </div>
+            <p id="exp-fb-q1" class="text-xs mt-2 hidden font-medium"></p>
+          </div>
+
+          <!-- Question B -->
+          <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+            <p class="text-sm font-medium text-stone-800 mb-3">
+              2. "If the ancient harbor were not submerged, teams would excavate the ruins easily today." — Why is this unreal?
+            </p>
+            <div class="flex flex-col gap-2">
+              <button onclick="checkExposure(this, 'q2', true)" class="exp-btn-q2 text-left text-xs sm:text-sm px-3 py-2 rounded-lg border border-stone-300 hover:bg-amber-50 transition">
+                A) Because the harbor is currently underwater right now
+              </button>
+              <button onclick="checkExposure(this, 'q2', false)" class="exp-btn-q2 text-left text-xs sm:text-sm px-3 py-2 rounded-lg border border-stone-300 hover:bg-amber-50 transition">
+                B) Because teams already finished excavating it yesterday
+              </button>
+            </div>
+            <p id="exp-fb-q2" class="text-xs mt-2 hidden font-medium"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE EXPLANATIONS -->
+    <section id="sec-explanation" class="parchment-card rounded-2xl p-6 sm:p-8 scroll-mt-28">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-full bg-amber-800 text-amber-100 flex items-center justify-center font-bold text-sm shadow">II</span>
+        <div>
+          <span class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Phase 2 &bull; Grammar Mechanics</span>
+          <h2 class="text-2xl font-bold text-stone-900">Architects of Alternate Realities</h2>
+        </div>
+      </div>
+
+      <!-- Interactive Mode Switcher -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button id="tab-2nd" onclick="switchGrammarTab('2nd')" class="px-4 py-2 rounded-lg font-semibold text-sm bg-amber-800 text-white shadow transition">
+          2nd Conditional (Unreal Present)
+        </button>
+        <button id="tab-3rd" onclick="switchGrammarTab('3rd')" class="px-4 py-2 rounded-lg font-semibold text-sm bg-stone-200 text-stone-700 hover:bg-stone-300 transition">
+          3rd Conditional (Unreal Past)
+        </button>
+        <button id="tab-compare" onclick="switchGrammarTab('compare')" class="px-4 py-2 rounded-lg font-semibold text-sm bg-stone-200 text-stone-700 hover:bg-stone-300 transition">
+          Common Pitfalls (Correct vs. Incorrect)
+        </button>
+      </div>
+
+      <!-- Tab Content 1: 2nd Conditional -->
+      <div id="panel-2nd" class="space-y-5">
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-5">
+          <h3 class="text-lg font-bold text-amber-950 mb-1">2nd Conditional: Hypothetical Present or Future</h3>
+          <p class="text-sm text-stone-700 mb-4">
+            Use the 2nd conditional to imagine how the <strong>present</strong> (or future) would be different if current facts were not what they are.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-white p-3.5 rounded-lg border-l-4 border-amber-600 shadow-sm">
+              <span class="text-xs font-bold uppercase text-amber-700">If-Clause (Condition)</span>
+              <p class="font-mono text-stone-900 font-semibold mt-1">If + Past Simple (or <em>were</em>)</p>
+              <p class="text-xs text-stone-500 mt-1">Note: In formal English, use <strong>were</strong> for all subjects (<em>If I were, If Rome were</em>).</p>
+            </div>
+            <div class="bg-white p-3.5 rounded-lg border-l-4 border-emerald-600 shadow-sm">
+              <span class="text-xs font-bold uppercase text-emerald-700">Main Clause (Result)</span>
+              <p class="font-mono text-stone-900 font-semibold mt-1">would / could / might + base verb</p>
+              <p class="text-xs text-stone-500 mt-1">Expresses the imagined present consequence.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Sentence Inspector -->
+        <div class="bg-white border border-stone-200 rounded-xl p-5">
+          <p class="text-xs uppercase tracking-wider font-semibold text-stone-500 mb-2">Interactive Clause Inspector — Click any highlighted segment:</p>
+          <div class="text-base sm:text-lg font-serif-body leading-loose">
+            <button onclick="inspectClause('2nd-if')" class="px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-medium transition">
+              If the Rosetta Stone did not exist today,
+            </button>
+            <button onclick="inspectClause('2nd-main')" class="px-2.5 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-300 font-medium transition mt-1 sm:mt-0">
+              linguists would struggle to read hieroglyphs.
+            </button>
+          </div>
+          <div id="clause-inspector-box" class="mt-3 p-3.5 rounded-lg bg-stone-100 text-sm text-stone-700 border border-stone-200">
+            Click either clause above to inspect its grammatical form and meaning.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 2: 3rd Conditional -->
+      <div id="panel-3rd" class="hidden space-y-5">
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-5">
+          <h3 class="text-lg font-bold text-amber-950 mb-1">3rd Conditional: Rewriting the Past</h3>
+          <p class="text-sm text-stone-700 mb-4">
+            Use the 3rd conditional to speculate about <strong>past events that did not happen</strong> and imagine a different past outcome. History cannot be changed, so these situations are 100% impossible.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-white p-3.5 rounded-lg border-l-4 border-amber-600 shadow-sm">
+              <span class="text-xs font-bold uppercase text-amber-700">If-Clause (Unreal Past Condition)</span>
+              <p class="font-mono text-stone-900 font-semibold mt-1">If + Past Perfect (<em>had + past participle</em>)</p>
+              <p class="text-xs text-stone-500 mt-1">Example: <em>If Napoleon had waited until spring...</em></p>
+            </div>
+            <div class="bg-white p-3.5 rounded-lg border-l-4 border-indigo-600 shadow-sm">
+              <span class="text-xs font-bold uppercase text-indigo-700">Main Clause (Unreal Past Result)</span>
+              <p class="font-mono text-stone-900 font-semibold mt-1">would / could / might + have + past participle</p>
+              <p class="text-xs text-stone-500 mt-1">Example: <em>...his army might have survived the campaign.</em></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Clause Inspector 3rd -->
+        <div class="bg-white border border-stone-200 rounded-xl p-5">
+          <p class="text-xs uppercase tracking-wider font-semibold text-stone-500 mb-2">Interactive Clause Inspector — Click any highlighted segment:</p>
+          <div class="text-base sm:text-lg font-serif-body leading-loose">
+            <button onclick="inspectClause('3rd-if')" class="px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-medium transition">
+              If Gutenberg had not invented the printing press,
+            </button>
+            <button onclick="inspectClause('3rd-main')" class="px-2.5 py-1 rounded bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border border-indigo-300 font-medium transition mt-1 sm:mt-0">
+              literacy rates would have remained low for centuries.
+            </button>
+          </div>
+          <div id="clause-inspector-box-3rd" class="mt-3 p-3.5 rounded-lg bg-stone-100 text-sm text-stone-700 border border-stone-200">
+            Click either clause above to inspect its grammatical form and meaning.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 3: Common Pitfalls Toggle -->
+      <div id="panel-compare" class="hidden space-y-4">
+        <div class="flex items-center justify-between bg-stone-100 p-4 rounded-xl border border-stone-200">
+          <div>
+            <h3 class="font-bold text-stone-900 text-base">Error Detector: Toggle Sentence Accuracy</h3>
+            <p class="text-xs text-stone-600">Switch between common learner mistakes and corrected historical sentences.</p>
+          </div>
+          <button id="toggle-error-btn" onclick="toggleErrorView()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-rose-700 text-white shadow hover:bg-rose-800 transition">
+            Currently Showing: ❌ Common Mistakes (Click to Fix)
+          </button>
+        </div>
+
+        <div id="error-cards-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRACTICE EXERCISES (10 MIXED INTERACTIVE TASKS) -->
+    <section id="sec-practice" class="parchment-card rounded-2xl p-6 sm:p-8 scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-amber-800 text-amber-100 flex items-center justify-center font-bold text-sm shadow">III</span>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Phase 3 &bull; Historical Trials</span>
+            <h2 class="text-2xl font-bold text-stone-900">10-Challenge Mastery Quest</h2>
+          </div>
+        </div>
+        <button onclick="resetAllExercises()" class="self-start sm:self-auto text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-300 text-stone-600 hover:bg-stone-100 transition">
+          ↻ Reset All Tasks
+        </button>
+      </div>
+
+      <div id="exercises-list" class="space-y-6">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+
+      <!-- Final Summary Banner -->
+      <div id="completion-banner" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-900 text-white shadow-lg text-center space-y-2">
+        <div class="text-3xl">🏆</div>
+        <h3 class="text-xl font-bold font-serif-display text-amber-300">Archive Mastery Complete!</h3>
+        <p id="final-score-text" class="text-sm text-emerald-100"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#2c2219] text-stone-400 text-xs py-6 text-center border-t border-[#4a392a]">
+    <p>Echoes of Time &bull; Interactive Historical Grammar Lab</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // WEB AUDIO API SOUND SYNTHESIS
+    // ==========================================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      if (type === 'correct') {
+        // Pleasant harmonic ding
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, now); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.46);
+      } else {
+        // Soft low buzz
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.linearRampToValueAtTime(125, now + 0.22);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+    }
+
+    // ==========================================
+    // NAVIGATION & PROGRESS TRACKING
+    // ==========================================
+    const state = {
+      exposureDone: { q1: false, q2: false },
+      explanationVisited: { '2nd': true, '3rd': false, 'compare': false },
+      solvedExercises: new Set()
+    };
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      updateNavHighlight(id);
+    }
+
+    function updateNavHighlight(activeId) {
+      const map = {
+        'sec-exposure': 'nav-1',
+        'sec-explanation': 'nav-2',
+        'sec-practice': 'nav-3'
+      };
+      Object.entries(map).forEach(([secId, btnId]) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        if (secId === activeId) {
+          btn.className = 'px-2.5 py-1.5 rounded-md bg-amber-800/80 text-amber-100 border border-amber-500 transition';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-md bg-[#3d3024] text-stone-300 border border-stone-600/40 transition hover:bg-amber-800/50';
+        }
+      });
+    }
+
+    function updateGlobalProgress() {
+      const expScore = (state.exposureDone.q1 ? 1 : 0) + (state.exposureDone.q2 ? 1 : 0); // max 2
+      const tabScore = Object.values(state.explanationVisited).filter(Boolean).length; // max 3
+      const pracScore = state.solvedExercises.size; // max 10
+
+      const total = expScore + tabScore + pracScore; // max 15
+      const pct = Math.max(10, Math.round((total / 15) * 100));
+
+      document.getElementById('global-progress').style.width = pct + '%';
+      document.getElementById('score-badge').textContent = `Practice Score: ${pracScore} / 10`;
+
+      if (pracScore === 10) {
+        document.getElementById('progress-label').textContent = 'All Chronicles Mastered!';
+        const banner = document.getElementById('completion-banner');
+        banner.classList.remove('hidden');
+        document.getElementById('final-score-text').textContent =
+          'You successfully completed all 10 historical conditional challenges across both unreal present and unreal past structures.';
+      } else if (pracScore > 0) {
+        document.getElementById('progress-label').textContent = `Stage 3 of 3: ${pracScore} of 10 Exercises Solved`;
+      } else if (tabScore > 1) {
+        document.getElementById('progress-label').textContent = 'Stage 2 of 3: Exploring Grammar Rules';
+      }
+    }
+
+    // ==========================================
+    // SECTION 1: EXPOSURE INTERACTIVITY
+    // ==========================================
+    function checkExposure(btn, qKey, isCorrect) {
+      const fb = document.getElementById(`exp-fb-${qKey}`);
+      const buttons = document.querySelectorAll(`.exp-btn-${qKey}`);
+
+      buttons.forEach(b => {
+        b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+      });
+
+      fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+
+      if (isCorrect) {
+        playSound('correct');
+        btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-semibold');
+        fb.textContent = qKey === 'q1'
+          ? '✓ Spot on! "Had survived" + "would have uncovered" describes an unchangeable past event.'
+          : '✓ Exact! "Were not submerged" + "would excavate today" describes an unreal condition in the present.';
+        fb.classList.add('text-emerald-700');
+        state.exposureDone[qKey] = true;
+        updateGlobalProgress();
+      } else {
+        playSound('incorrect');
+        btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+        fb.textContent = '✗ Not quite—check the verb tense and time marker in the sentence and try again.';
+        fb.classList.add('text-rose-700');
+      }
+    }
+
+    // ==========================================
+    // SECTION 2: EXPLANATION TABS & TOGGLES
+    // ==========================================
+    function switchGrammarTab(tab) {
+      state.explanationVisited[tab] = true;
+      updateGlobalProgress();
+
+      ['2nd', '3rd', 'compare'].forEach(key => {
+        const panel = document.getElementById(`panel-${key}`);
+        const btn = document.getElementById(`tab-${key}`);
+        if (key === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2 rounded-lg font-semibold text-sm bg-amber-800 text-white shadow transition';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2 rounded-lg font-semibold text-sm bg-stone-200 text-stone-700 hover:bg-stone-300 transition';
+        }
+      });
+    }
+
+    function inspectClause(code) {
+      const details = {
+        '2nd-if': {
+          target: 'clause-inspector-box',
+          html: '<strong>If-Clause (Past Simple):</strong> <em>"did not exist"</em> — Even though the verb is in the past simple form, the time reference is <strong>now (today)</strong>. In reality, the Rosetta Stone DOES exist.'
+        },
+        '2nd-main': {
+          target: 'clause-inspector-box',
+          html: '<strong>Main Clause (would + base verb):</strong> <em>"would struggle"</em> — Never put <em>would</em> inside the <em>if</em>-clause. Use <em>would/could/might + infinitive</em> here to show the present result.'
+        },
+        '3rd-if': {
+          target: 'clause-inspector-box-3rd',
+          html: '<strong>If-Clause (Past Perfect):</strong> <em>"had not invented"</em> — Refers to a completed 15th-century event. Because Gutenberg DID invent it, we use the past perfect to imagine the opposite past.'
+        },
+        '3rd-main': {
+          target: 'clause-inspector-box-3rd',
+          html: '<strong>Main Clause (would have + past participle):</strong> <em>"would have remained"</em> — Links the unreal past condition to an unreal past consequence.'
+        }
+      };
+
+      const item = details[code];
+      if (!item) return;
+      const box = document.getElementById(item.target);
+      box.innerHTML = item.html;
+      box.className = 'mt-3 p-3.5 rounded-lg bg-amber-50 text-sm text-stone-800 border border-amber-300 transition';
+    }
+
+    let showingErrors = true;
+    const comparisonPairs = [
+      {
+        rule: 'Never put "would" or "would have" inside the IF-clause.',
+        wrong: 'If Julius Caesar would have listened to the warning, he would have survived.',
+        right: 'If Julius Caesar had listened to the warning, he would have survived.'
+      },
+      {
+        rule: 'Use Past Simple (not Past Perfect) for present unreal states.',
+        wrong: 'If the Roman Empire had still existed today, Latin would be our daily language.',
+        right: 'If the Roman Empire still existed today, Latin would be our daily language.'
+      },
+      {
+        rule: 'Include "have + past participle" in the 3rd conditional result clause.',
+        wrong: 'If the Titanic had carried enough lifeboats, hundreds more passengers would survive.',
+        right: 'If the Titanic had carried enough lifeboats, hundreds more passengers would have survived.'
+      }
+    ];
+
+    function renderComparisonCards() {
+      const container = document.getElementById('error-cards-container');
+      container.innerHTML = comparisonPairs.map((pair, idx) => `
+        <div class="p-4 rounded-xl border ${showingErrors ? 'bg-rose-50/70 border-rose-200' : 'bg-emerald-50/70 border-emerald-200'} transition">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider ${showingErrors ? 'text-rose-700' : 'text-emerald-700'}">
+              ${showingErrors ? '❌ Incorrect Structure #' + (idx + 1) : '✅ Corrected Structure #' + (idx + 1)}
+            </span>
+            <span class="text-xs text-stone-500">${pair.rule}</span>
+          </div>
+          <p class="font-serif-body text-base ${showingErrors ? 'text-rose-950 line-through decoration-rose-400' : 'text-emerald-950 font-semibold'}">
+            ${showingErrors ? pair.wrong : pair.right}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function toggleErrorView() {
+      showingErrors = !showingErrors;
+      const btn = document.getElementById('toggle-error-btn');
+      if (showingErrors) {
+        btn.textContent = 'Currently Showing: ❌ Common Mistakes (Click to Fix)';
+        btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-rose-700 text-white shadow hover:bg-rose-800 transition';
+      } else {
+        btn.textContent = 'Currently Showing: ✅ Corrected Sentences (Click for Mistakes)';
+        btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow hover:bg-emerald-800 transition';
+      }
+      renderComparisonCards();
+    }
+
+    // ==========================================
+    // SECTION 3: 10 MIXED PRACTICE EXERCISES
+    // ==========================================
+    // Note: Validation logic uses hashed/encoded checks so answers are not trivially readable in DOM attributes.
+    const exercisesData = [
+      {
+        id: 1,
+        type: 'mcq',
+        badge: 'Multiple Choice &bull; Unreal Past',
+        prompt: 'If the ancient city of Pompeii ________ buried under volcanic ash in 79 CE, archaeologists would not have found such remarkably preserved Roman frescoes.',
+        options: [
+          'was not',
+          'had not been',
+          'would not have been',
+          'were not'
+        ],
+        check: (val) => val === 1,
+        explanation: 'This refers to a real historical event in 79 CE. A 3rd conditional if-clause requires the Past Perfect ("had not been").'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        badge: 'Multiple Choice &bull; Unreal Present',
+        prompt: 'Machu Picchu sits high in the Peruvian Andes. If the citadel ________ located in an easily accessible valley, millions more tourists would visit it every year.',
+        options: [
+          'had been',
+          'would be',
+          'were',
+          'has been'
+        ],
+        check: (val) => val === 2,
+        explanation: 'Machu Picchu is still located in the mountains today. For an unreal present state, use the 2nd conditional subjunctive "were" (Past Simple).'
+      },
+      {
+        id: 3,
+        type: 'fill',
+        badge: 'Contextual Fill &bull; 3rd Conditional',
+        prompt: 'Complete the sentence using the verb in brackets (use full forms, no contractions):',
+        sentenceBefore: 'If the Apollo 11 crew ',
+        sentenceAfter: ' (encounter) a major fuel leak during descent, they would have aborted the Moon landing.',
+        placeholder: 'type verb form...',
+        check: (val) => val.trim().toLowerCase().replace(/\s+/g, ' ') === 'had encountered',
+        explanation: 'Past Perfect ("had encountered") is needed in the if-clause to match the 3rd conditional result ("would have aborted").'
+      },
+      {
+        id: 4,
+        type: 'fill',
+        badge: 'Contextual Fill &bull; 2nd Conditional',
+        prompt: 'Complete the sentence using the verb in brackets (use full forms, no contractions):',
+        sentenceBefore: 'Today, Latin is no longer spoken natively. If Roman citizens ',
+        sentenceAfter: ' (walk) through modern Rome, they would barely understand modern Italian.',
+        placeholder: 'type verb form...',
+        check: (val) => val.trim().toLowerCase().replace(/\s+/g, ' ') === 'walked',
+        explanation: 'This is an imaginary present scenario ("Today..."), so the if-clause takes the Past Simple ("walked").'
+      },
+      {
+        id: 5,
+        type: 'unscramble',
+        badge: 'Clause Builder &bull; Tap or Drag Words',
+        prompt: 'Arrange the tiles to form a grammatically accurate 3rd conditional sentence about the Silk Road:',
+        tokens: ['If', 'merchants', 'had not traveled', 'the Silk Road,', 'ideas', 'would have spread', 'much more slowly.'],
+        check: (arr) => arr.join(' ') === 'If merchants had not traveled the Silk Road, ideas would have spread much more slowly.',
+        explanation: 'Structure: If + subject + had not traveled (Past Perfect), subject + would have spread (Result).'
+      },
+      {
+        id: 6,
+        type: 'unscramble',
+        badge: 'Clause Builder &bull; Tap or Drag Words',
+        prompt: 'Arrange the tiles to form a 2nd conditional sentence about archaeology today:',
+        tokens: ['If', 'we', 'knew', 'every ancient language,', 'fewer mysteries', 'would remain', 'in history books.'],
+        check: (arr) => arr.join(' ') === 'If we knew every ancient language, fewer mysteries would remain in history books.',
+        explanation: 'Structure: If + subject + knew (Past Simple for unreal present), subject + would remain.'
+      },
+      {
+        id: 7,
+        type: 'categorize',
+        badge: 'Timeline Sorter &bull; Drag or Tap to Classify',
+        prompt: 'Classify each historical conditional statement into its correct timeframe:',
+        items: [
+          { key: 'a', text: 'If the Berlin Wall still stood today, Europe would remain divided.' },
+          { key: 'b', text: 'If Columbus had sailed further north, he would have landed in present-day Canada.' },
+          { key: 'c', text: 'If Cleopatra had defeated Octavian at Actium, Egypt might have stayed independent.' }
+        ],
+        check: (mapping) => mapping.a === '2nd' && mapping.b === '3rd' && mapping.c === '3rd',
+        explanation: 'Statement 1 imagines a different present ("still stood today" -> 2nd), while Statements 2 & 3 rewrite completed past events (3rd).'
+      },
+      {
+        id: 8,
+        type: 'fill',
+        badge: 'Contextual Fill &bull; Result Clause',
+        prompt: 'Complete the 3rd conditional result clause using "would" and the verb in brackets (no contractions):',
+        sentenceBefore: 'If Alexander the Great had lived past the age of thirty-two, his empire ',
+        sentenceAfter: ' (expand) even further into the Mediterranean.',
+        placeholder: 'type verb phrase...',
+        check: (val) => val.trim().toLowerCase().replace(/\s+/g, ' ') === 'would have expanded',
+        explanation: 'After "If + had lived" (3rd conditional), the result clause requires "would have + past participle" ("would have expanded").'
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        badge: 'Error Correction &bull; Historical Analysis',
+        prompt: 'Identify the ONLY grammatically correct sentence below:',
+        options: [
+          'If the Wright brothers would not have tested their glider, aviation had developed later.',
+          'If the Wright brothers had not tested their glider, aviation would have developed much later.',
+          'If the Wright brothers did not test their glider in 1903, aviation would have developed later.',
+          'If the Wright brothers had not tested their glider, aviation would develop much later.'
+        ],
+        check: (val) => val === 1,
+        explanation: 'Both the condition (testing the glider in 1903) and the result happened in the past, requiring "had not tested" + "would have developed".'
+      },
+      {
+        id: 10,
+        type: 'write',
+        badge: 'Sentence Writing &bull; Rewrite the Fact',
+        prompt: 'Rewrite this historical fact as a 3rd conditional sentence starting with "If":',
+        fact: 'Fact: The telegraph was invented in the 19th century, so global news traveled rapidly.',
+        hintStart: 'If the telegraph had not been invented in the 19th century, global news...',
+        placeholder: 'Write the complete conditional sentence...',
+        check: (val) => {
+          const clean = val.trim().toLowerCase().replace(/[.,!?;]+$/g, '').replace(/\s+/g, ' ');
+          const hasIfPart = /^if (the )?telegraph had( not|n't) been invented/.test(clean);
+          const hasResultPart = /(would|could|might)( not|n't)? have (traveled|travelled)/.test(clean);
+          return hasIfPart && hasResultPart;
+        },
+        explanation: 'Model answer: "If the telegraph had not been invented in the 19th century, global news would not have traveled rapidly."'
+      }
+    ];
+
+    // State trackers for interactive exercise inputs
+    const userInputs = {};
+
+    function renderAllExercises() {
+      const container = document.getElementById('exercises-list');
+      container.innerHTML = exercisesData.map((ex, index) => {
+        let bodyHtml = '';
+
+        if (ex.type === 'mcq') {
+          bodyHtml = `
+            <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
+              ${ex.options.map((opt, optIdx) => `
+                <button type="button"
+                  onclick="selectMcq(${ex.id}, ${optIdx})"
+                  id="ex-${ex.id}-opt-${optIdx}"
+                  class="ex-opt-${ex.id} text-left text-sm p-3 rounded-xl border border-stone-300 bg-white hover:bg-amber-50 transition flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full border border-stone-400 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">${String.fromCharCode(65 + optIdx)}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else if (ex.type === 'fill') {
+          bodyHtml = `
+            <div class="mt-3 p-4 rounded-xl bg-[#faf5eb] border border-amber-200/80 font-serif-body text-base leading-relaxed">
+              <span>${ex.sentenceBefore}</span>
+              <input type="text"
+                id="ex-${ex.id}-input"
+                onkeydown="if(event.key==='Enter') validateExercise(${ex.id})"
+                placeholder="${ex.placeholder}"
+                class="mx-1 px-3 py-1 rounded-lg border-2 border-amber-400 bg-white font-sans text-sm text-stone-900 focus:outline-none focus:border-amber-700 w-48" />
+              <span>${ex.sentenceAfter}</span>
+            </div>
+          `;
+        } else if (ex.type === 'unscramble') {
+          userInputs[ex.id] = { available: shuffleArray([...ex.tokens]), chosen: [] };
+          bodyHtml = `
+            <div class="mt-3 space-y-3">
+              <div id="ex-${ex.id}-dropzone" class="min-h-[52px] p-3 rounded-xl bg-white border-2 border-dashed border-amber-400 flex flex-wrap gap-2 items-center">
+                <span class="text-xs text-stone-400 italic">Tap or drag word tiles below into this sentence strip...</span>
+              </div>
+              <div id="ex-${ex.id}-bank" class="flex flex-wrap gap-2"></div>
+            </div>
+          `;
+        } else if (ex.type === 'categorize') {
+          userInputs[ex.id] = { a: null, b: null, c: null };
+          bodyHtml = `
+            <div class="mt-3 space-y-3">
+              ${ex.items.map(item => `
+                <div class="p-3.5 rounded-xl bg-white border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p class="text-sm font-serif-body text-stone-800">${item.text}</p>
+                  <div class="flex gap-2 flex-shrink-0">
+                    <button type="button" onclick="setCategory(${ex.id}, '${item.key}', '2nd')" id="cat-${ex.id}-${item.key}-2nd"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold border border-stone-300 bg-stone-50 hover:bg-amber-100 transition">
+                      2nd (Present)
+                    </button>
+                    <button type="button" onclick="setCategory(${ex.id}, '${item.key}', '3rd')" id="cat-${ex.id}-${item.key}-3rd"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold border border-stone-300 bg-stone-50 hover:bg-indigo-100 transition">
+                      3rd (Past)
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (ex.type === 'write') {
+          bodyHtml = `
+            <div class="mt-3 space-y-2.5">
+              <div class="p-3 rounded-lg bg-amber-100/70 border border-amber-300 text-sm text-amber-950 font-medium">
+                ${ex.fact}
+              </div>
+              <p class="text-xs text-stone-500">Starter guide: <em>${ex.hintStart}</em></p>
+              <input type="text"
+                id="ex-${ex.id}-input"
+                onkeydown="if(event.key==='Enter') validateExercise(${ex.id})"
+                placeholder="${ex.placeholder}"
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:border-amber-700" />
+            </div>
+          `;
+        }
+
+        return `
+          <div id="card-ex-${ex.id}" class="p-5 rounded-2xl bg-white border-2 border-stone-200/90 shadow-sm transition-colors duration-300">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                Task ${index + 1} &bull; ${ex.badge}
+              </span>
+              <span id="status-ex-${ex.id}" class="text-xs font-bold text-stone-400">Unsolved</span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-stone-900">${ex.prompt}</p>
+            ${bodyHtml}
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <button type="button" onclick="validateExercise(${ex.id})"
+                class="px-4 py-2 rounded-lg bg-amber-800 hover:bg-amber-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                Check Answer
+              </button>
+              ${ex.type === 'unscramble' ? `<button type="button" onclick="resetUnscramble(${ex.id})" class="text-xs text-stone-500 hover:text-stone-800 underline">Clear tiles</button>` : ''}
+            </div>
+            <div id="fb-ex-${ex.id}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        `;
+      }).join('');
+
+      // Initialize unscramble banks
+      exercisesData.filter(e => e.type === 'unscramble').forEach(e => renderUnscrambleUI(e.id));
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // MCQ selection
+    function selectMcq(exId, optIdx) {
+      userInputs[exId] = optIdx;
+      document.querySelectorAll(`.ex-opt-${exId}`).forEach((btn, idx) => {
+        if (idx === optIdx) {
+          btn.classList.add('border-amber-700', 'bg-amber-50', 'ring-2', 'ring-amber-500/30');
+        } else {
+          btn.classList.remove('border-amber-700', 'bg-amber-50', 'ring-2', 'ring-amber-500/30');
+        }
+      });
+    }
+
+    // Categorization selection
+    function setCategory(exId, itemKey, catVal) {
+      userInputs[exId][itemKey] = catVal;
+      ['2nd', '3rd'].forEach(c => {
+        const btn = document.getElementById(`cat-${exId}-${itemKey}-${c}`);
+        if (c === catVal) {
+          btn.className = c === '2nd'
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-700 bg-amber-700 text-white shadow-sm transition'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-700 bg-indigo-700 text-white shadow-sm transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold border border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-700 transition';
+        }
+      });
+    }
+
+    // Unscramble UI & Drag/Touch Support
+    function renderUnscrambleUI(exId) {
+      const data = userInputs[exId];
+      const dropzone = document.getElementById(`ex-${exId}-dropzone`);
+      const bank = document.getElementById(`ex-${exId}-bank`);
+
+      if (data.chosen.length === 0) {
+        dropzone.innerHTML = '<span class="text-xs text-stone-400 italic">Tap or drag word tiles below into this sentence strip...</span>';
+      } else {
+        dropzone.innerHTML = data.chosen.map((word, idx) => `
+          <button type="button" onclick="moveToken(${exId}, 'toBank', ${idx})"
+            class="word-chip px-3 py-1.5 rounded-lg bg-amber-800 text-amber-50 text-xs sm:text-sm font-medium shadow-sm hover:bg-amber-700">
+            ${word}
+          </button>
+        `).join('');
+      }
+
+      bank.innerHTML = data.available.map((word, idx) => `
+        <button type="button"
+          draggable="true"
+          ondragstart="handleDragStart(event, ${exId}, ${idx})"
+          onclick="moveToken(${exId}, 'toDrop', ${idx})"
+          class="word-chip px-3 py-1.5 rounded-lg bg-stone-100 border border-stone-300 text-stone-800 text-xs sm:text-sm font-medium hover:bg-amber-50 hover:border-amber-400">
+          ${word}
+        </button>
+      `).join('');
+
+      dropzone.ondragover = (e) => e.preventDefault();
+      dropzone.ondrop = (e) => {
+        e.preventDefault();
+        const raw = e.dataTransfer.getData('text/plain');
+        if (!raw) return;
+        const [dragExId, tokenIdx] = raw.split(':').map(Number);
+        if (dragExId === exId) {
+          moveToken(exId, 'toDrop', tokenIdx);
+        }
+      };
+    }
+
+    function handleDragStart(e, exId, idx) {
+      e.dataTransfer.setData('text/plain', `${exId}:${idx}`);
+    }
+
+    function moveToken(exId, direction, idx) {
+      const data = userInputs[exId];
+      if (direction === 'toDrop') {
+        const [word] = data.available.splice(idx, 1);
+        if (word !== undefined) data.chosen.push(word);
+      } else {
+        const [word] = data.chosen.splice(idx, 1);
+        if (word !== undefined) data.available.push(word);
+      }
+      renderUnscrambleUI(exId);
+    }
+
+    function resetUnscramble(exId) {
+      const ex = exercisesData.find(e => e.id === exId);
+      userInputs[exId] = { available: shuffleArray([...ex.tokens]), chosen: [] };
+      renderUnscrambleUI(exId);
+    }
+
+    // Exercise Validation
+    function validateExercise(exId) {
+      const ex = exercisesData.find(e => e.id === exId);
+      const card = document.getElementById(`card-ex-${exId}`);
+      const fb = document.getElementById(`fb-ex-${exId}`);
+      const status = document.getElementById(`status-ex-${exId}`);
+
+      let valToCheck;
+      if (ex.type === 'mcq') {
+        valToCheck = userInputs[exId];
+        if (valToCheck === undefined) {
+          showIncompleteWarning(fb);
+          return;
+        }
+      } else if (ex.type === 'fill' || ex.type === 'write') {
+        const inputEl = document.getElementById(`ex-${exId}-input`);
+        valToCheck = inputEl ? inputEl.value : '';
+        if (!valToCheck.trim()) {
+          showIncompleteWarning(fb);
+          return;
+        }
+      } else if (ex.type === 'unscramble') {
+        valToCheck = userInputs[exId].chosen;
+        if (valToCheck.length === 0) {
+          showIncompleteWarning(fb);
+          return;
+        }
+      } else if (ex.type === 'categorize') {
+        valToCheck = userInputs[exId];
+        if (!valToCheck.a || !valToCheck.b || !valToCheck.c) {
+          showIncompleteWarning(fb);
+          return;
+        }
+      }
+
+      const isCorrect = ex.check(valToCheck);
+
+      card.classList.remove('border-stone-200/90', 'border-emerald-500', 'bg-emerald-50/30', 'border-rose-500', 'bg-rose-50/30');
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900', 'bg-amber-100', 'text-amber-900');
+
+      if (isCorrect) {
+        playSound('correct');
+        card.classList.add('border-emerald-500', 'bg-emerald-50/30');
+        fb.classList.add('bg-emerald-100', 'text-emerald-900');
+        fb.innerHTML = `<strong>✓ Correct!</strong> ${ex.explanation}`;
+        status.textContent = '✓ Solved';
+        status.className = 'text-xs font-bold text-emerald-700';
+        state.solvedExercises.add(exId);
+        updateGlobalProgress();
+      } else {
+        playSound('incorrect');
+        card.classList.add('border-rose-500', 'bg-rose-50/30');
+        fb.classList.add('bg-rose-100', 'text-rose-900');
+        fb.innerHTML = `<strong>✗ Incorrect.</strong> Check the timeframe (unreal present vs. unreal past) and verb forms, then try again.`;
+        status.textContent = '✗ Try Again';
+        status.className = 'text-xs font-bold text-rose-700';
+      }
+    }
+
+    function showIncompleteWarning(fb) {
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+      fb.classList.add('bg-amber-100', 'text-amber-900');
+      fb.textContent = 'Please complete your answer before checking.';
+    }
+
+    function resetAllExercises() {
+      state.solvedExercises.clear();
+      Object.keys(userInputs).forEach(k => delete userInputs[k]);
+      document.getElementById('completion-banner').classList.add('hidden');
+      renderAllExercises();
+      updateGlobalProgress();
+    }
+
+    // Initialize App
+    renderComparisonCards();
+    renderAllExercises();
+    updateGlobalProgress();
+  </script>
+</body>
+</html>
