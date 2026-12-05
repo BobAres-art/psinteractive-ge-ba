@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Writing Task 1 — Academic Report Paragraph Sorter</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather for crisp academic reading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth card transitions and drag visuals */
+    .paragraph-card {
+      transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+    }
+    .paragraph-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.985);
+      box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.2);
+    }
+    .paragraph-card.drag-over {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+      transform: translateY(-2px);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">IELTS Writing Task 1</h1>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Data &amp; Structure
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">Academic Report Paragraph Sorter</p>
+            <p class="text-xs font-medium text-indigo-600 mt-0.5">Designed by Babak Alaee</p>
+          </div>
+        </div>
+
+        <!-- Overall Progress Tracker -->
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-100/80 px-3.5 py-2 rounded-xl border border-slate-200/80">
+          <div class="text-xs font-medium text-slate-600">
+            Completed: <span id="progress-count" class="font-bold text-indigo-700">0</span> / 3 Reports
+          </div>
+          <div class="flex items-center gap-1.5" id="progress-dots" aria-label="Report completion indicators">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Report Selector Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2" aria-label="Report selection tabs" id="report-tabs">
+        <!-- Populated dynamically -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Task 1 Prompt & Visual Data Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 px-5 py-3 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+          </svg>
+          IELTS Academic Task 1 Prompt &amp; Visual Data
+        </span>
+        <span id="report-status-pill" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-white">
+          In Progress
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- Prompt Text -->
+        <p id="report-prompt-text" class="font-serif text-base sm:text-lg text-slate-900 leading-relaxed font-normal">
+          <!-- Prompt injected here -->
+        </p>
+
+        <!-- Embedded SVG Chart Visual Container -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h2 id="chart-title" class="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wide">
+              <!-- Chart title injected here -->
+            </h2>
+            <div id="chart-legend" class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+              <!-- Chart legend injected here -->
+            </div>
+          </div>
+          <div id="chart-container" class="w-full overflow-x-auto flex justify-center">
+            <!-- Responsive SVG Chart injected here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructions & Controls Bar -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <strong class="text-slate-800">Task:</strong> Drag and drop the cards—or use the <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs">↑</span> / <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs">↓</span> buttons—to arrange the paragraphs into a logical 4-paragraph IELTS Task 1 report structure.
+      </p>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Toggle Cohesion Hints Button -->
+        <button
+          id="toggle-hints-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition cursor-pointer"
+          aria-pressed="false"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          <span id="hints-btn-label">Show Cohesion Hints</span>
+        </button>
+
+        <!-- Shuffle / Reset Button -->
+        <button
+          id="shuffle-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Shuffle / Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback Banner (Hidden until Check Order is clicked) -->
+    <div id="feedback-banner" class="hidden rounded-2xl p-4 sm:p-5 border animate-fade-in" role="status" aria-live="polite">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+            <!-- Icon injected dynamically -->
+          </div>
+          <div>
+            <h2 id="feedback-title" class="text-base font-bold"></h2>
+            <p id="feedback-subtitle" class="text-xs sm:text-sm mt-0.5"></p>
+          </div>
+        </div>
+        <button
+          id="next-report-btn"
+          type="button"
+          class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition cursor-pointer shrink-0"
+        >
+          <span>Next Report</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sortable Paragraphs Container -->
+    <section aria-label="Sortable report paragraphs" class="space-y-4" id="paragraphs-list">
+      <!-- Paragraph cards injected dynamically -->
+    </section>
+
+    <!-- Primary Action Footer -->
+    <section class="pt-2 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs text-slate-500 flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-indigo-500"></span>
+        <span>Tip: Look for report structure markers (e.g., <em>The chart illustrates...</em>, <em>Overall,</em>, <em>Turning to...</em>).</span>
+      </div>
+
+      <button
+        id="check-order-btn"
+        type="button"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800 shadow-md shadow-indigo-600/15 transition cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Check Order</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    IELTS Academic Writing Task 1 Practice • Bar Chart, Line Graph &amp; Pie Chart Structure
+  </footer>
+
+  <script>
+    /**
+     * Three 4-paragraph IELTS Academic Writing Task 1 reports (Bar Chart, Line Graph, Pie Chart)
+     * complete with custom SVG visual data charts, structural roles, and cohesion clues.
+     */
+    const REPORTS = [
+      {
+        id: 'bar-chart',
+        tabTitle: 'Report 1: Bar Chart',
+        fullTitle: 'Household Energy Consumption by Source',
+        prompt: 'The bar chart below compares the percentage of household energy consumed from four different sources (Electricity, Natural Gas, Solar Power, and Heating Oil) across four countries in 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+        chartTitle: 'Household Energy Consumption by Source in Four Countries (2023, %)',
+        legendItems: [
+          { label: 'Electricity', color: '#4f46e5' },
+          { label: 'Natural Gas', color: '#0ea5e9' },
+          { label: 'Solar Power', color: '#10b981' },
+          { label: 'Heating Oil', color: '#f59e0b' }
+        ],
+        renderChartSvg: () => `
+          <svg viewBox="0 0 680 250" class="w-full max-w-2xl h-auto select-none" role="img" aria-label="Bar chart showing household energy consumption in Germany, Canada, Australia, and Japan in 2023">
+            <!-- Horizontal Gridlines & Y-Axis Labels -->
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="55" y1="205" x2="650" y2="205" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="55" y1="170" x2="650" y2="170" stroke-dasharray="3,3" />
+              <line x1="55" y1="135" x2="650" y2="135" stroke-dasharray="3,3" />
+              <line x1="55" y1="100" x2="650" y2="100" stroke-dasharray="3,3" />
+              <line x1="55" y1="65" x2="650" y2="65" stroke-dasharray="3,3" />
+              <line x1="55" y1="30" x2="650" y2="30" stroke-dasharray="3,3" />
+            </g>
+            <g fill="#64748b" font-size="11" font-family="Inter, sans-serif" text-anchor="end">
+              <text x="46" y="209">0%</text>
+              <text x="46" y="174">10%</text>
+              <text x="46" y="139">20%</text>
+              <text x="46" y="104">30%</text>
+              <text x="46" y="69">40%</text>
+              <text x="46" y="34">50%</text>
+            </g>
+
+            <!-- Germany: Elec 32%, Gas 44%, Solar 14%, Oil 10% (1% = 3.5px) -->
+            <g transform="translate(80, 0)">
+              <rect x="0" y="93" width="22" height="112" rx="3" fill="#4f46e5" />
+              <text x="11" y="88" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">32</text>
+              <rect x="26" y="51" width="22" height="154" rx="3" fill="#0ea5e9" />
+              <text x="37" y="46" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">44</text>
+              <rect x="52" y="156" width="22" height="49" rx="3" fill="#10b981" />
+              <text x="63" y="151" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">14</text>
+              <rect x="78" y="170" width="22" height="35" rx="3" fill="#f59e0b" />
+              <text x="89" y="165" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">10</text>
+              <text x="50" y="226" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">Germany</text>
+            </g>
+
+            <!-- Canada: Elec 40%, Gas 46%, Solar 6%, Oil 8% -->
+            <g transform="translate(225, 0)">
+              <rect x="0" y="65" width="22" height="140" rx="3" fill="#4f46e5" />
+              <text x="11" y="60" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">40</text>
+              <rect x="26" y="44" width="22" height="161" rx="3" fill="#0ea5e9" />
+              <text x="37" y="39" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">46</text>
+              <rect x="52" y="184" width="22" height="21" rx="3" fill="#10b981" />
+              <text x="63" y="179" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">6</text>
+              <rect x="78" y="177" width="22" height="28" rx="3" fill="#f59e0b" />
+              <text x="89" y="172" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">8</text>
+              <text x="50" y="226" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">Canada</text>
+            </g>
+
+            <!-- Australia: Elec 48%, Gas 20%, Solar 28%, Oil 4% -->
+            <g transform="translate(370, 0)">
+              <rect x="0" y="37" width="22" height="168" rx="3" fill="#4f46e5" />
+              <text x="11" y="32" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">48</text>
+              <rect x="26" y="135" width="22" height="70" rx="3" fill="#0ea5e9" />
+              <text x="37" y="130" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">20</text>
+              <rect x="52" y="107" width="22" height="98" rx="3" fill="#10b981" />
+              <text x="63" y="102" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">28</text>
+              <rect x="78" y="191" width="22" height="14" rx="3" fill="#f59e0b" />
+              <text x="89" y="186" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">4</text>
+              <text x="50" y="226" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">Australia</text>
+            </g>
+
+            <!-- Japan: Elec 45%, Gas 30%, Solar 15%, Oil 10% -->
+            <g transform="translate(515, 0)">
+              <rect x="0" y="47.5" width="22" height="157.5" rx="3" fill="#4f46e5" />
+              <text x="11" y="42.5" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">45</text>
+              <rect x="26" y="100" width="22" height="105" rx="3" fill="#0ea5e9" />
+              <text x="37" y="95" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">30</text>
+              <rect x="52" y="152.5" width="22" height="52.5" rx="3" fill="#10b981" />
+              <text x="63" y="147.5" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">15</text>
+              <rect x="78" y="170" width="22" height="35" rx="3" fill="#f59e0b" />
+              <text x="89" y="165" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">10</text>
+              <text x="50" y="226" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">Japan</text>
+            </g>
+          </svg>
+        `,
+        paragraphs: [
+          {
+            id: 'bc-1',
+            correctIndex: 0,
+            role: 'Introduction',
+            text: 'The bar chart illustrates the proportions of domestic energy derived from four distinct sources—electricity, natural gas, solar power, and heating oil—across Germany, Canada, Australia, and Japan in the year 2023.',
+            hint: 'Paraphrases the task prompt ("The bar chart illustrates the proportions of domestic energy derived from...") without citing specific numerical figures.',
+            cohesiveMarkers: ['The bar chart illustrates', 'in the year 2023']
+          },
+          {
+            id: 'bc-2',
+            correctIndex: 1,
+            role: 'Overview',
+            text: 'Overall, electricity and natural gas accounted for the vast majority of household energy consumption in all four nations, whereas heating oil consistently represented the smallest or second-smallest share. Notably, Australia stood out for its exceptionally high uptake of solar power compared with the other countries surveyed.',
+            hint: 'Begins with "Overall," and summarizes the primary patterns (dominance of electricity/gas, low share of heating oil, standout solar usage in Australia) without listing exact percentages.',
+            cohesiveMarkers: ['Overall,', 'whereas', 'Notably,']
+          },
+          {
+            id: 'bc-3',
+            correctIndex: 2,
+            role: 'Body Paragraph 1 (Primary Energy Sources)',
+            text: 'Looking first at conventional power sources, natural gas was the leading fuel in both Canada and Germany, constituting 46% and 44% of residential energy respectively, followed closely by electricity at 40% and 32%. In contrast, electricity was the dominant energy source in Australia and Japan, where it supplied 48% and 45% of household demand, while natural gas played a secondary role at 20% and 30%.',
+            hint: 'Introduces the first logical group of data ("Looking first at conventional power sources...") and contrasts Canada/Germany against Australia/Japan using "respectively" and "In contrast,". ',
+            cohesiveMarkers: ['Looking first at', 'respectively,', 'In contrast,']
+          },
+          {
+            id: 'bc-4',
+            correctIndex: 3,
+            role: 'Body Paragraph 2 (Secondary & Renewable Sources)',
+            text: 'Turning to solar power and heating oil, Australia generated more than a quarter of its household energy from solar panels (28%), roughly double the figures recorded in Japan (15%) and Germany (14%), and nearly five times that of Canada (6%). Meanwhile, reliance on heating oil remained minimal across all four countries, standing at 10% in both Germany and Japan, 8% in Canada, and just 4% in Australia.',
+            hint: 'Transitions to the remaining two categories with "Turning to solar power and heating oil," and uses "Meanwhile," to compare the lowest figures.',
+            cohesiveMarkers: ['Turning to', 'roughly double', 'Meanwhile,']
+          }
+        ]
+      },
+      {
+        id: 'line-graph',
+        tabTitle: 'Report 2: Line Graph',
+        fullTitle: 'Global Renewable Electricity Generation Trends',
+        prompt: 'The line graph shows the amount of electricity generated from three renewable sources (Hydropower, Wind, and Solar) globally between 2000 and 2025, measured in terawatt-hours (TWh). Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+        chartTitle: 'Global Renewable Electricity Generation by Source (2000–2025, TWh)',
+        legendItems: [
+          { label: 'Hydropower', color: '#0284c7' },
+          { label: 'Wind Power', color: '#4f46e5' },
+          { label: 'Solar Power', color: '#f59e0b' }
+        ],
+        renderChartSvg: () => `
+          <svg viewBox="0 0 680 255" class="w-full max-w-2xl h-auto select-none" role="img" aria-label="Line graph showing global electricity generation from hydropower, wind, and solar from 2000 to 2025">
+            <!-- Gridlines -->
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="65" y1="210" x2="640" y2="210" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="65" y1="174" x2="640" y2="174" stroke-dasharray="3,3" />
+              <line x1="65" y1="138" x2="640" y2="138" stroke-dasharray="3,3" />
+              <line x1="65" y1="102" x2="640" y2="102" stroke-dasharray="3,3" />
+              <line x1="65" y1="66" x2="640" y2="66" stroke-dasharray="3,3" />
+              <line x1="65" y1="30" x2="640" y2="30" stroke-dasharray="3,3" />
+            </g>
+
+            <!-- Y-Axis Labels (0 to 5000 TWh; 1000 TWh = 36px) -->
+            <g fill="#64748b" font-size="11" font-family="Inter, sans-serif" text-anchor="end">
+              <text x="56" y="214">0</text>
+              <text x="56" y="178">1,000</text>
+              <text x="56" y="142">2,000</text>
+              <text x="56" y="106">3,000</text>
+              <text x="56" y="70">4,000</text>
+              <text x="56" y="34">5,000</text>
+            </g>
+
+            <!-- X-Axis Labels: 2000(85), 2005(192), 2010(299), 2015(406), 2020(513), 2025(620) -->
+            <g fill="#475569" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">
+              <text x="85" y="230">2000</text>
+              <text x="192" y="230">2005</text>
+              <text x="299" y="230">2010</text>
+              <text x="406" y="230">2015</text>
+              <text x="513" y="230">2020</text>
+              <text x="620" y="230">2025</text>
+            </g>
+
+            <!-- Hydropower Line: 2000:2600(116.4), 2005:2900(105.6), 2010:3400(87.6), 2015:3900(69.6), 2020:4300(55.2), 2025:4600(44.4) -->
+            <polyline fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+              points="85,116.4 192,105.6 299,87.6 406,69.6 513,55.2 620,44.4" />
+            <g fill="#0284c7">
+              <circle cx="85" cy="116.4" r="4" /><text x="85" y="107" font-size="9.5" font-weight="700" text-anchor="middle">2,600</text>
+              <circle cx="192" cy="105.6" r="4" />
+              <circle cx="299" cy="87.6" r="4" /><text x="299" y="78" font-size="9.5" font-weight="700" text-anchor="middle">3,400</text>
+              <circle cx="406" cy="69.6" r="4" />
+              <circle cx="513" cy="55.2" r="4" />
+              <circle cx="620" cy="44.4" r="4" /><text x="620" y="34" font-size="9.5" font-weight="700" text-anchor="middle">4,600</text>
+            </g>
+
+            <!-- Wind Power Line: 2000:30(208.9), 2005:100(206.4), 2010:350(197.4), 2015:830(180.1), 2020:1600(152.4), 2025:2500(120) -->
+            <polyline fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+              points="85,208.9 192,206.4 299,197.4 406,180.1 513,152.4 620,120" />
+            <g fill="#4f46e5">
+              <circle cx="85" cy="208.9" r="4" />
+              <circle cx="192" cy="206.4" r="4" />
+              <circle cx="299" cy="197.4" r="4" /><text x="299" y="189" font-size="9.5" font-weight="700" text-anchor="middle">350</text>
+              <circle cx="406" cy="180.1" r="4" />
+              <circle cx="513" cy="152.4" r="4" /><text x="513" y="143" font-size="9.5" font-weight="700" text-anchor="middle">1,600</text>
+              <circle cx="620" cy="120" r="4" /><text x="620" y="110" font-size="9.5" font-weight="700" text-anchor="middle">2,500</text>
+            </g>
+
+            <!-- Solar Power Line: 2000:1(209.9), 2005:4(209.8), 2010:34(208.8), 2015:250(201), 2020:850(179.4), 2025:1900(141.6) -->
+            <polyline fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+              points="85,209.9 192,209.8 299,208.8 406,201 513,179.4 620,141.6" />
+            <g fill="#d97706">
+              <circle cx="85" cy="209.9" r="3.5" />
+              <circle cx="192" cy="209.8" r="3.5" />
+              <circle cx="299" cy="208.8" r="3.5" />
+              <circle cx="406" cy="201" r="4" /><text x="415" y="196" font-size="9.5" font-weight="700" text-anchor="start">250</text>
+              <circle cx="513" cy="179.4" r="4" /><text x="520" y="175" font-size="9.5" font-weight="700" text-anchor="start">850</text>
+              <circle cx="620" cy="141.6" r="4" /><text x="620" y="133" font-size="9.5" font-weight="700" text-anchor="middle">1,900</text>
+            </g>
+          </svg>
+        `,
+        paragraphs: [
+          {
+            id: 'lg-1',
+            correctIndex: 0,
+            role: 'Introduction',
+            text: 'The line graph tracks global electricity output from three renewable energy technologies—hydropower, wind, and solar—in terawatt-hours over a 25-year period from 2000 to 2025.',
+            hint: 'Opens by paraphrasing the prompt ("tracks global electricity output... over a 25-year period from 2000 to 2025") and specifying the unit of measurement (terawatt-hours).',
+            cohesiveMarkers: ['The line graph tracks', 'over a 25-year period']
+          },
+          {
+            id: 'lg-2',
+            correctIndex: 1,
+            role: 'Overview',
+            text: 'Overall, electricity generation from all three renewable sources experienced upward trajectories throughout the period, with hydropower remaining the largest contributor by a wide margin. However, wind and solar power recorded far steeper rates of growth after 2010, substantially narrowing the gap with hydropower by 2025.',
+            hint: 'Starts with "Overall," and identifies the overarching upward trend, hydropower’s consistent lead, and the rapid post-2010 surge in wind and solar without quoting exact figures.',
+            cohesiveMarkers: ['Overall,', 'However,', 'substantially narrowing']
+          },
+          {
+            id: 'lg-3',
+            correctIndex: 2,
+            role: 'Body Paragraph 1 (Hydropower Trends)',
+            text: 'In 2000, hydropower already produced 2,600 TWh of electricity, dwarfing wind and solar generation, both of which stood below 50 TWh. Over the following two and a half decades, hydroelectric output climbed at a steady, linear pace, reaching 3,400 TWh in 2010 and rising further to 4,600 TWh by 2025.',
+            hint: 'Establishes the starting baseline in 2000 ("In 2000, hydropower already produced...") and traces hydropower’s steady progression across the entire timeline.',
+            cohesiveMarkers: ['In 2000,', 'Over the following', 'reaching... and rising further']
+          },
+          {
+            id: 'lg-4',
+            correctIndex: 3,
+            role: 'Body Paragraph 2 (Wind & Solar Expansion)',
+            text: 'By comparison, wind and solar power grew modestly during the first decade before undergoing dramatic acceleration. Wind generation rose from 350 TWh in 2010 to 1,600 TWh in 2020 and hit 2,500 TWh in 2025, while solar output surged from a negligible 34 TWh in 2010 to 850 TWh in 2020, ultimately more than doubling over the next five years to reach 1,900 TWh.',
+            hint: 'Uses "By comparison," to pivot from hydropower to wind and solar, detailing their exponential acceleration from 2010 to 2025.',
+            cohesiveMarkers: ['By comparison,', 'before undergoing', 'while', 'ultimately']
+          }
+        ]
+      },
+      {
+        id: 'pie-chart',
+        tabTitle: 'Report 3: Pie Chart',
+        fullTitle: 'Municipal Waste Disposal Methods (2010 vs. 2024)',
+        prompt: 'The two pie charts compare how municipal waste was managed in a European city in 2010 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+        chartTitle: 'Municipal Waste Disposal Methods in a European City (2010 vs. 2024)',
+        legendItems: [
+          { label: 'Landfill', color: '#64748b' },
+          { label: 'Recycling', color: '#10b981' },
+          { label: 'Incineration (Energy)', color: '#4f46e5' },
+          { label: 'Composting', color: '#f59e0b' }
+        ],
+        renderChartSvg: () => `
+          <svg viewBox="0 0 680 245" class="w-full max-w-2xl h-auto select-none" role="img" aria-label="Two pie charts comparing municipal waste disposal in 2010 and 2024">
+            <!-- 2010 Pie Chart (Center: 185, 112, Radius: 78) -->
+            <!-- Landfill 52% (0 to 187.2 deg), Recycling 24% (187.2 to 273.6 deg), Incineration 16% (273.6 to 331.2 deg), Composting 8% (331.2 to 360 deg) -->
+            <g transform="translate(185, 112)">
+              <!-- Landfill 52%: start -90deg (0,-78), end 97.2deg (-9.77, 77.38) -->
+              <path d="M 0 0 L 0 -78 A 78 78 0 1 1 -9.77 77.38 Z" fill="#64748b" stroke="#ffffff" stroke-width="2" />
+              <!-- Recycling 24%: start 97.2deg (-9.77, 77.38), end 183.6deg (-77.85, -4.9) -->
+              <path d="M 0 0 L -9.77 77.38 A 78 78 0 0 1 -77.85 -4.9 Z" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+              <!-- Incineration 16%: start 183.6deg (-77.85, -4.9), end 241.2deg (-37.58, -68.35) -->
+              <path d="M 0 0 L -77.85 -4.9 A 78 78 0 0 1 -37.58 -68.35 Z" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />
+              <!-- Composting 8%: start 241.2deg (-37.58, -68.35), end 270deg (0, -78) -->
+              <path d="M 0 0 L -37.58 -68.35 A 78 78 0 0 1 0 -78 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+
+              <!-- Slice Labels 2010 -->
+              <text x="42" y="8" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">52%</text>
+              <text x="-38" y="34" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">24%</text>
+              <text x="-43" y="-26" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">16%</text>
+              <text x="-14" y="-52" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">8%</text>
+
+              <text x="0" y="106" fill="#1e293b" font-size="13" font-weight="700" text-anchor="middle">2010</text>
+            </g>
+
+            <!-- Divider Arrow -->
+            <g transform="translate(340, 112)" stroke="#94a3b8" stroke-width="2" fill="none">
+              <line x1="-18" y1="0" x2="14" y2="0" />
+              <polyline points="7,-6 15,0 7,6" />
+            </g>
+
+            <!-- 2024 Pie Chart (Center: 495, 112, Radius: 78) -->
+            <!-- Landfill 18% (-90 to -25.2 deg), Recycling 42% (-25.2 to 126 deg), Incineration 25% (126 to 216 deg), Composting 15% (216 to 270 deg) -->
+            <g transform="translate(495, 112)">
+              <!-- Landfill 18%: start -90deg (0,-78), end -25.2deg (70.58, -33.21) -->
+              <path d="M 0 0 L 0 -78 A 78 78 0 0 1 70.58 -33.21 Z" fill="#64748b" stroke="#ffffff" stroke-width="2" />
+              <!-- Recycling 42%: start -25.2deg (70.58, -33.21), end 126deg (-45.85, 63.1) -->
+              <path d="M 0 0 L 70.58 -33.21 A 78 78 0 0 1 -45.85 63.1 Z" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+              <!-- Incineration 25%: start 126deg (-45.85, 63.1), end 216deg (-63.1, -45.85) -->
+              <path d="M 0 0 L -45.85 63.1 A 78 78 0 0 1 -63.1 -45.85 Z" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />
+              <!-- Composting 15%: start 216deg (-63.1, -45.85), end 270deg (0, -78) -->
+              <path d="M 0 0 L -63.1 -45.85 A 78 78 0 0 1 0 -78 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+
+              <!-- Slice Labels 2024 -->
+              <text x="27" y="-42" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">18%</text>
+              <text x="26" y="36" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">42%</text>
+              <text x="-46" y="8" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">25%</text>
+              <text x="-24" y="-46" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">15%</text>
+
+              <text x="0" y="106" fill="#1e293b" font-size="13" font-weight="700" text-anchor="middle">2024</text>
+            </g>
+          </svg>
+        `,
+        paragraphs: [
+          {
+            id: 'pc-1',
+            correctIndex: 0,
+            role: 'Introduction',
+            text: 'The two pie charts illustrate the breakdown of municipal waste disposal across four methods—landfill, recycling, energy-recovery incineration, and composting—in a European city in 2010 and 2024.',
+            hint: 'Introduces the visual data by paraphrasing the prompt ("illustrate the breakdown of municipal waste disposal across four methods...") and naming both years.',
+            cohesiveMarkers: ['The two pie charts illustrate', 'across four methods']
+          },
+          {
+            id: 'pc-2',
+            correctIndex: 1,
+            role: 'Overview',
+            text: 'Overall, the city underwent a major shift away from landfill disposal toward more sustainable waste-management practices over the 14-year period. While landfilling accounted for more than half of all waste in 2010, recycling had overtaken it to become the single largest method by 2024.',
+            hint: 'Begins with "Overall," and captures the central transformation (decline of landfill, rise of recycling as the dominant method) without citing specific percentages.',
+            cohesiveMarkers: ['Overall,', 'over the 14-year period', 'While']
+          },
+          {
+            id: 'pc-3',
+            correctIndex: 2,
+            role: 'Body Paragraph 1 (Landfill vs. Recycling Shift)',
+            text: 'In 2010, landfill sites absorbed 52% of the city’s municipal refuse, more than double the proportion sent for recycling, which stood at 24%. By 2024, however, the share of waste dumped in landfills had plummeted by 34 percentage points to just 18%, whereas recycling nearly doubled to represent 42% of total waste processing.',
+            hint: 'Focuses on the two largest categories ("In 2010, landfill sites absorbed 52%...") and uses "however," and "whereas" to highlight their dramatic reversal by 2024.',
+            cohesiveMarkers: ['In 2010,', 'however,', 'whereas']
+          },
+          {
+            id: 'pc-4',
+            correctIndex: 3,
+            role: 'Body Paragraph 2 (Incineration & Composting Growth)',
+            text: 'A similar upward trend was observed in the remaining two recovery methods. Waste directed to energy-generating incineration climbed from 16% in 2010 to exactly a quarter (25%) in 2024, while organic composting almost doubled from 8% to 15%, making it the smallest category in both years despite its steady expansion.',
+            hint: 'Links back to the previous paragraph with "A similar upward trend was observed in the remaining two recovery methods" and compares incineration and composting.',
+            cohesiveMarkers: ['A similar upward trend', 'while', 'despite its steady expansion']
+          }
+        ]
+      }
+    ];
+
+    const SLOT_LABELS = [
+      { number: 1, title: 'Position 1', subtitle: 'Introduction' },
+      { number: 2, title: 'Position 2', subtitle: 'Overview' },
+      { number: 3, title: 'Position 3', subtitle: 'Body Paragraph 1' },
+      { number: 4, title: 'Position 4', subtitle: 'Body Paragraph 2' }
+    ];
+
+    // Application State
+    let state = {
+      currentReportIndex: 0,
+      ordersByReport: {},
+      checkedResultsByReport: {},
+      solvedReports: new Set(),
+      showHints: false,
+      draggedIndex: null
+    };
+
+    // DOM Elements
+    const reportTabsEl = document.getElementById('report-tabs');
+    const progressCountEl = document.getElementById('progress-count');
+    const progressDotsEl = document.getElementById('progress-dots');
+    const reportPromptTextEl = document.getElementById('report-prompt-text');
+    const reportStatusPillEl = document.getElementById('report-status-pill');
+    const chartTitleEl = document.getElementById('chart-title');
+    const chartLegendEl = document.getElementById('chart-legend');
+    const chartContainerEl = document.getElementById('chart-container');
+    const paragraphsListEl = document.getElementById('paragraphs-list');
+    const checkOrderBtn = document.getElementById('check-order-btn');
+    const shuffleBtn = document.getElementById('shuffle-btn');
+    const toggleHintsBtn = document.getElementById('toggle-hints-btn');
+    const hintsBtnLabel = document.getElementById('hints-btn-label');
+    const feedbackBannerEl = document.getElementById('feedback-banner');
+    const feedbackIconEl = document.getElementById('feedback-icon');
+    const feedbackTitleEl = document.getElementById('feedback-title');
+    const feedbackSubtitleEl = document.getElementById('feedback-subtitle');
+    const nextReportBtn = document.getElementById('next-report-btn');
+
+    /**
+     * Shuffles an array using Fisher-Yates and guarantees the resulting order
+     * is NOT already in the exact solved [0, 1, 2, 3] sequence.
+     */
+    function createScrambledOrder(paragraphs) {
+      const copy = [...paragraphs];
+      let isAlreadySolved = true;
+
+      while (isAlreadySolved) {
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        isAlreadySolved = copy.every((p, idx) => p.correctIndex === idx);
+      }
+      return copy;
+    }
+
+    /**
+     * Initializes scrambled orders for all 3 Task 1 reports on startup.
+     */
+    function initializeApp() {
+      REPORTS.forEach((report) => {
+        state.ordersByReport[report.id] = createScrambledOrder(report.paragraphs);
+        state.checkedResultsByReport[report.id] = null;
+      });
+      renderAll();
+    }
+
+    /**
+     * Renders header tabs, progress tracker, prompt + chart visual, feedback, and sortable cards.
+     */
+    function renderAll() {
+      renderProgress();
+      renderTabs();
+      renderPromptAndChartSection();
+      renderFeedbackBanner();
+      renderParagraphCards();
+    }
+
+    /**
+     * Updates the overall progress counter and dots in the top-right header.
+     */
+    function renderProgress() {
+      progressCountEl.textContent = state.solvedReports.size;
+      progressDotsEl.innerHTML = REPORTS.map((report, idx) => {
+        const isSolved = state.solvedReports.has(report.id);
+        const isCurrent = idx === state.currentReportIndex;
+        return `
+          <span
+            title="${report.tabTitle}: ${isSolved ? 'Solved' : 'Unsolved'}"
+            class="w-3 h-3 rounded-full transition-all ${
+              isSolved
+                ? 'bg-emerald-500 ring-2 ring-emerald-200'
+                : isCurrent
+                ? 'bg-indigo-500 ring-2 ring-indigo-200'
+                : 'bg-slate-300'
+            }"
+          ></span>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Renders navigation tabs for switching between the 3 reports.
+     */
+    function renderTabs() {
+      reportTabsEl.innerHTML = REPORTS.map((report, idx) => {
+        const isActive = idx === state.currentReportIndex;
+        const isSolved = state.solvedReports.has(report.id);
+
+        return `
+          <button
+            type="button"
+            onclick="selectReport(${idx})"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border ${
+              isActive
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+            }"
+          >
+            <span>${report.tabTitle}</span>
+            ${
+              isSolved
+                ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${
+                    isActive ? 'bg-white text-emerald-600' : 'bg-emerald-100 text-emerald-700'
+                  }">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                  </span>`
+                : ''
+            }
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Updates the prompt box, SVG chart, legend, and solved/in-progress pill for the active report.
+     */
+    function renderPromptAndChartSection() {
+      const currentReport = REPORTS[state.currentReportIndex];
+      const isSolved = state.solvedReports.has(currentReport.id);
+
+      reportPromptTextEl.textContent = currentReport.prompt;
+      chartTitleEl.textContent = currentReport.chartTitle;
+
+      chartLegendEl.innerHTML = currentReport.legendItems
+        .map(
+          (item) => `
+          <span class="inline-flex items-center gap-1.5 font-medium">
+            <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background-color: ${item.color}"></span>
+            <span>${item.label}</span>
+          </span>
+        `
+        )
+        .join('');
+
+      chartContainerEl.innerHTML = currentReport.renderChartSvg();
+
+      if (isSolved) {
+        reportStatusPillEl.textContent = 'Solved ✓';
+        reportStatusPillEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-50 border border-emerald-300/40';
+      } else {
+        reportStatusPillEl.textContent = 'In Progress';
+        reportStatusPillEl.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-white';
+      }
+    }
+
+    /**
+     * Renders the feedback summary banner when the user has clicked "Check Order".
+     */
+    function renderFeedbackBanner() {
+      const currentReport = REPORTS[state.currentReportIndex];
+      const results = state.checkedResultsByReport[currentReport.id];
+
+      if (!results) {
+        feedbackBannerEl.classList.add('hidden');
+        return;
+      }
+
+      const correctCount = results.filter(Boolean).length;
+      const allCorrect = correctCount === 4;
+
+      feedbackBannerEl.classList.remove('hidden');
+
+      if (allCorrect) {
+        feedbackBannerEl.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/90 text-emerald-950 animate-fade-in';
+        feedbackIconEl.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-emerald-600 text-white';
+        feedbackIconEl.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        `;
+        feedbackTitleEl.textContent = 'Excellent work! All 4 paragraphs are in the ideal IELTS Task 1 order.';
+        feedbackSubtitleEl.textContent = 'Review the structural explanations below each paragraph to see how the introduction, overview, and body paragraphs organize the data.';
+        feedbackSubtitleEl.className = 'text-xs sm:text-sm mt-0.5 text-emerald-800';
+
+        if (state.currentReportIndex < REPORTS.length - 1) {
+          nextReportBtn.classList.remove('hidden');
+          nextReportBtn.querySelector('span').textContent = `Continue to Report ${state.currentReportIndex + 2}`;
+        } else if (state.solvedReports.size < REPORTS.length) {
+          const firstUnsolvedIdx = REPORTS.findIndex((r) => !state.solvedReports.has(r.id));
+          nextReportBtn.classList.remove('hidden');
+          nextReportBtn.querySelector('span').textContent = `Go to Report ${firstUnsolvedIdx + 1}`;
+        } else {
+          nextReportBtn.classList.add('hidden');
+        }
+      } else {
+        feedbackBannerEl.className = 'rounded-2xl p-4 sm:p-5 border border-amber-200 bg-amber-50/90 text-amber-950 animate-fade-in';
+        feedbackIconEl.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-amber-500 text-white';
+        feedbackIconEl.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        `;
+        feedbackTitleEl.textContent = `${correctCount} of 4 paragraphs are in the correct position.`;
+        feedbackSubtitleEl.textContent = 'Adjust the highlighted cards below using drag-and-drop or the Up/Down arrows, then click "Check Order" again.';
+        feedbackSubtitleEl.className = 'text-xs sm:text-sm mt-0.5 text-amber-800';
+        nextReportBtn.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Renders the 4 sortable paragraph cards with slot badges, drag handlers,
+     * Up/Down buttons, evaluation states, and structural tips.
+     */
+    function renderParagraphCards() {
+      const currentReport = REPORTS[state.currentReportIndex];
+      const currentOrder = state.ordersByReport[currentReport.id];
+      const results = state.checkedResultsByReport[currentReport.id];
+
+      paragraphsListEl.innerHTML = currentOrder.map((paragraph, index) => {
+        const slot = SLOT_LABELS[index];
+        const isChecked = Array.isArray(results);
+        const isCorrect = isChecked ? results[index] : null;
+
+        let borderClasses = 'border-slate-200 bg-white hover:border-indigo-300';
+        let slotBadgeClasses = 'bg-slate-100 text-slate-700 border-slate-200';
+        let statusBadgeHtml = '';
+
+        if (isChecked) {
+          if (isCorrect) {
+            borderClasses = 'border-emerald-400 bg-emerald-50/35 ring-1 ring-emerald-400/30';
+            slotBadgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+            statusBadgeHtml = `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Correct: ${paragraph.role}
+              </span>
+            `;
+          } else {
+            borderClasses = 'border-rose-300 bg-rose-50/35 ring-1 ring-rose-300/30';
+            slotBadgeClasses = 'bg-rose-600 text-white border-rose-600';
+            statusBadgeHtml = `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-rose-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+                Incorrect position
+              </span>
+            `;
+          }
+        }
+
+        const showExplanationBox = (isChecked && isCorrect) || state.showHints;
+
+        return `
+          <article
+            class="paragraph-card rounded-2xl border-2 p-4 sm:p-5 shadow-xs ${borderClasses}"
+            draggable="true"
+            data-index="${index}"
+            ondragstart="handleDragStart(event, ${index})"
+            ondragover="handleDragOver(event)"
+            ondragenter="handleDragEnter(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event, ${index})"
+            ondragend="handleDragEnd(event)"
+          >
+            <div class="flex flex-col sm:flex-row gap-4">
+              <!-- Left Column: Slot Indicator + Drag Handle -->
+              <div class="flex sm:flex-col items-center justify-between sm:justify-start gap-2 sm:w-32 shrink-0 border-b sm:border-b-0 sm:border-r border-slate-100 pb-3 sm:pb-0 sm:pr-4">
+                <div class="flex items-center sm:flex-col sm:items-start gap-2 w-full">
+                  <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-bold border ${slotBadgeClasses}">
+                    ${slot.title}
+                  </span>
+                  <span class="text-xs font-medium text-slate-500">
+                    ${slot.subtitle}
+                  </span>
+                </div>
+
+                <!-- Drag Grip Visual Cue -->
+                <div class="flex items-center gap-1.5 text-slate-400 hover:text-indigo-600 cursor-grab active:cursor-grabbing select-none sm:mt-auto pt-0.5" title="Drag to reorder">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+                  </svg>
+                  <span class="text-[11px] font-medium uppercase tracking-wider">Drag</span>
+                </div>
+              </div>
+
+              <!-- Center Column: Paragraph Text & Optional Structural Feedback -->
+              <div class="flex-1 min-w-0 space-y-3">
+                ${statusBadgeHtml ? `<div class="flex flex-wrap items-center gap-2">${statusBadgeHtml}</div>` : ''}
+
+                <p class="font-serif text-[15px] sm:text-base text-slate-800 leading-relaxed">
+                  ${paragraph.text}
+                </p>
+
+                ${
+                  showExplanationBox
+                    ? `
+                    <div class="rounded-xl p-3.5 text-xs sm:text-sm border ${
+                      isChecked && isCorrect
+                        ? 'bg-emerald-50/90 border-emerald-200 text-emerald-900'
+                        : 'bg-amber-50/80 border-amber-200/90 text-amber-950'
+                    } animate-fade-in">
+                      <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                        <span class="font-bold">
+                          ${isChecked && isCorrect ? 'Structural Analysis:' : 'Cohesion Clue:'}
+                        </span>
+                        ${paragraph.cohesiveMarkers
+                          .map(
+                            (marker) =>
+                              `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/80 border border-current/15">${marker}</span>`
+                          )
+                          .join('')}
+                      </div>
+                      <p class="leading-relaxed opacity-95">${paragraph.hint}</p>
+                    </div>
+                  `
+                    : ''
+                }
+              </div>
+
+              <!-- Right Column: Accessible Up / Down Reorder Buttons -->
+              <div class="flex sm:flex-col items-center justify-end sm:justify-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                <button
+                  type="button"
+                  onclick="moveParagraph(${index}, -1)"
+                  ${index === 0 ? 'disabled' : ''}
+                  aria-label="Move paragraph up to Position ${index}"
+                  title="Move Up"
+                  class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="moveParagraph(${index}, 1)"
+                  ${index === currentOrder.length - 1 ? 'disabled' : ''}
+                  aria-label="Move paragraph down to Position ${index + 2}"
+                  title="Move Down"
+                  class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Switches the active report tab.
+     */
+    function selectReport(index) {
+      state.currentReportIndex = index;
+      renderAll();
+    }
+
+    /**
+     * Moves a paragraph up (-1) or down (+1) via button click.
+     */
+    function moveParagraph(fromIndex, direction) {
+      const toIndex = fromIndex + direction;
+      const currentReport = REPORTS[state.currentReportIndex];
+      const list = state.ordersByReport[currentReport.id];
+
+      if (toIndex < 0 || toIndex >= list.length) return;
+
+      const updated = [...list];
+      const [movedItem] = updated.splice(fromIndex, 1);
+      updated.splice(toIndex, 0, movedItem);
+
+      state.ordersByReport[currentReport.id] = updated;
+      state.checkedResultsByReport[currentReport.id] = null;
+
+      renderAll();
+    }
+
+    /* ==========================================================================
+       Drag-and-Drop Event Handlers
+       ========================================================================== */
+    function handleDragStart(event, index) {
+      state.draggedIndex = index;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', String(index));
+      requestAnimationFrame(() => {
+        event.target.classList.add('dragging');
+      });
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+    }
+
+    function handleDragEnter(event) {
+      event.preventDefault();
+      const card = event.target.closest('.paragraph-card');
+      if (card && Number(card.dataset.index) !== state.draggedIndex) {
+        card.classList.add('drag-over');
+      }
+    }
+
+    function handleDragLeave(event) {
+      const card = event.target.closest('.paragraph-card');
+      if (card && !card.contains(event.relatedTarget)) {
+        card.classList.remove('drag-over');
+      }
+    }
+
+    function handleDrop(event, dropIndex) {
+      event.preventDefault();
+      const card = event.target.closest('.paragraph-card');
+      if (card) card.classList.remove('drag-over');
+
+      const fromIndex = state.draggedIndex;
+      if (fromIndex === null || fromIndex === dropIndex) return;
+
+      const currentReport = REPORTS[state.currentReportIndex];
+      const updated = [...state.ordersByReport[currentReport.id]];
+      const [draggedItem] = updated.splice(fromIndex, 1);
+      updated.splice(dropIndex, 0, draggedItem);
+
+      state.ordersByReport[currentReport.id] = updated;
+      state.checkedResultsByReport[currentReport.id] = null;
+      state.draggedIndex = null;
+
+      renderAll();
+    }
+
+    function handleDragEnd() {
+      state.draggedIndex = null;
+      document.querySelectorAll('.paragraph-card').forEach((el) => {
+        el.classList.remove('dragging', 'drag-over');
+      });
+    }
+
+    /* ==========================================================================
+       Action Button Listeners
+       ========================================================================== */
+    checkOrderBtn.addEventListener('click', () => {
+      const currentReport = REPORTS[state.currentReportIndex];
+      const currentOrder = state.ordersByReport[currentReport.id];
+
+      const results = currentOrder.map((paragraph, idx) => paragraph.correctIndex === idx);
+      state.checkedResultsByReport[currentReport.id] = results;
+
+      if (results.every(Boolean)) {
+        state.solvedReports.add(currentReport.id);
+      }
+
+      renderAll();
+      feedbackBannerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    shuffleBtn.addEventListener('click', () => {
+      const currentReport = REPORTS[state.currentReportIndex];
+      state.ordersByReport[currentReport.id] = createScrambledOrder(currentReport.paragraphs);
+      state.checkedResultsByReport[currentReport.id] = null;
+      renderAll();
+    });
+
+    toggleHintsBtn.addEventListener('click', () => {
+      state.showHints = !state.showHints;
+      toggleHintsBtn.setAttribute('aria-pressed', String(state.showHints));
+
+      if (state.showHints) {
+        toggleHintsBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+        toggleHintsBtn.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+        hintsBtnLabel.textContent = 'Hide Cohesion Hints';
+      } else {
+        toggleHintsBtn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        toggleHintsBtn.classList.remove('bg-amber-50', 'text-amber-900', 'border-amber-300');
+        hintsBtnLabel.textContent = 'Show Cohesion Hints';
+      }
+
+      renderParagraphCards();
+    });
+
+    nextReportBtn.addEventListener('click', () => {
+      if (state.currentReportIndex < REPORTS.length - 1) {
+        selectReport(state.currentReportIndex + 1);
+      } else {
+        const firstUnsolvedIdx = REPORTS.findIndex((r) => !state.solvedReports.has(r.id));
+        if (firstUnsolvedIdx !== -1) {
+          selectReport(firstUnsolvedIdx);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Boot application
+    initializeApp();
+  </script>
+</body>
+</html>
