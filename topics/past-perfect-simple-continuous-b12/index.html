@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoes of the Past: Past Perfect Simple vs. Continuous</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7;
+            color: #1e293b;
+        }
+        
+        .font-serif-story {
+            font-family: 'Crimson Pro', serif;
+        }
+
+        /* Custom Tooltip & Interactive Highlights */
+        .grammar-highlight {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 2px dashed;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        .grammar-simple {
+            border-color: #0d9488;
+            background-color: rgba(13, 148, 136, 0.08);
+            color: #0f766e;
+        }
+        .grammar-simple:hover, .grammar-simple.active {
+            background-color: rgba(13, 148, 136, 0.22);
+        }
+        .grammar-cont {
+            border-color: #d97706;
+            background-color: rgba(217, 119, 6, 0.08);
+            color: #b45309;
+        }
+        .grammar-cont:hover, .grammar-cont.active {
+            background-color: rgba(217, 119, 6, 0.22);
+        }
+
+        /* Drag and Drop / Tap Styles */
+        .draggable-chip {
+            user-select: none;
+            touch-action: manipulation;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s;
+        }
+        .draggable-chip:active {
+            transform: scale(0.96);
+        }
+        .drop-zone {
+            transition: all 0.2s ease;
+        }
+        .drop-zone.drag-over {
+            background-color: #fef3c7;
+            border-color: #d97706;
+            transform: scale(1.01);
+        }
+
+        /* Smooth Fade */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Sticky Top Progress Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                        <span>🕰️</span> Echoes of the Past
+                    </h1>
+                    <p class="text-xs sm:text-sm text-gray-500">Designed by Babak Alaee</p>
+                </div>
+                
+                <!-- Navigation Pills -->
+                <nav class="flex items-center gap-1.5 bg-amber-50/80 p-1 rounded-lg border border-amber-200/60 self-start sm:self-auto">
+                    <button onclick="scrollToSection('sec-exposure')" id="nav-1" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-amber-600 text-white shadow-sm transition">1. Exposure</button>
+                    <button onclick="scrollToSection('sec-explanation')" id="nav-2" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:bg-amber-100/70 transition">2. Rules</button>
+                    <button onclick="scrollToSection('sec-practice')" id="nav-3" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:bg-amber-100/70 transition">3. Practice</button>
+                </nav>
+            </div>
+
+            <!-- Dynamic Progress Bar -->
+            <div class="mt-3">
+                <div class="flex justify-between text-xs font-medium text-slate-500 mb-1">
+                    <span id="progress-label">Journey Progress</span>
+                    <span id="progress-percent">0% Complete</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-amber-500 to-teal-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 space-y-12">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: EXPOSURE PHASE                  -->
+        <!-- ========================================== -->
+        <section id="sec-exposure" class="scroll-mt-28 bg-white rounded-2xl shadow-sm border border-amber-200/70 overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-900 via-stone-800 to-slate-900 px-6 py-5 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Phase 1 • Context & Discovery</span>
+                    <h2 class="text-xl sm:text-2xl font-bold mt-0.5">The Attic of Forgotten Memories</h2>
+                </div>
+                <!-- Theme SVG Illustration -->
+                <svg class="w-12 h-12 text-amber-300/90 hidden sm:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="10" y="14" width="44" height="36" rx="4" />
+                    <circle cx="24" cy="28" r="5" />
+                    <path d="M12 46l12-12 8 8 10-12 10 16" />
+                    <path d="M44 10v8M40 14h8" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <p class="text-sm text-slate-600 bg-amber-50/70 border-l-4 border-amber-500 p-3.5 rounded-r-lg">
+                    Read Clara’s journal entry as she unpacks boxes in her grandmother’s old house. Pay attention to how she describes <strong>completed memories</strong> versus <strong>ongoing actions</strong> before a specific moment in the past.
+                </p>
+
+                <!-- Reading Passage -->
+                <article class="font-serif-story text-lg sm:text-xl leading-relaxed text-slate-800 bg-[#faf6ee] p-6 rounded-xl border border-amber-200/80 shadow-inner space-y-4">
+                    <p>
+                        When I finally unlocked the cedar chest last Sunday, my hands were covered in dust. I <span class="font-semibold text-amber-800">had been sorting</span> through old boxes in the attic for nearly three hours, and my eyes were stinging from the stale air. Underneath a stack of yellowed newspapers, I found a silver locket that I <span class="font-semibold text-teal-800">had not seen</span> since my tenth birthday.
+                    </p>
+                    <p>
+                        Inside the locket was a faded photograph of my grandfather standing beside a vintage train. Earlier that afternoon, I <span class="font-semibold text-teal-800">had discovered</span> three postcards from Vienna, so I immediately realized where the picture was taken. My grandmother <span class="font-semibold text-amber-800">had been keeping</span> these mementos secret for decades, carefully preserving every trace of their youth before she moved into the care home.
+                    </p>
+                </article>
+
+                <!-- Interactive Comprehension & Noticing Check -->
+                <div class="pt-2 space-y-4">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <span>🔍</span> Quick Memory Check (Complete to unlock 100% of Phase 1)
+                    </h3>
+
+                    <div id="exposure-questions" class="grid sm:grid-cols-2 gap-4">
+                        <!-- Q1 -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3" data-exp-id="1">
+                            <p class="text-sm font-medium text-slate-800">1. Why were Clara’s hands dusty and her eyes stinging when she opened the chest?</p>
+                            <div class="space-y-2">
+                                <button onclick="checkExposure(1, 'a', this)" class="exp-btn w-full text-left text-xs sm:text-sm p-2.5 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 transition">
+                                    A) Because she had been sorting through dusty boxes for hours.
+                                </button>
+                                <button onclick="checkExposure(1, 'b', this)" class="exp-btn w-full text-left text-xs sm:text-sm p-2.5 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 transition">
+                                    B) Because she had discovered three postcards from Vienna.
+                                </button>
+                            </div>
+                            <p class="exp-feedback text-xs font-medium hidden"></p>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3" data-exp-id="2">
+                            <p class="text-sm font-medium text-slate-800">2. Which action describes a completed discovery BEFORE she realized the photo's location?</p>
+                            <div class="space-y-2">
+                                <button onclick="checkExposure(2, 'a', this)" class="exp-btn w-full text-left text-xs sm:text-sm p-2.5 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 transition">
+                                    A) She had been keeping mementos secret.
+                                </button>
+                                <button onclick="checkExposure(2, 'b', this)" class="exp-btn w-full text-left text-xs sm:text-sm p-2.5 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 transition">
+                                    B) She had discovered three postcards from Vienna.
+                                </button>
+                            </div>
+                            <p class="exp-feedback text-xs font-medium hidden"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: INTERACTIVE EXPLANATIONS        -->
+        <!-- ========================================== -->
+        <section id="sec-explanation" class="scroll-mt-28 bg-white rounded-2xl shadow-sm border border-teal-200/70 overflow-hidden">
+            <div class="bg-gradient-to-r from-teal-900 to-slate-800 px-6 py-5 text-white">
+                <span class="text-xs uppercase tracking-widest text-teal-300 font-semibold">Phase 2 • Interactive Timeline & Rules</span>
+                <h2 class="text-xl sm:text-2xl font-bold mt-0.5">Result vs. Duration in the Past</h2>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                
+                <!-- Interactive Rule Inspector -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-base font-bold text-slate-800">1. Click any highlighted phrase below to inspect its function:</h3>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-teal-600 inline-block"></span> Past Perfect Simple</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-600 inline-block"></span> Past Perfect Continuous</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-lg leading-relaxed text-slate-800">
+                        "By the time Liam finally remembered his childhood password, he 
+                        <span onclick="inspectClause('c1', this)" class="grammar-highlight grammar-cont font-semibold">had been trying</span> 
+                        different combinations for forty minutes. His eyes were tired, and he 
+                        <span onclick="inspectClause('c2', this)" class="grammar-highlight grammar-simple font-semibold">had already locked</span> 
+                        the account twice! Once he got in, he realized he 
+                        <span onclick="inspectClause('c3', this)" class="grammar-highlight grammar-simple font-semibold">had saved</span> 
+                        all his old summer camp photos in a hidden folder."
+                    </div>
+
+                    <!-- Dynamic Inspector Output Box -->
+                    <div id="inspector-box" class="mt-3 p-4 rounded-xl bg-teal-50/70 border border-teal-200 text-sm text-slate-700 transition-all">
+                        <p class="font-semibold text-teal-900">👆 Tap one of the colored verb phrases above to analyze why that tense is used.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Comparison Cards & Structure Toggle -->
+                <div class="grid md:grid-cols-2 gap-5">
+                    <!-- Past Perfect Simple Card -->
+                    <div class="rounded-xl border-2 border-teal-600/30 bg-teal-50/30 p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-teal-900 text-lg">Past Perfect Simple</h4>
+                            <span class="text-xs font-mono bg-teal-100 text-teal-800 px-2.5 py-1 rounded-md font-semibold">had + past participle</span>
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside">
+                            <li>Focuses on the <strong>completion or result</strong> of an earlier past action.</li>
+                            <li>Answers <em>"How many?"</em> or <em>"How much?"</em> (e.g., <em>visited three museums</em>).</li>
+                            <li>Required for <strong>stative verbs</strong> (<em>know, own, believe, forget, realize</em>).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Past Perfect Continuous Card -->
+                    <div class="rounded-xl border-2 border-amber-600/30 bg-amber-50/30 p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-amber-900 text-lg">Past Perfect Continuous</h4>
+                            <span class="text-xs font-mono bg-amber-100 text-amber-800 px-2.5 py-1 rounded-md font-semibold">had been + verb-ing</span>
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside">
+                            <li>Focuses on the <strong>duration or ongoing process</strong> leading up to another past event.</li>
+                            <li>Answers <em>"How long?"</em> (e.g., <em>for two hours, since morning</em>).</li>
+                            <li>Explains <strong>visible evidence/side effects</strong> in the past (e.g., <em>red eyes, dusty hands</em>).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive "Spot the Nuance / Error Toggle" -->
+                <div class="bg-slate-900 text-white rounded-xl p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Interactive Contrast Switcher</span>
+                            <h4 class="text-base sm:text-lg font-bold">Compare Correct vs. Unnatural Usage</h4>
+                        </div>
+                        <div class="inline-flex rounded-lg bg-slate-800 p-1 border border-slate-700">
+                            <button onclick="setContrastMode('correct')" id="btn-mode-correct" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-teal-600 text-white transition">✓ Natural English</button>
+                            <button onclick="setContrastMode('incorrect')" id="btn-mode-incorrect" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-300 hover:text-white transition">✕ Common Learner Mistake</button>
+                        </div>
+                    </div>
+
+                    <div id="contrast-display" class="grid sm:grid-cols-2 gap-4 pt-1">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: PRACTICE EXERCISES (10 ITEMS)   -->
+        <!-- ========================================== -->
+        <section id="sec-practice" class="scroll-mt-28 space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-amber-200/70 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-amber-700 font-semibold">Phase 3 • Mastery Challenge</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Memory Vault: 10 Interactive Exercises</h2>
+                        <p class="text-sm text-slate-600 mt-1">Complete all 10 tasks below. Instant audio and visual feedback will guide you.</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-xl text-center shrink-0">
+                        <span class="text-xs text-slate-500 block">Score</span>
+                        <span id="score-counter" class="text-xl font-bold text-amber-800">0 / 10</span>
+                    </div>
+                </div>
+
+                <!-- Exercises Container -->
+                <div id="exercises-container" class="space-y-8">
+                    <!-- Rendered dynamically via JS so answers are never exposed in static HTML attributes -->
+                </div>
+
+                <!-- Final Completion Banner -->
+                <div id="completion-banner" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-700 text-white text-center space-y-3 shadow-lg fade-in">
+                    <div class="text-4xl">🏆</div>
+                    <h3 class="text-2xl font-bold">Memory Vault Unlocked!</h3>
+                    <p id="final-score-text" class="text-teal-100 text-sm sm:text-base max-w-lg mx-auto"></p>
+                    <button onclick="resetAllExercises()" class="mt-2 px-5 py-2.5 bg-white text-teal-900 font-semibold text-sm rounded-lg shadow hover:bg-teal-50 transition">
+                        Practice Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400">
+        Interactive Grammar Studio • Built for Active Language Discovery
+    </footer>
+
+    <script>
+        // ==========================================
+        // WEB AUDIO API SOUND EFFECTS
+        // ==========================================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                // Pleasant ascending harmonic chime
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14); // G5
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                osc.start(now);
+                osc.stop(now + 0.45);
+            } else {
+                // Soft low muted buzz
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(165, now);
+                osc.frequency.linearRampToValueAtTime(135, now + 0.22);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                osc.start(now);
+                osc.stop(now + 0.28);
+            }
+        }
+
+        // ==========================================
+        // GLOBAL PROGRESS TRACKER
+        // ==========================================
+        const appState = {
+            exposureDone: new Set(),
+            inspectedClauses: new Set(),
+            toggledContrast: false,
+            completedExercises: new Set(),
+            correctExercises: new Set()
+        };
+
+        function updateProgress() {
+            // Total steps: 2 exposure + 2 explanation interactions + 10 exercises = 14 milestones
+            const expPoints = appState.exposureDone.size; // max 2
+            const rulePoints = Math.min(2, appState.inspectedClauses.size + (appState.toggledContrast ? 1 : 0)); // max 2
+            const pracPoints = appState.completedExercises.size; // max 10
+            
+            const total = expPoints + rulePoints + pracPoints;
+            const pct = Math.round((total / 14) * 100);
+
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-percent').textContent = `${pct}% Complete`;
+            document.getElementById('score-counter').textContent = `${appState.correctExercises.size} / 10`;
+
+            if (appState.completedExercises.size === 10) {
+                const banner = document.getElementById('completion-banner');
+                banner.classList.remove('hidden');
+                document.getElementById('final-score-text').textContent = 
+                    `You completed all 10 memory challenges and scored ${appState.correctExercises.size} out of 10!`;
+            }
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // SECTION 1: EXPOSURE LOGIC
+        // ==========================================
+        const exposureKey = {
+            1: { ans: 'a', msg: 'Spot on! "Had been sorting for nearly three hours" shows the ongoing activity that caused her dusty hands and stinging eyes.' },
+            2: { ans: 'b', msg: 'Correct! Discovering the three postcards was a completed event before she looked at the photograph.' }
+        };
+
+        function checkExposure(qId, choice, btn) {
+            const card = btn.closest('[data-exp-id]');
+            const feedback = card.querySelector('.exp-feedback');
+            const buttons = card.querySelectorAll('.exp-btn');
+            const isRight = exposureKey[qId].ans === choice;
+
+            buttons.forEach(b => {
+                b.classList.remove('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'bg-rose-50', 'border-rose-400', 'text-rose-900');
+            });
+
+            feedback.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+
+            if (isRight) {
+                playTone('correct');
+                btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-semibold');
+                feedback.textContent = '✓ ' + exposureKey[qId].msg;
+                feedback.classList.add('text-emerald-700');
+                appState.exposureDone.add(qId);
+                updateProgress();
+            } else {
+                playTone('wrong');
+                btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                feedback.textContent = '✕ Not quite—check the story to see which action was ongoing vs. completed.';
+                feedback.classList.add('text-rose-600');
+            }
+        }
+
+        // ==========================================
+        // SECTION 2: INTERACTIVE EXPLANATION LOGIC
+        // ==========================================
+        const clauseDetails = {
+            c1: {
+                title: 'Past Perfect Continuous: "had been trying"',
+                color: 'amber',
+                text: 'Emphasizes the <strong>duration ("for forty minutes")</strong> of an activity leading right up to the moment he remembered. It also explains why his eyes were tired.'
+            },
+            c2: {
+                title: 'Past Perfect Simple: "had already locked"',
+                color: 'teal',
+                text: 'Emphasizes a <strong>specific, completed result and quantity ("twice")</strong> before he finally remembered the password. We use Simple, not Continuous, when counting how many times an action happened.'
+            },
+            c3: {
+                title: 'Past Perfect Simple: "had saved"',
+                color: 'teal',
+                text: 'Refers to a <strong>single finished action</strong> completed long before the past moment when he opened the folder.'
+            }
+        };
+
+        function inspectClause(id, el) {
+            document.querySelectorAll('.grammar-highlight').forEach(node => node.classList.remove('active'));
+            el.classList.add('active');
+
+            const info = clauseDetails[id];
+            const box = document.getElementById('inspector-box');
+            const bgClass = info.color === 'amber' ? 'bg-amber-50 border-amber-300' : 'bg-teal-50 border-teal-300';
+            const titleClass = info.color === 'amber' ? 'text-amber-900' : 'text-teal-900';
+
+            box.className = `mt-3 p-4 rounded-xl border text-sm text-slate-700 transition-all fade-in ${bgClass}`;
+            box.innerHTML = `<p class="font-bold ${titleClass} mb-1">${info.title}</p><p>${info.text}</p>`;
+
+            appState.inspectedClauses.add(id);
+            updateProgress();
+        }
+
+        const contrastData = {
+            correct: [
+                {
+                    rule: 'Stative Verbs (know, own, forget)',
+                    sentence: 'We <span class="text-teal-300 font-semibold">had known</span> each other since childhood before we lost touch.',
+                    note: 'Stative verbs describe states, not ongoing physical actions, so they take Past Perfect Simple.'
+                },
+                {
+                    rule: 'Quantified Results (How many?)',
+                    sentence: 'She <span class="text-teal-300 font-semibold">had written</span> five pages of her memoir before lunch.',
+                    note: 'When stating a completed quantity ("five pages"), always use Past Perfect Simple.'
+                }
+            ],
+            incorrect: [
+                {
+                    rule: 'Stative Verbs Error',
+                    sentence: 'We <span class="text-rose-400 line-through">had been knowing</span> each other since childhood before we lost touch.',
+                    note: 'Avoid using -ing forms with stative verbs like "know", "believe", or "remember".'
+                },
+                {
+                    rule: 'Quantified Results Error',
+                    sentence: 'She <span class="text-rose-400 line-through">had been writing</span> five pages of her memoir before lunch.',
+                    note: 'Continuous focuses on duration ("for two hours"), not a finished count ("five pages").'
+                }
+            ]
+        };
+
+        function setContrastMode(mode) {
+            const btnCorrect = document.getElementById('btn-mode-correct');
+            const btnIncorrect = document.getElementById('btn-mode-incorrect');
+
+            if (mode === 'correct') {
+                btnCorrect.className = 'px-3 py-1.5 text-xs font-semibold rounded-md bg-teal-600 text-white transition';
+                btnIncorrect.className = 'px-3 py-1.5 text-xs font-semibold rounded-md text-slate-300 hover:text-white transition';
+            } else {
+                btnIncorrect.className = 'px-3 py-1.5 text-xs font-semibold rounded-md bg-rose-600 text-white transition';
+                btnCorrect.className = 'px-3 py-1.5 text-xs font-semibold rounded-md text-slate-300 hover:text-white transition';
+                appState.toggledContrast = true;
+                updateProgress();
+            }
+
+            const container = document.getElementById('contrast-display');
+            container.innerHTML = contrastData[mode].map(item => `
+                <div class="bg-slate-800/90 border border-slate-700 p-4 rounded-lg space-y-1.5 fade-in">
+                    <span class="text-xs font-semibold text-amber-300">${item.rule}</span>
+                    <p class="text-sm sm:text-base text-slate-100">"${item.sentence}"</p>
+                    <p class="text-xs text-slate-400">${item.note}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // SECTION 3: 10 PRACTICE EXERCISES ENGINE
+        // ==========================================
+        // Stored in JS closure so HTML DOM does not leak answers via data-* attributes
+        const exercises = [
+            {
+                id: 1,
+                type: 'choice',
+                tag: 'Contextual Choice',
+                prompt: 'When I walked into the study, my grandfather’s desk was covered in glue and torn paper. He ________ a torn family portrait all morning.',
+                options: ['had repaired', 'had been repairing', 'has repaired'],
+                answer: 'had been repairing',
+                explanation: 'The messy desk is visible evidence of an ongoing activity ("all morning") leading up to when I walked in.'
+            },
+            {
+                id: 2,
+                type: 'choice',
+                tag: 'Contextual Choice',
+                prompt: 'By the time we arrived at the childhood neighborhood, developers ________ down the old treehouse.',
+                options: ['had torn', 'had been tearing', 'were tearing'],
+                answer: 'had torn',
+                explanation: 'The action was completely finished before we arrived; the focus is on the completed result.'
+            },
+            {
+                id: 3,
+                type: 'choice',
+                tag: 'Stative vs. Dynamic',
+                prompt: 'Until she read her mother’s diary, Maya ________ that her family once lived in Istanbul.',
+                options: ['had never been knowing', 'had never known', 'has never known'],
+                answer: 'had never known',
+                explanation: '"Know" is a stative verb, so it uses Past Perfect Simple rather than the continuous form.'
+            },
+            {
+                id: 4,
+                type: 'fill',
+                tag: 'Fill in the Blank',
+                prompt: 'Marcus was out of breath when he reached the station because he ________ (run) for twenty minutes to catch the last train.',
+                placeholder: 'Type verb phrase...',
+                acceptable: ['had been running', "'d been running"],
+                explanation: 'Duration ("for twenty minutes") + physical side effect ("out of breath") requires Past Perfect Continuous.'
+            },
+            {
+                id: 5,
+                type: 'fill',
+                tag: 'Fill in the Blank',
+                prompt: 'How many times ________ you ________ (visit) that museum before it closed permanently?',
+                placeholder: 'had / visited',
+                hint: 'Complete both parts separated by a slash, e.g., had / seen',
+                acceptable: ['had / visited', 'had/visited', 'had you visited'],
+                explanation: '"How many times" asks about a completed quantity, which requires Past Perfect Simple (had + visited).'
+            },
+            {
+                id: 6,
+                type: 'fill',
+                tag: 'Fill in the Blank',
+                prompt: 'They ________ (search) for the buried time capsule for three days before the metal detector finally beeped.',
+                placeholder: 'Type verb phrase...',
+                acceptable: ['had been searching', "'d been searching"],
+                explanation: 'Emphasizes the three-day continuous process interrupted by the metal detector beeping.'
+            },
+            {
+                id: 7,
+                type: 'categorize',
+                tag: 'Drag or Tap to Sort',
+                prompt: 'Sort each memory sentence into the correct grammatical focus:',
+                items: [
+                    { key: 's1', text: 'She had memorized every poem in the book.', target: 'simple' },
+                    { key: 's2', text: 'We had been driving for hours before we saw the sign.', target: 'continuous' },
+                    { key: 's3', text: 'He had owned that pocket watch since 1985.', target: 'simple' },
+                    { key: 's4', text: 'Her fingers were stained because she had been painting.', target: 'continuous' }
+                ],
+                explanation: 'Memorizing a whole book and owning an object use Past Perfect Simple; driving for hours and painting with visible stains use Past Perfect Continuous.'
+            },
+            {
+                id: 8,
+                type: 'unscramble',
+                tag: 'Sentence Unscramble',
+                prompt: 'Arrange the words to form a natural sentence about a long-awaited reunion:',
+                words: ['had', 'for', 'been', 'years', 'They', 'writing', 'letters', 'they', 'before', 'met.'],
+                answer: 'They had been writing letters for years before they met.',
+                explanation: '"They had been writing letters for years before they met." highlights the continuous action over years prior to meeting.'
+            },
+            {
+                id: 9,
+                type: 'unscramble',
+                tag: 'Sentence Unscramble',
+                prompt: 'Arrange the words to describe a sudden realization:',
+                words: ['left', 'realized', 'she', 'her', 'had', 'She', 'journal', 'behind.'],
+                answer: 'She realized she had left her journal behind.',
+                explanation: '"She realized she had left her journal behind." uses Past Perfect Simple for a single completed action prior to realizing.'
+            },
+            {
+                id: 10,
+                type: 'choice',
+                tag: 'Final Nuance Check',
+                prompt: 'Sarah’s eyes were red when I saw her at the airport. Which explanation sounds most natural?',
+                options: [
+                    'She had cried for two hours before her flight.',
+                    'She had been crying because she was saying goodbye to her family.',
+                    'She had been crying three times at the gate.'
+                ],
+                answer: 'She had been crying because she was saying goodbye to her family.',
+                explanation: 'Past Perfect Continuous naturally explains visible physical evidence (red eyes) resulting from a recent emotional activity.'
+            }
+        ];
+
+        // State for interactive sort & unscramble widgets
+        const widgetState = {
+            selectedChip: null,
+            placements: {},
+            unscrambleBuilt: { 8: [], 9: [] }
+        };
+
+        function renderExercises() {
+            const container = document.getElementById('exercises-container');
+            container.innerHTML = exercises.map((ex, idx) => {
+                let bodyHTML = '';
+
+                if (ex.type === 'choice') {
+                    bodyHTML = `
+                        <div class="grid sm:grid-cols-1 gap-2.5 mt-3">
+                            ${ex.options.map((opt, oIdx) => `
+                                <button onclick="submitChoice(${ex.id}, ${oIdx}, this)" 
+                                    class="ex-choice-btn text-left px-4 py-3 rounded-xl border border-slate-300 bg-white hover:border-amber-500 hover:bg-amber-50/50 text-sm font-medium text-slate-800 transition flex items-center gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + oIdx)}</span>
+                                    <span>${opt}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (ex.type === 'fill') {
+                    bodyHTML = `
+                        <div class="mt-3 flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="input-ex-${ex.id}" placeholder="${ex.placeholder}" 
+                                onkeydown="if(event.key==='Enter') submitFill(${ex.id})"
+                                class="flex-grow px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                            <button onclick="submitFill(${ex.id})" 
+                                class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition shrink-0">
+                                Check Answer
+                            </button>
+                        </div>
+                        ${ex.hint ? `<p class="text-xs text-slate-500 mt-1.5">💡 Hint: ${ex.hint}</p>` : ''}
+                    `;
+                } else if (ex.type === 'categorize') {
+                    bodyHTML = `
+                        <div class="mt-3 space-y-4">
+                            <p class="text-xs text-slate-500">Drag each card into a box below, or <strong>tap a card</strong> and then <strong>tap a box</strong> (mobile-friendly).</p>
+                            <div id="sort-pool" class="flex flex-wrap gap-2 p-3 rounded-xl bg-slate-100 border border-dashed border-slate-300 min-h-[56px]">
+                                ${ex.items.map(item => `
+                                    <div id="chip-${item.key}" draggable="true" 
+                                        ondragstart="handleDragStart(event, '${item.key}')"
+                                        onclick="handleChipTap('${item.key}')"
+                                        class="draggable-chip cursor-pointer px-3 py-2 rounded-lg bg-white border border-slate-300 shadow-sm text-xs sm:text-sm font-medium text-slate-800">
+                                        ${item.text}
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div id="zone-simple" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'simple')" onclick="handleZoneTap('simple')"
+                                    class="drop-zone p-4 rounded-xl border-2 border-dashed border-teal-400 bg-teal-50/40 min-h-[120px] space-y-2 cursor-pointer">
+                                    <div class="text-xs font-bold uppercase tracking-wider text-teal-800">Completed Result / State (Simple)</div>
+                                    <div class="zone-items space-y-2"></div>
+                                </div>
+
+                                <div id="zone-continuous" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'continuous')" onclick="handleZoneTap('continuous')"
+                                    class="drop-zone p-4 rounded-xl border-2 border-dashed border-amber-400 bg-amber-50/40 min-h-[120px] space-y-2 cursor-pointer">
+                                    <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Duration / Visible Evidence (Continuous)</div>
+                                    <div class="zone-items space-y-2"></div>
+                                </div>
+                            </div>
+
+                            <button onclick="submitCategorize(${ex.id})" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">
+                                Verify Categories
+                            </button>
+                        </div>
+                    `;
+                } else if (ex.type === 'unscramble') {
+                    // Shuffle deterministically for display without mutating original
+                    const shuffled = [...ex.words].sort((a, b) => a.length - b.length || a.localeCompare(b));
+                    bodyHTML = `
+                        <div class="mt-3 space-y-3">
+                            <div id="unscramble-target-${ex.id}" class="min-h-[52px] p-3 rounded-xl bg-white border-2 border-dashed border-amber-300 flex flex-wrap gap-2 items-center">
+                                <span class="text-xs text-slate-400 italic">Tap words below to build the sentence...</span>
+                            </div>
+                            <div id="unscramble-bank-${ex.id}" class="flex flex-wrap gap-2">
+                                ${shuffled.map((w, wIdx) => `
+                                    <button type="button" id="wbtn-${ex.id}-${wIdx}" onclick="toggleWord(${ex.id}, ${wIdx}, '${w.replace(/'/g, "\\'")}')"
+                                        class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 border border-slate-300 text-sm font-medium text-slate-800 transition">
+                                        ${w}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div class="flex gap-2 pt-1">
+                                <button onclick="submitUnscramble(${ex.id})" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">
+                                    Check Sentence
+                                </button>
+                                <button onclick="clearUnscramble(${ex.id})" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-medium transition">
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div id="ex-card-${ex.id}" class="p-5 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/60 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">
+                                Exercise ${idx + 1} • ${ex.tag}
+                            </span>
+                            <span id="status-badge-${ex.id}" class="text-xs font-semibold hidden"></span>
+                        </div>
+                        <p class="text-base font-medium text-slate-900 leading-snug">${ex.prompt}</p>
+                        ${bodyHTML}
+                        <div id="feedback-ex-${ex.id}" class="hidden mt-4 p-3.5 rounded-xl text-sm leading-relaxed"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function recordExerciseResult(exId, isCorrect, explanation) {
+            const card = document.getElementById(`ex-card-${exId}`);
+            const fb = document.getElementById(`feedback-ex-${exId}`);
+            const badge = document.getElementById(`status-badge-${exId}`);
+
+            appState.completedExercises.add(exId);
+            fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+            badge.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+
+            if (isCorrect) {
+                playTone('correct');
+                appState.correctExercises.add(exId);
+                card.classList.remove('border-slate-200', 'border-rose-400', 'bg-rose-50/20');
+                card.classList.add('border-emerald-500', 'bg-emerald-50/30');
+                fb.classList.add('bg-emerald-50', 'border', 'border-emerald-300', 'text-emerald-900');
+                fb.innerHTML = `<strong>✓ Correct!</strong> ${explanation}`;
+                badge.textContent = '✓ Solved';
+                badge.classList.add('text-emerald-700');
+            } else {
+                playTone('wrong');
+                appState.correctExercises.delete(exId);
+                card.classList.remove('border-slate-200', 'border-emerald-500', 'bg-emerald-50/30');
+                card.classList.add('border-rose-400', 'bg-rose-50/20');
+                fb.classList.add('bg-rose-50', 'border', 'border-rose-300', 'text-rose-900');
+                fb.innerHTML = `<strong>✕ Not quite.</strong> ${explanation}`;
+                badge.textContent = '✕ Try Again';
+                badge.classList.add('text-rose-700');
+            }
+
+            updateProgress();
+        }
+
+        // Multiple Choice Handler
+        function submitChoice(exId, optionIdx, btnEl) {
+            const ex = exercises.find(e => e.id === exId);
+            const chosenText = ex.options[optionIdx];
+            const isCorrect = chosenText === ex.answer;
+
+            const card = document.getElementById(`ex-card-${exId}`);
+            card.querySelectorAll('.ex-choice-btn').forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-100/70', 'border-rose-500', 'bg-rose-100/70');
+            });
+
+            if (isCorrect) {
+                btnEl.classList.add('border-emerald-500', 'bg-emerald-100/70');
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-100/70');
+            }
+
+            recordExerciseResult(exId, isCorrect, ex.explanation);
+        }
+
+        // Fill-in-the-blank Handler
+        function submitFill(exId) {
+            const ex = exercises.find(e => e.id === exId);
+            const input = document.getElementById(`input-ex-${exId}`);
+            const userVal = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+            
+            if (!userVal) return;
+
+            const isCorrect = ex.acceptable.some(acc => acc.toLowerCase() === userVal);
+            input.classList.remove('border-slate-300', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+            
+            if (isCorrect) {
+                input.classList.add('border-emerald-500', 'bg-emerald-50');
+            } else {
+                input.classList.add('border-rose-500', 'bg-rose-50');
+            }
+
+            recordExerciseResult(exId, isCorrect, ex.explanation);
+        }
+
+        // Drag & Tap Categorization Handlers (Exercise 7)
+        function handleDragStart(e, key) {
+            e.dataTransfer.setData('text/plain', key);
+            widgetState.selectedChip = key;
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        function handleDrop(e, zoneName) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            const key = e.dataTransfer.getData('text/plain') || widgetState.selectedChip;
+            if (key) moveChipToZone(key, zoneName);
+        }
+
+        function handleChipTap(key) {
+            document.querySelectorAll('.draggable-chip').forEach(c => c.classList.remove('ring-2', 'ring-amber-500'));
+            if (widgetState.selectedChip === key) {
+                widgetState.selectedChip = null;
+                return;
+            }
+            widgetState.selectedChip = key;
+            const chip = document.getElementById(`chip-${key}`);
+            if (chip) chip.classList.add('ring-2', 'ring-amber-500');
+        }
+
+        function handleZoneTap(zoneName) {
+            if (widgetState.selectedChip) {
+                moveChipToZone(widgetState.selectedChip, zoneName);
+                widgetState.selectedChip = null;
+            }
+        }
+
+        function moveChipToZone(key, zoneName) {
+            const chip = document.getElementById(`chip-${key}`);
+            const zoneContainer = document.querySelector(`#zone-${zoneName} .zone-items`);
+            if (chip && zoneContainer) {
+                chip.classList.remove('ring-2', 'ring-amber-500');
+                zoneContainer.appendChild(chip);
+                widgetState.placements[key] = zoneName;
+            }
+        }
+
+        function submitCategorize(exId) {
+            const ex = exercises.find(e => e.id === exId);
+            const allPlaced = ex.items.every(item => widgetState.placements[item.key]);
+            if (!allPlaced) {
+                playTone('wrong');
+                const fb = document.getElementById(`feedback-ex-${exId}`);
+                fb.className = 'mt-4 p-3.5 rounded-xl text-sm bg-amber-50 border border-amber-300 text-amber-900';
+                fb.textContent = '⚠️ Please place all 4 sentences into either the Simple or Continuous box before verifying.';
+                return;
+            }
+
+            let allRight = true;
+            ex.items.forEach(item => {
+                const chip = document.getElementById(`chip-${item.key}`);
+                chip.classList.remove('border-slate-300', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                if (widgetState.placements[item.key] === item.target) {
+                    chip.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    chip.classList.add('border-rose-500', 'bg-rose-50');
+                    allRight = false;
+                }
+            });
+
+            recordExerciseResult(exId, allRight, ex.explanation);
+        }
+
+        // Unscramble Sentence Handlers (Exercises 8 & 9)
+        function toggleWord(exId, wIdx, wordText) {
+            const btn = document.getElementById(`wbtn-${exId}-${wIdx}`);
+            const list = widgetState.unscrambleBuilt[exId];
+            const existingIndex = list.findIndex(item => item.wIdx === wIdx);
+
+            if (existingIndex > -1) {
+                list.splice(existingIndex, 1);
+                btn.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                list.push({ wIdx, wordText });
+                btn.classList.add('opacity-40', 'pointer-events-none');
+            }
+            renderUnscrambleTarget(exId);
+        }
+
+        function removeBuiltWord(exId, posIdx) {
+            const list = widgetState.unscrambleBuilt[exId];
+            const removed = list.splice(posIdx, 1)[0];
+            if (removed) {
+                const btn = document.getElementById(`wbtn-${exId}-${removed.wIdx}`);
+                if (btn) btn.classList.remove('opacity-40', 'pointer-events-none');
+            }
+            renderUnscrambleTarget(exId);
+        }
+
+        function renderUnscrambleTarget(exId) {
+            const target = document.getElementById(`unscramble-target-${exId}`);
+            const list = widgetState.unscrambleBuilt[exId];
+
+            if (list.length === 0) {
+                target.innerHTML = `<span class="text-xs text-slate-400 italic">Tap words below to build the sentence...</span>`;
+                return;
+            }
+
+            target.innerHTML = list.map((item, idx) => `
+                <button type="button" onclick="removeBuiltWord(${exId}, ${idx})"
+                    class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-sm font-medium shadow-sm hover:bg-amber-700 transition">
+                    ${item.wordText}
+                </button>
+            `).join('');
+        }
+
+        function clearUnscramble(exId) {
+            widgetState.unscrambleBuilt[exId] = [];
+            const bank = document.getElementById(`unscramble-bank-${exId}`);
+            bank.querySelectorAll('button').forEach(b => b.classList.remove('opacity-40', 'pointer-events-none'));
+            renderUnscrambleTarget(exId);
+        }
+
+        function submitUnscramble(exId) {
+            const ex = exercises.find(e => e.id === exId);
+            const builtSentence = widgetState.unscrambleBuilt[exId].map(i => i.wordText).join(' ');
+            if (!builtSentence) return;
+
+            const isCorrect = builtSentence === ex.answer;
+            recordExerciseResult(exId, isCorrect, ex.explanation);
+        }
+
+        function resetAllExercises() {
+            appState.completedExercises.clear();
+            appState.correctExercises.clear();
+            widgetState.placements = {};
+            widgetState.selectedChip = null;
+            widgetState.unscrambleBuilt = { 8: [], 9: [] };
+            document.getElementById('completion-banner').classList.add('hidden');
+            renderExercises();
+            updateProgress();
+            scrollToSection('sec-practice');
+        }
+
+        // Initialize Page
+        setContrastMode('correct');
+        renderExercises();
+        updateProgress();
+    </script>
+</body>
+</html>
