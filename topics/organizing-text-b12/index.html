@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ways of Organising Texts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and subtle editorial touches */
+    html {
+      scroll-behavior: smooth;
+    }
+    .editorial-shadow {
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+    }
+    .word-chip {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .word-chip:active {
+      transform: scale(0.96);
+    }
+    .ellipsed-word {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: #f43f5e;
+      opacity: 0.38;
+      background-color: #ffe4e6;
+      color: #9f1239;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Top Progress & Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-3 pb-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 leading-tight">
+            Ways of Organising Texts
+          </h1>
+          <p class="text-sm text-slate-500 mt-0.5">Designed by Babak Alaee</p>
+        </div>
+
+        <!-- Section Quick Jump Pills -->
+        <nav aria-label="Lesson sections" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <a href="#section-exposure" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition whitespace-nowrap">
+            1. Exposure
+          </a>
+          <a href="#section-explanations" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition whitespace-nowrap">
+            2. Explanations
+          </a>
+          <a href="#section-practice" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition whitespace-nowrap">
+            3. Practice (10)
+          </a>
+          <button id="sound-toggle-btn" type="button" title="Toggle audio feedback" aria-label="Toggle audio feedback" class="ml-1 p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition flex items-center justify-center shrink-0">
+            <svg id="sound-icon-on" class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <svg id="sound-icon-off" class="w-4 h-4 text-slate-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Dynamic Progress Bar -->
+      <div class="mt-3">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+          <span id="progress-status-text">Lesson Progress: Getting Started</span>
+          <span id="progress-fraction" class="text-indigo-600 font-semibold">0 / 18 steps</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- =========================================================
+         SECTION 1: EXPOSURE PHASE
+    ========================================================== -->
+    <section id="section-exposure" class="scroll-mt-28 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm">1</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Exposure: Observing Text Cohesion in Context</h2>
+          <p class="text-sm text-slate-500">Read the interview excerpt and academic summary below, then answer 3 noticing questions.</p>
+        </div>
+      </div>
+
+      <!-- Reading Passage Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 editorial-shadow space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <!-- Inline SVG Shopping Cart Icon -->
+            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-semibold text-slate-900 text-base">Case Study: Household Shopping Behaviour</h3>
+              <p class="text-xs text-slate-500">Comparing spoken interview style with formal research reporting</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/70">
+            🛒 Consumer Research Text
+          </span>
+        </div>
+
+        <!-- Two-Column Comparison inside Exposure -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Spoken Excerpt -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">A. Spoken Interview</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 font-medium">Informal</span>
+            </div>
+            <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+              <p>“First <span class="underline decoration-indigo-400 decoration-2 underline-offset-2 font-medium text-slate-900">I</span> need to ask about your household. Do <span class="underline decoration-indigo-400 decoration-2 underline-offset-2 font-medium text-slate-900">you</span> live alone?”</p>
+              <p>“No, <span class="underline decoration-indigo-400 decoration-2 underline-offset-2 font-medium text-slate-900">I</span> live with my family. <span class="underline decoration-indigo-400 decoration-2 underline-offset-2 font-medium text-slate-900">We</span> usually shop on Saturdays. What <span class="underline decoration-indigo-400 decoration-2 underline-offset-2 font-medium text-slate-900">I</span> like is being able to see the fresh produce in person.”</p>
+            </div>
+          </div>
+
+          <!-- Formal Academic Report -->
+          <div class="rounded-xl bg-indigo-50/40 border border-indigo-100 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">B. Research Report</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-medium">Formal Written</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+              <span class="bg-indigo-100/80 px-1 rounded font-medium">It is important to note</span> that these respondents were interviewed at the supermarket and were not a random sample. <span class="bg-emerald-100/80 px-1 rounded font-medium">Most people</span> tend to do their shopping on a weekly basis at <span class="bg-amber-100/90 px-1 rounded font-medium">large supermarkets</span>. <span class="bg-amber-100/90 px-1 rounded font-medium">These supermarkets</span> seem to have largely replaced smaller, individual shops. Furthermore, <span class="bg-purple-100/80 px-1 rounded font-medium">it is still the women who</span> do most of the household shopping at local stores.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Interactive Noticing Questions -->
+        <div class="pt-3 space-y-4">
+          <h4 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            Noticing Check (Complete all 3 questions to unlock progress)
+          </h4>
+
+          <div id="exposure-questions-container" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: INTERACTIVE EXPLANATIONS (ALL 5 TOPICS)
+    ========================================================== -->
+    <section id="section-explanations" class="scroll-mt-28 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm">2</span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Interactive Grammar Explorations</h2>
+          <p class="text-sm text-slate-500">Explore all 5 organisational tools from the unit using the interactive controls below.</p>
+        </div>
+      </div>
+
+      <!-- Topic Navigation Tabs -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Grammar Topics">
+        <button type="button" data-topic-tab="1" class="topic-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">
+          1. Subject &amp; Introductory ‘It’
+        </button>
+        <button type="button" data-topic-tab="2" class="topic-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">
+          2. Ellipsis
+        </button>
+        <button type="button" data-topic-tab="3" class="topic-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">
+          3. Zigzag Information Flow
+        </button>
+        <button type="button" data-topic-tab="4" class="topic-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">
+          4. Emphasis (It / What)
+        </button>
+        <button type="button" data-topic-tab="5" class="topic-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">
+          5. Repeating Ideas
+        </button>
+      </div>
+
+      <!-- Topic Panels Container -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 editorial-shadow">
+
+        <!-- TOPIC 1: THE SUBJECT & INTRODUCTORY IT -->
+        <div id="topic-panel-1" class="topic-panel space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Topic 1 of 5</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">1. The Subject &amp; Introductory ‘It’</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Choosing the right subject establishes register: personal pronouns (<code class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">I, you, we</code>) fit conversation, whereas nouns and noun phrases (<code class="text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">Most people</code>) create an objective, factual tone in academic writing.
+            </p>
+          </div>
+
+          <!-- Register Switcher -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-slate-800">Interactive Comparison A: Subject Register</span>
+              <div class="inline-flex rounded-lg bg-slate-200/80 p-1">
+                <button type="button" id="t1-reg-informal" class="px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition">Informal (Spoken)</button>
+                <button type="button" id="t1-reg-formal" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Formal (Academic)</button>
+              </div>
+            </div>
+            <div id="t1-reg-display" class="p-4 rounded-xl bg-white border border-slate-200 text-sm sm:text-base text-slate-800">
+              “First <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">I</span> need to ask about your household. Do <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">you</span> live alone?” — “No, <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">I</span> live with my family.”
+            </div>
+            <p id="t1-reg-note" class="text-xs text-slate-500">
+              Notice how personal pronouns (<span class="font-semibold text-slate-700">I, you</span>) directly involve the speaker and listener.
+            </p>
+          </div>
+
+          <!-- Introductory 'It' Toggle -->
+          <div class="rounded-xl bg-indigo-50/50 border border-indigo-100 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900">Interactive Comparison B: Introductory ‘It’</h4>
+                <p class="text-xs text-slate-600">When the subject is an infinitive, <em>-ing</em>, or <em>that</em>-clause, English prefers starting with dummy <strong>it</strong> (e.g., <em>it is important, it is clear, it is useful, it is possible, it is difficult, it is likely, it seems, it appears</em>).</p>
+              </div>
+              <button type="button" id="t1-it-toggle" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+                Switch to Unnatural Fronting
+              </button>
+            </div>
+
+            <div id="t1-it-cards" class="grid grid-cols-1 gap-3">
+              <div class="p-3.5 rounded-xl bg-white border border-emerald-200 flex items-start gap-3">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800 mt-0.5">Natural</span>
+                <p class="text-sm text-slate-800"><strong class="text-indigo-700">It is important to note</strong> that these respondents were interviewed at the supermarket.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-emerald-200 flex items-start gap-3">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800 mt-0.5">Natural</span>
+                <p class="text-sm text-slate-800"><strong class="text-indigo-700">It is clear</strong> that women do most of the shopping.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOPIC 2: ELLIPSIS -->
+        <div id="topic-panel-2" class="topic-panel hidden space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Topic 2 of 5</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">2. Ellipsis: Leaving Words Out</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              To avoid unnecessary repetition after linking words like <em>and</em>, we can leave out the repeated subject, as well as repeated auxiliaries or verbs.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="text-sm font-semibold text-slate-800">Click the highlighted repeated words below to apply ellipsis:</p>
+              <button type="button" id="t2-reset-btn" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">
+                Restore all words
+              </button>
+            </div>
+
+            <!-- Interactive Sentence Card 1 -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+              <span class="text-xs font-medium text-slate-400">Example 1 (Omitting repeated subject)</span>
+              <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+                The respondents were interviewed at the supermarket and
+                <button type="button" class="ellipsis-toggle-word word-chip px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-semibold border border-amber-300 mx-0.5" data-ellipsed="false">
+                  they
+                </button>
+                were not a random sample of the general public.
+              </p>
+            </div>
+
+            <!-- Interactive Sentence Card 2 -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+              <span class="text-xs font-medium text-slate-400">Example 2 (Omitting repeated subject + auxiliary)</span>
+              <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+                The students were researching and
+                <button type="button" class="ellipsis-toggle-word word-chip px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-semibold border border-amber-300 mx-0.5" data-ellipsed="false">
+                  they were
+                </button>
+                planning their seminar presentations.
+              </p>
+            </div>
+
+            <!-- Interactive Sentence Card 3 -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+              <span class="text-xs font-medium text-slate-400">Example 3 (Omitting repeated subject + modal)</span>
+              <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+                Shoppers can compare prices online and
+                <button type="button" class="ellipsis-toggle-word word-chip px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-semibold border border-amber-300 mx-0.5" data-ellipsed="false">
+                  they can
+                </button>
+                order groceries for home delivery.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOPIC 3: ORGANISING INFORMATION (ZIGZAG PATTERN) -->
+        <div id="topic-panel-3" class="topic-panel hidden space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Topic 3 of 5</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">3. Organising Information: The ‘Zigzag Pattern’</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              In formal writing, we place <strong>known (given) information</strong> at the start of a sentence and <strong>new information</strong> at the end. The new information at the end of Sentence 1 then becomes the known starting point of Sentence 2.
+            </p>
+          </div>
+
+          <!-- Interactive Zigzag Visualizer -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-slate-800">Interactive Sentence-Chain Visualizer</span>
+              <div class="flex gap-2">
+                <button type="button" id="t3-chain-1" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Chain 1: Supermarkets</button>
+                <button type="button" id="t3-chain-2" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">Chain 2: Online Loyalty</button>
+              </div>
+            </div>
+
+            <div id="t3-visualizer-box" class="space-y-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TOPIC 4: ADDING EMPHASIS OR CONTRAST -->
+        <div id="topic-panel-4" class="topic-panel hidden space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Topic 4 of 5</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">4. Adding Emphasis or Contrast: <em>It</em>-clauses &amp; <em>What</em>-clauses</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Cleft structures spotlight specific information or create a sharp contrast with an alternative.
+            </p>
+          </div>
+
+          <!-- Interactive Focus Switcher for It-Clauses -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">A. <em>It</em>-clauses: <code class="text-indigo-700 font-normal">It + be + main focus + relative clause</code></h4>
+                <p class="text-xs text-slate-500">Base sentence: <em>“The women still do most of the household shopping at local supermarkets.”</em></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-it-focus="none" class="t4-focus-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">No Emphasis</button>
+              <button type="button" data-it-focus="subject" class="t4-focus-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">Emphasize Subject (the women)</button>
+              <button type="button" data-it-focus="place" class="t4-focus-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">Emphasize Place (local supermarkets)</button>
+            </div>
+
+            <div id="t4-it-output" class="p-4 rounded-xl bg-white border border-slate-200 text-sm sm:text-base text-slate-800">
+              The women still do most of the household shopping at local supermarkets. <span class="text-xs text-slate-400 block mt-1">(Neutral statement with no special emphasis)</span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900 flex items-start gap-2.5">
+              <span class="font-bold text-rose-600">⚠️ Grammar Rule:</span>
+              <span>Always use singular <strong>It is / It was</strong>, even before a plural noun! We say <em>“<strong>It is</strong> still the women who do most of the shopping”</em> — <strong>NEVER</strong> <del><em>“They are still the women...”</em></del>.</span>
+            </div>
+          </div>
+
+          <!-- Interactive What-Clause Builder -->
+          <div class="rounded-xl bg-indigo-50/40 border border-indigo-100 p-4 sm:p-5 space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">B. <em>What</em>-clauses: <code class="text-indigo-700 font-normal">What + secondary focus + be + main focus</code></h4>
+            <p class="text-xs text-slate-600">
+              Highlights the main focus (often contrasting it with something else). Note: We normally use a <strong>singular verb</strong> (<em>is / was</em>) after a <em>what</em>-clause.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                <span class="text-xs font-semibold text-slate-400 uppercase">Neutral</span>
+                <p class="text-sm text-slate-800 mt-1">I like seeing the products.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-indigo-200">
+                <span class="text-xs font-semibold text-indigo-600 uppercase">With What-clause (Contrast)</span>
+                <p class="text-sm text-slate-800 mt-1"><strong class="text-indigo-700">What I like is</strong> seeing the products <span class="text-xs text-slate-500">(in contrast with online shopping where you can’t).</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOPIC 5: REPEATING IDEAS IN A TEXT -->
+        <div id="topic-panel-5" class="topic-panel hidden space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Topic 5 of 5</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">5. Repeating Ideas: Pronouns &amp; Synonyms</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Writers weave sentences together without clumsy word-for-word repetition by using <strong>pronouns</strong> and <strong>synonyms / rewording</strong>.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 sm:p-5 space-y-4">
+            <p class="text-sm font-semibold text-slate-800">Tap a cohesive link button below to highlight its antecedent in the text:</p>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-link-target="all" class="t5-link-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Show All Links</button>
+              <button type="button" data-link-target="pronoun" class="t5-link-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">1. Pronoun Reference (they / their)</button>
+              <button type="button" data-link-target="synonym" class="t5-link-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition">2. Synonym / Rewording (supermarkets → store)</button>
+            </div>
+
+            <div id="t5-passage-box" class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed space-y-3">
+              <p>
+                These <span data-ref-group="synonym" class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold border border-amber-300 transition">supermarkets</span> seem to have largely replaced the smaller, individual shops.
+                <span data-ref-group="pronoun" class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold border border-emerald-300 transition">Most people</span> tend to go to the same
+                <span data-ref-group="synonym" class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold border border-amber-300 transition">store</span> on the same day of the week each time, and
+                <span data-ref-group="pronoun" class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold border border-emerald-300 transition">they</span> spend between £100 and £200 a week on
+                <span data-ref-group="pronoun" class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold border border-emerald-300 transition">their</span> household shopping.
+              </p>
+            </div>
+
+            <div id="t5-legend" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <strong>Pronoun Chain:</strong> <em>Most people</em> → <em>they</em> → <em>their</em>
+              </div>
+              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                <strong>Synonym / Rewording:</strong> <em>supermarkets</em> → <em>the same store</em>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: PRACTICE EXERCISES (10 INTERACTIVE ITEMS)
+    ========================================================== -->
+    <section id="section-practice" class="scroll-mt-28 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm">3</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Practice &amp; Sentence Transformations</h2>
+            <p class="text-sm text-slate-500">Complete all 10 exercises to put text-organisation strategies into practice.</p>
+          </div>
+        </div>
+        <button type="button" id="reset-all-practice-btn" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition">
+          Reset Practice
+        </button>
+      </div>
+
+      <!-- Exercises Container -->
+      <div id="practice-exercises-list" class="space-y-6"></div>
+
+      <!-- Completion Summary Card (Appears when all 10 are answered) -->
+      <div id="practice-summary-banner" class="hidden rounded-2xl bg-indigo-900 text-white p-6 sm:p-8 editorial-shadow space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-xl">✓</span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold">Practice Set Completed</h3>
+            <p id="practice-summary-detail" class="text-sm text-indigo-200">You have worked through all 10 text-organisation exercises.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-4xl mx-auto px-4 sm:px-6 py-8 border-t border-slate-200/80 text-center text-xs text-slate-400">
+    Ways of Organising Texts • Interactive Grammar Practice • Designed by Babak Alaee
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO URLS)
+      ---------------------------------------------------------- */
+      let audioEnabled = true;
+      let audioCtx = null;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playFeedbackSound(isCorrect) {
+        if (!audioEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        if (isCorrect) {
+          // Pleasant two-note ascending chime
+          const notes = [523.25, 659.25]; // C5 -> E5
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+
+            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.36);
+          });
+        } else {
+          // Soft low gentle buzz
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.linearRampToValueAtTime(135, now + 0.24);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        }
+      }
+
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundIconOff = document.getElementById('sound-icon-off');
+
+      soundToggleBtn.addEventListener('click', () => {
+        audioEnabled = !audioEnabled;
+        soundIconOn.classList.toggle('hidden', !audioEnabled);
+        soundIconOff.classList.toggle('hidden', audioEnabled);
+        if (audioEnabled) {
+          playFeedbackSound(true);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         2. GLOBAL PROGRESS TRACKING (NO localStorage)
+         Total steps = 3 (Exposure) + 5 (Topics explored) + 10 (Practice) = 18
+      ---------------------------------------------------------- */
+      const progressState = {
+        exposureSolved: new Set(),
+        topicsViewed: new Set([1]), // Topic 1 is visible initially
+        practiceCompleted: new Set(),
+        practiceCorrect: new Set(),
+      };
+
+      function updateGlobalProgress() {
+        const totalSteps = 18;
+        const completed =
+          progressState.exposureSolved.size +
+          progressState.topicsViewed.size +
+          progressState.practiceCompleted.size;
+
+        const pct = Math.min(100, Math.round((completed / totalSteps) * 100));
+        document.getElementById('global-progress-bar').style.width = pct + '%';
+        document.getElementById('progress-fraction').textContent = `${completed} / ${totalSteps} steps`;
+
+        let label = 'Lesson Progress: Exploring Context';
+        if (completed >= totalSteps) {
+          label = 'Lesson Progress: All Sections Completed';
+        } else if (progressState.practiceCompleted.size > 0) {
+          label = `Lesson Progress: Practice (${progressState.practiceCompleted.size}/10 done)`;
+        } else if (progressState.topicsViewed.size > 1) {
+          label = `Lesson Progress: Grammar Explorations (${progressState.topicsViewed.size}/5 topics)`;
+        }
+        document.getElementById('progress-status-text').textContent = label;
+      }
+
+      /* ---------------------------------------------------------
+         3. SECTION 1: EXPOSURE NOTICING QUESTIONS
+      ---------------------------------------------------------- */
+      const exposureQuestions = [
+        {
+          id: 'exp-1',
+          prompt: '1. Compare Excerpt A (Spoken) and Excerpt B (Research Report). How do the sentence subjects differ?',
+          options: [
+            'Excerpt A uses personal pronouns (I, you, we), whereas Excerpt B uses formal noun phrases (Most people, These supermarkets) and introductory "it".',
+            'Excerpt A uses passive noun phrases, whereas Excerpt B uses first-person pronouns.',
+            'Both excerpts rely mainly on "What-clauses" as sentence subjects.'
+          ],
+          correctIndex: 0,
+          explanation: 'In informal conversation, speakers use personal pronouns (I, you, we). Academic writing prefers nouns/noun phrases and introductory "it" to sound factual and impersonal.'
+        },
+        {
+          id: 'exp-2',
+          prompt: '2. In Excerpt B, how are the second and third sentences connected using the "zigzag pattern"?',
+          options: [
+            'Both sentences start with the exact same pronoun "They".',
+            '"large supermarkets" (new information at the end of Sentence 2) becomes "These supermarkets" (known information at the start of Sentence 3).',
+            'Sentence 3 leaves out the main verb using ellipsis.'
+          ],
+          correctIndex: 1,
+          explanation: 'New information introduced at the end of one clause ("large supermarkets") becomes the familiar starting topic of the next ("These supermarkets").'
+        },
+        {
+          id: 'exp-3',
+          prompt: '3. Why does the author write "it is still the women who do most of the household shopping" in Excerpt B?',
+          options: [
+            'To avoid repeating the word "supermarket".',
+            'To add emphasis to "the women" using an it-clause.',
+            'To make the sentence sound like casual conversation.'
+          ],
+          correctIndex: 1,
+          explanation: 'An it-clause (It + be + main focus + relative clause) highlights or emphasizes the information immediately following "be".'
+        }
+      ];
+
+      function renderExposureQuestions() {
+        const container = document.getElementById('exposure-questions-container');
+        container.innerHTML = '';
+
+        exposureQuestions.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3';
+
+          const promptEl = document.createElement('p');
+          promptEl.className = 'text-sm font-medium text-slate-900';
+          promptEl.textContent = q.prompt;
+          card.appendChild(promptEl);
+
+          const optionsWrap = document.createElement('div');
+          optionsWrap.className = 'space-y-2';
+
+          const feedbackEl = document.createElement('div');
+          feedbackEl.className = 'hidden text-xs sm:text-sm p-3 rounded-lg border';
+
+          q.options.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className =
+              'w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 transition flex items-start gap-2.5';
+            btn.innerHTML = `<span class="font-semibold text-indigo-600 shrink-0">${String.fromCharCode(65 + idx)}.</span><span>${optText}</span>`;
+
+            btn.addEventListener('click', () => {
+              const isRight = idx === q.correctIndex;
+              playFeedbackSound(isRight);
+
+              // Reset sibling button styles
+              Array.from(optionsWrap.children).forEach((childBtn, childIdx) => {
+                childBtn.classList.remove(
+                  'border-emerald-500',
+                  'bg-emerald-50',
+                  'text-emerald-900',
+                  'border-rose-400',
+                  'bg-rose-50',
+                  'text-rose-900'
+                );
+                if (childIdx === idx) {
+                  if (isRight) {
+                    childBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                  } else {
+                    childBtn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+                  }
+                }
+              });
+
+              feedbackEl.classList.remove(
+                'hidden',
+                'bg-emerald-50',
+                'border-emerald-200',
+                'text-emerald-900',
+                'bg-rose-50',
+                'border-rose-200',
+                'text-rose-900'
+              );
+
+              if (isRight) {
+                feedbackEl.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                feedbackEl.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+                progressState.exposureSolved.add(q.id);
+                updateGlobalProgress();
+              } else {
+                feedbackEl.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+                feedbackEl.innerHTML = `<strong>Not quite.</strong> Look closely at the highlighted text in Section 1 and try again.`;
+              }
+            });
+
+            optionsWrap.appendChild(btn);
+          });
+
+          card.appendChild(optionsWrap);
+          card.appendChild(feedbackEl);
+          container.appendChild(card);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         4. SECTION 2: INTERACTIVE EXPLANATIONS LOGIC
+      ---------------------------------------------------------- */
+      // Topic Tabs Switching
+      const topicTabBtns = document.querySelectorAll('.topic-tab-btn');
+      const topicPanels = document.querySelectorAll('.topic-panel');
+
+      topicTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = Number(btn.getAttribute('data-topic-tab'));
+          progressState.topicsViewed.add(targetId);
+          updateGlobalProgress();
+
+          topicTabBtns.forEach((b) => {
+            const isSelected = Number(b.getAttribute('data-topic-tab')) === targetId;
+            b.className = isSelected
+              ? 'topic-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition'
+              : 'topic-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition';
+          });
+
+          topicPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `topic-panel-${targetId}`);
+          });
+        });
+      });
+
+      // Topic 1: Register Switcher
+      const t1RegInformal = document.getElementById('t1-reg-informal');
+      const t1RegFormal = document.getElementById('t1-reg-formal');
+      const t1RegDisplay = document.getElementById('t1-reg-display');
+      const t1RegNote = document.getElementById('t1-reg-note');
+
+      t1RegInformal.addEventListener('click', () => {
+        t1RegInformal.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+        t1RegFormal.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        t1RegDisplay.innerHTML =
+          '“First <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">I</span> need to ask about your household. Do <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">you</span> live alone?” — “No, <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">I</span> live with my family.”';
+        t1RegNote.innerHTML =
+          'Notice how personal pronouns (<span class="font-semibold text-slate-700">I, you</span>) directly involve the speaker and listener.';
+      });
+
+      t1RegFormal.addEventListener('click', () => {
+        t1RegFormal.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+        t1RegInformal.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        t1RegDisplay.innerHTML =
+          '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-semibold">Most people</span> tend to go to the same store on the same day of the week each time.';
+        t1RegNote.innerHTML =
+          'Using a noun phrase (<span class="font-semibold text-slate-700">Most people</span>) makes the statement sound objective, general, and factual.';
+      });
+
+      // Topic 1: Introductory 'It' Toggle
+      let showingNaturalIt = true;
+      const t1ItToggle = document.getElementById('t1-it-toggle');
+      const t1ItCards = document.getElementById('t1-it-cards');
+
+      t1ItToggle.addEventListener('click', () => {
+        showingNaturalIt = !showingNaturalIt;
+        if (showingNaturalIt) {
+          t1ItToggle.textContent = 'Switch to Unnatural Fronting';
+          t1ItToggle.className =
+            'px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition';
+          t1ItCards.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-white border border-emerald-200 flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800 mt-0.5">Natural</span>
+              <p class="text-sm text-slate-800"><strong class="text-indigo-700">It is important to note</strong> that these respondents were interviewed at the supermarket.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-emerald-200 flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800 mt-0.5">Natural</span>
+              <p class="text-sm text-slate-800"><strong class="text-indigo-700">It is clear</strong> that women do most of the shopping.</p>
+            </div>
+          `;
+        } else {
+          t1ItToggle.textContent = 'Switch to Natural Introductory ‘It’';
+          t1ItToggle.className =
+            'px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition';
+          t1ItCards.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-white border border-rose-200 flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800 mt-0.5">Awkward</span>
+              <p class="text-sm text-slate-700"><del class="text-rose-700">To note that these respondents were interviewed at the supermarket</del> is important. <span class="block text-xs text-slate-500 mt-1">(Infinitive clause subject is too heavy at the start)</span></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-rose-200 flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800 mt-0.5">Awkward</span>
+              <p class="text-sm text-slate-700"><del class="text-rose-700">That women do most of the shopping</del> is clear. <span class="block text-xs text-slate-500 mt-1">(That-clause subject sounds unnatural in standard English)</span></p>
+            </div>
+          `;
+        }
+      });
+
+      // Topic 2: Ellipsis Interactive Strikethrough
+      const ellipsisWords = document.querySelectorAll('.ellipsis-toggle-word');
+      ellipsisWords.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isEllipsed = btn.getAttribute('data-ellipsed') === 'true';
+          const nextState = !isEllipsed;
+          btn.setAttribute('data-ellipsed', String(nextState));
+          btn.classList.toggle('ellipsed-word', nextState);
+          playFeedbackSound(true);
+        });
+      });
+
+      document.getElementById('t2-reset-btn').addEventListener('click', () => {
+        ellipsisWords.forEach((btn) => {
+          btn.setAttribute('data-ellipsed', 'false');
+          btn.classList.remove('ellipsed-word');
+        });
+      });
+
+      // Topic 3: Zigzag Visualizer
+      const zigzagChains = {
+        1: {
+          s1Start: 'People',
+          s1Mid: 'appear to do their shopping on a weekly basis at',
+          s1End: 'large supermarkets.',
+          s2Start: 'These supermarkets',
+          s2End: 'seem to have largely replaced the smaller, individual shops.',
+          note: 'The new information at the end of Sentence 1 ("large supermarkets") becomes the known starting subject of Sentence 2 ("These supermarkets").'
+        },
+        2: {
+          s1Start: 'Many urban households',
+          s1Mid: 'now rely heavily on',
+          s1End: 'same-day grocery delivery apps.',
+          s2Start: 'These digital platforms',
+          s2End: 'have significantly reduced weekend foot traffic in traditional stores.',
+          note: 'The new concept introduced at the end of Sentence 1 ("same-day grocery delivery apps") is picked up immediately at the start of Sentence 2 ("These digital platforms").'
+        }
+      };
+
+      function renderZigzagChain(chainId) {
+        const data = zigzagChains[chainId];
+        const box = document.getElementById('t3-visualizer-box');
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Sentence 1</span>
+              <span class="text-amber-700 font-semibold">Ends with NEW information →</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${data.s1Start}</span>
+              ${data.s1Mid}
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold border border-amber-300">${data.s1End}</span>
+            </p>
+          </div>
+
+          <div class="flex justify-center -my-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+              New information becomes KNOWN information
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span class="text-emerald-700 font-semibold">← Starts with KNOWN information</span>
+              <span>Sentence 2</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold border border-emerald-300">${data.s2Start}</span>
+              ${data.s2End}
+            </p>
+          </div>
+
+          <p class="text-xs text-slate-600 bg-indigo-50/70 border border-indigo-100 p-3 rounded-lg">${data.note}</p>
+        `;
+      }
+
+      renderZigzagChain(1);
+
+      document.getElementById('t3-chain-1').addEventListener('click', (e) => {
+        e.target.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+        document.getElementById('t3-chain-2').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition';
+        renderZigzagChain(1);
+      });
+
+      document.getElementById('t3-chain-2').addEventListener('click', (e) => {
+        e.target.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+        document.getElementById('t3-chain-1').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition';
+        renderZigzagChain(2);
+      });
+
+      // Topic 4: Focus Switcher
+      const t4FocusBtns = document.querySelectorAll('.t4-focus-btn');
+      const t4ItOutput = document.getElementById('t4-it-output');
+
+      t4FocusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-it-focus');
+          t4FocusBtns.forEach((b) => {
+            const active = b.getAttribute('data-it-focus') === mode;
+            b.className = active
+              ? 't4-focus-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
+              : 't4-focus-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition';
+          });
+
+          if (mode === 'none') {
+            t4ItOutput.innerHTML =
+              'The women still do most of the household shopping at local supermarkets. <span class="text-xs text-slate-400 block mt-1">(Neutral statement with no special emphasis)</span>';
+          } else if (mode === 'subject') {
+            t4ItOutput.innerHTML =
+              '<strong class="text-indigo-700">It is still</strong> <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold">the women</span> <strong class="text-indigo-700">who</strong> do most of the household shopping at local supermarkets. <span class="text-xs text-indigo-600 block mt-1">(Spotlights "the women" in contrast to men or other family members)</span>';
+          } else if (mode === 'place') {
+            t4ItOutput.innerHTML =
+              '<strong class="text-indigo-700">It is</strong> <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">at local supermarkets</span> <strong class="text-indigo-700">that</strong> the women still do most of the household shopping. <span class="text-xs text-amber-700 block mt-1">(Spotlights the location "at local supermarkets" rather than online)</span>';
+          }
+        });
+      });
+
+      // Topic 5: Cohesion Link Highlighter
+      const t5LinkBtns = document.querySelectorAll('.t5-link-btn');
+      const refSpans = document.querySelectorAll('[data-ref-group]');
+
+      t5LinkBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-link-target');
+          t5LinkBtns.forEach((b) => {
+            const active = b.getAttribute('data-link-target') === target;
+            b.className = active
+              ? 't5-link-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
+              : 't5-link-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition';
+          });
+
+          refSpans.forEach((span) => {
+            const group = span.getAttribute('data-ref-group');
+            if (target === 'all' || target === group) {
+              span.style.opacity = '1';
+            } else {
+              span.style.opacity = '0.25';
+            }
+          });
+        });
+      });
+
+      /* ---------------------------------------------------------
+         5. SECTION 3: 10 INTERACTIVE PRACTICE EXERCISES
+         Includes Sentence Transformations, Click-to-Order
+         Transformations, and Cohesion/Register Choice.
+      ---------------------------------------------------------- */
+      function normalizeText(str) {
+        return str
+          .toLowerCase()
+          .replace(/[’‘]/g, "'")
+          .replace(/[“”]/g, '"')
+          .replace(/[.,!?;:]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      const exercisesData = [
+        {
+          id: 1,
+          type: 'transformation',
+          badge: 'Sentence Transformation • Introductory ‘It’',
+          instruction: 'Rewrite the sentence using introductory "It" so that it sounds natural in formal academic writing.',
+          original: 'That consumers compare prices online before visiting a store is clear.',
+          starterHint: 'Begin with: It is clear...',
+          acceptedAnswers: [
+            'it is clear that consumers compare prices online before visiting a store',
+            'it is clear consumers compare prices online before visiting a store'
+          ],
+          modelAnswer: 'It is clear that consumers compare prices online before visiting a store.',
+          explanation: 'In formal English, we avoid starting a sentence with a heavy "that-clause". Instead, we use introductory "It" (It is clear that...).'
+        },
+        {
+          id: 2,
+          type: 'transformation',
+          badge: 'Sentence Transformation • Introductory ‘It’ + Infinitive',
+          instruction: 'Transform the sentence using introductory "It" to avoid beginning with an infinitive clause.',
+          original: 'To note that the survey participants were selected randomly is important.',
+          starterHint: 'Begin with: It is important...',
+          acceptedAnswers: [
+            'it is important to note that the survey participants were selected randomly',
+            'it is important to note the survey participants were selected randomly'
+          ],
+          modelAnswer: 'It is important to note that the survey participants were selected randomly.',
+          explanation: 'When the logical subject is an infinitive phrase ("To note that..."), we place dummy "It" at the beginning: "It is important to note that..."'
+        },
+        {
+          id: 3,
+          type: 'transformation',
+          badge: 'Sentence Transformation • Ellipsis',
+          instruction: 'Rewrite the sentence using ellipsis to leave out the repeated subject and auxiliary verb after "and".',
+          original: 'The researchers collected the questionnaires and they analyzed the shopping data.',
+          starterHint: 'Omit the repeated subject after "and".',
+          acceptedAnswers: [
+            'the researchers collected the questionnaires and analyzed the shopping data',
+            'the researchers collected the questionnaires and analysed the shopping data'
+          ],
+          modelAnswer: 'The researchers collected the questionnaires and analyzed the shopping data.',
+          explanation: 'Because both clauses share the same subject ("The researchers"), we omit "they" after "and" to make the sentence tighter and less repetitive.'
+        },
+        {
+          id: 4,
+          type: 'transformation',
+          badge: 'Sentence Transformation • Ellipsis (Subject + Auxiliary)',
+          instruction: 'Use ellipsis to remove the repeated subject and auxiliary verb ("they were") in the second clause.',
+          original: 'Shoppers were browsing the aisles and they were comparing weekly discounts.',
+          starterHint: 'Omit "they were".',
+          acceptedAnswers: [
+            'shoppers were browsing the aisles and comparing weekly discounts'
+          ],
+          modelAnswer: 'Shoppers were browsing the aisles and comparing weekly discounts.',
+          explanation: 'We can leave out both the repeated subject ("they") and the repeated auxiliary verb ("were") after "and".'
+        },
+        {
+          id: 5,
+          type: 'transformation',
+          badge: 'Sentence Transformation • Emphasis (It-clause)',
+          instruction: 'Rewrite the sentence using an "It-clause" to emphasize "younger shoppers".',
+          original: 'Younger shoppers prefer using self-checkout machines.',
+          starterHint: 'Begin with: It is...',
+          acceptedAnswers: [
+            'it is younger shoppers who prefer using self-checkout machines',
+            'it is younger shoppers that prefer using self-checkout machines'
+          ],
+          modelAnswer: 'It is younger shoppers who prefer using self-checkout machines.',
+          explanation: 'Use "It + be + main focus + who/that" ("It is younger shoppers who..."). Remember: always use singular "It is", never "They are".'
+        },
+        {
+          id: 6,
+          type: 'transformation',
+          badge: 'Sentence Transformation • Emphasis (What-clause)',
+          instruction: 'Rewrite the sentence using a "What-clause" to highlight "convenience and speed".',
+          original: 'Busy commuters value convenience and speed.',
+          starterHint: 'Begin with: What busy commuters value...',
+          acceptedAnswers: [
+            'what busy commuters value is convenience and speed',
+            'what busy commuters value are convenience and speed'
+          ],
+          modelAnswer: 'What busy commuters value is convenience and speed.',
+          explanation: 'A what-clause ("What + secondary focus + be + main focus") spotlights the key information, and we normally use a singular verb ("is") after a what-clause.'
+        },
+        {
+          id: 7,
+          type: 'order',
+          badge: 'Interactive Transformation • Zigzag Information Flow',
+          instruction: 'Sentence 1 ends with NEW information: "Many families now buy groceries at out-of-town retail parks." Arrange the tiles below to form Sentence 2 following the given-to-new zigzag pattern.',
+          tokens: [
+            'These retail parks',
+            'offer',
+            'free parking',
+            'and',
+            'wider product ranges.'
+          ],
+          correctOrder: [
+            'These retail parks',
+            'offer',
+            'free parking',
+            'and',
+            'wider product ranges.'
+          ],
+          modelAnswer: 'These retail parks offer free parking and wider product ranges.',
+          explanation: 'The new information at the end of Sentence 1 ("out-of-town retail parks") becomes the known starting subject of Sentence 2 ("These retail parks").'
+        },
+        {
+          id: 8,
+          type: 'order',
+          badge: 'Interactive Transformation • What-clause Contrast',
+          instruction: 'Transform "Customers dislike waiting in long queues" into an emphatic What-clause by tapping the phrases in order.',
+          tokens: [
+            'What customers dislike',
+            'is',
+            'waiting',
+            'in long queues.'
+          ],
+          correctOrder: [
+            'What customers dislike',
+            'is',
+            'waiting',
+            'in long queues.'
+          ],
+          modelAnswer: 'What customers dislike is waiting in long queues.',
+          explanation: '"What customers dislike" sets up the secondary focus, followed by singular "is" and the emphasized main focus ("waiting in long queues").'
+        },
+        {
+          id: 9,
+          type: 'choice',
+          badge: 'Cohesion & Register Choice • Formal Subject',
+          instruction: 'You are editing a draft for an academic report. Which option best replaces the informal sentence below?',
+          original: '“In my study, I found that we usually buy more snacks when we shop hungry.”',
+          options: [
+            'It is clear that consumers tend to purchase more snacks when shopping while hungry.',
+            'They are the consumers who usually buy more snacks when we shop hungry.',
+            'That consumers buy more snacks when shopping hungry was found by me.'
+          ],
+          correctIndex: 0,
+          modelAnswer: 'It is clear that consumers tend to purchase more snacks when shopping while hungry.',
+          explanation: 'Option A replaces personal pronouns ("I", "we") with introductory "It" and an objective noun ("consumers") to establish an academic register.'
+        },
+        {
+          id: 10,
+          type: 'transformation',
+          badge: 'Sentence Transformation • Cohesion via Synonym & Pronoun',
+          instruction: 'Combine and refine the two repetitive sentences below into one smooth sentence by replacing the second "supermarkets" with "these stores" and using "they" after "and".',
+          original: 'Local supermarkets remain popular. Local supermarkets attract loyal residents and local supermarkets generate steady revenue.',
+          starterHint: 'Begin with: Local supermarkets remain popular, as these stores...',
+          acceptedAnswers: [
+            'local supermarkets remain popular as these stores attract loyal residents and generate steady revenue',
+            'local supermarkets remain popular, as these stores attract loyal residents and generate steady revenue',
+            'local supermarkets remain popular because these stores attract loyal residents and generate steady revenue',
+            'local supermarkets remain popular, because these stores attract loyal residents and generate steady revenue'
+          ],
+          modelAnswer: 'Local supermarkets remain popular, as these stores attract loyal residents and generate steady revenue.',
+          explanation: 'Using a synonym ("these stores") avoids repeating "supermarkets", and ellipsis after "and" removes the repeated subject before "generate".'
+        }
+      ];
+
+      function renderPracticeExercises() {
+        const listEl = document.getElementById('practice-exercises-list');
+        listEl.innerHTML = '';
+
+        exercisesData.forEach((ex) => {
+          const card = document.createElement('article');
+          card.id = `exercise-card-${ex.id}`;
+          card.className =
+            'bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 editorial-shadow space-y-4 transition-colors';
+
+          // Header row
+          const header = document.createElement('div');
+          header.className = 'flex flex-wrap items-center justify-between gap-2';
+          header.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">${ex.id}</span>
+              <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">${ex.badge}</span>
+            </div>
+            <span id="ex-status-pill-${ex.id}" class="text-xs font-medium text-slate-400">Not checked yet</span>
+          `;
+          card.appendChild(header);
+
+          // Instruction
+          const instr = document.createElement('p');
+          instr.className = 'text-sm sm:text-base font-medium text-slate-900';
+          instr.textContent = ex.instruction;
+          card.appendChild(instr);
+
+          // Original prompt box if present
+          if (ex.original) {
+            const origBox = document.createElement('div');
+            origBox.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700';
+            origBox.innerHTML = `<span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Source Sentence</span><span class="font-medium text-slate-800">${ex.original}</span>`;
+            card.appendChild(origBox);
+          }
+
+          // Feedback box (hidden until evaluated)
+          const feedbackBox = document.createElement('div');
+          feedbackBox.id = `ex-feedback-${ex.id}`;
+          feedbackBox.className = 'hidden p-4 rounded-xl border text-xs sm:text-sm space-y-1.5';
+
+          // Render interactive input area based on exercise type
+          if (ex.type === 'transformation') {
+            const inputWrap = document.createElement('div');
+            inputWrap.className = 'space-y-2';
+
+            if (ex.starterHint) {
+              const hint = document.createElement('p');
+              hint.className = 'text-xs text-slate-500 italic';
+              hint.textContent = ex.starterHint;
+              inputWrap.appendChild(hint);
+            }
+
+            const textarea = document.createElement('textarea');
+            textarea.rows = 2;
+            textarea.placeholder = 'Type your transformed sentence here...';
+            textarea.className =
+              'w-full rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-3 text-sm text-slate-900 outline-none transition resize-none';
+            inputWrap.appendChild(textarea);
+
+            const btnRow = document.createElement('div');
+            btnRow.className = 'flex flex-wrap items-center gap-2 pt-1';
+
+            const checkBtn = document.createElement('button');
+            checkBtn.type = 'button';
+            checkBtn.className =
+              'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition';
+            checkBtn.textContent = 'Check Answer';
+
+            const showModelBtn = document.createElement('button');
+            showModelBtn.type = 'button';
+            showModelBtn.className =
+              'px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+            showModelBtn.textContent = 'Show Model Answer';
+
+            checkBtn.addEventListener('click', () => {
+              const userNorm = normalizeText(textarea.value);
+              if (!userNorm) {
+                textarea.focus();
+                return;
+              }
+              const isCorrect = ex.acceptedAnswers.some((ans) => normalizeText(ans) === userNorm);
+              finalizeExerciseResult(ex, isCorrect, card, feedbackBox, textarea);
+            });
+
+            showModelBtn.addEventListener('click', () => {
+              textarea.value = ex.modelAnswer;
+              finalizeExerciseResult(ex, true, card, feedbackBox, textarea, true);
+            });
+
+            btnRow.appendChild(checkBtn);
+            btnRow.appendChild(showModelBtn);
+            inputWrap.appendChild(btnRow);
+            card.appendChild(inputWrap);
+          } else if (ex.type === 'order') {
+            // Click-to-order sentence transformation builder
+            const selectedTokens = [];
+            // Deterministic shuffle for display
+            const shuffled = [...ex.tokens].sort((a, b) => a.length - b.length || b.localeCompare(a));
+
+            const answerZone = document.createElement('div');
+            answerZone.className =
+              'min-h-[52px] p-3 rounded-xl bg-indigo-50/50 border-2 border-dashed border-indigo-200 flex flex-wrap items-center gap-2';
+
+            const bankZone = document.createElement('div');
+            bankZone.className = 'flex flex-wrap items-center gap-2 pt-1';
+
+            function renderOrderZones() {
+              answerZone.innerHTML = '';
+              if (selectedTokens.length === 0) {
+                const ph = document.createElement('span');
+                ph.className = 'text-xs text-slate-400';
+                ph.textContent = 'Tap the sentence blocks below in the correct order...';
+                answerZone.appendChild(ph);
+              } else {
+                selectedTokens.forEach((tok, idx) => {
+                  const chip = document.createElement('button');
+                  chip.type = 'button';
+                  chip.className =
+                    'word-chip px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-medium shadow-sm';
+                  chip.textContent = tok;
+                  chip.addEventListener('click', () => {
+                    selectedTokens.splice(idx, 1);
+                    renderOrderZones();
+                  });
+                  answerZone.appendChild(chip);
+                });
+              }
+
+              bankZone.innerHTML = '';
+              shuffled.forEach((tok) => {
+                const usedCount = selectedTokens.filter((t) => t === tok).length;
+                const totalCount = shuffled.filter((t) => t === tok).length;
+                const isUsed = usedCount >= totalCount;
+
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.disabled = isUsed;
+                chip.className = isUsed
+                  ? 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-300 border border-slate-200 text-xs sm:text-sm cursor-not-allowed'
+                  : 'word-chip px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-slate-800 border border-slate-300 text-xs sm:text-sm font-medium shadow-sm';
+                chip.textContent = tok;
+                chip.addEventListener('click', () => {
+                  selectedTokens.push(tok);
+                  renderOrderZones();
+                });
+                bankZone.appendChild(chip);
+              });
+            }
+
+            renderOrderZones();
+
+            const btnRow = document.createElement('div');
+            btnRow.className = 'flex flex-wrap items-center gap-2 pt-1';
+
+            const checkBtn = document.createElement('button');
+            checkBtn.type = 'button';
+            checkBtn.className =
+              'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition';
+            checkBtn.textContent = 'Check Sentence Order';
+
+            const clearBtn = document.createElement('button');
+            clearBtn.type = 'button';
+            clearBtn.className =
+              'px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+            clearBtn.textContent = 'Clear';
+
+            checkBtn.addEventListener('click', () => {
+              if (selectedTokens.length === 0) return;
+              const assembled = normalizeText(selectedTokens.join(' '));
+              const expected = normalizeText(ex.correctOrder.join(' '));
+              const isCorrect = assembled === expected;
+              finalizeExerciseResult(ex, isCorrect, card, feedbackBox, answerZone);
+            });
+
+            clearBtn.addEventListener('click', () => {
+              selectedTokens.length = 0;
+              renderOrderZones();
+            });
+
+            btnRow.appendChild(checkBtn);
+            btnRow.appendChild(clearBtn);
+
+            card.appendChild(answerZone);
+            card.appendChild(bankZone);
+            card.appendChild(btnRow);
+          } else if (ex.type === 'choice') {
+            const optionsWrap = document.createElement('div');
+            optionsWrap.className = 'space-y-2';
+
+            ex.options.forEach((opt, idx) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className =
+                'w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white text-xs sm:text-sm text-slate-800 transition flex items-start gap-2.5';
+              btn.innerHTML = `<span class="font-bold text-indigo-600">${String.fromCharCode(65 + idx)}.</span><span>${opt}</span>`;
+
+              btn.addEventListener('click', () => {
+                const isCorrect = idx === ex.correctIndex;
+                Array.from(optionsWrap.children).forEach((child, cIdx) => {
+                  child.classList.remove(
+                    'border-emerald-500',
+                    'bg-emerald-50',
+                    'border-rose-400',
+                    'bg-rose-50'
+                  );
+                  if (cIdx === idx) {
+                    child.classList.add(
+                      isCorrect ? 'border-emerald-500' : 'border-rose-400',
+                      isCorrect ? 'bg-emerald-50' : 'bg-rose-50'
+                    );
+                  }
+                });
+                finalizeExerciseResult(ex, isCorrect, card, feedbackBox, null);
+              });
+
+              optionsWrap.appendChild(btn);
+            });
+
+            card.appendChild(optionsWrap);
+          }
+
+          card.appendChild(feedbackBox);
+          listEl.appendChild(card);
+        });
+      }
+
+      function finalizeExerciseResult(ex, isCorrect, card, feedbackBox, inputEl, revealedModel = false) {
+        playFeedbackSound(isCorrect);
+
+        const statusPill = document.getElementById(`ex-status-pill-${ex.id}`);
+        card.classList.remove('border-slate-200/90', 'border-emerald-400', 'border-rose-300');
+        feedbackBox.classList.remove(
+          'hidden',
+          'bg-emerald-50',
+          'border-emerald-200',
+          'text-emerald-950',
+          'bg-rose-50',
+          'border-rose-200',
+          'text-rose-950'
+        );
+
+        if (inputEl) {
+          inputEl.classList.remove('border-slate-300', 'border-indigo-200', 'border-emerald-500', 'border-rose-400');
+          inputEl.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-400');
+        }
+
+        if (isCorrect) {
+          card.classList.add('border-emerald-400');
+          statusPill.textContent = revealedModel ? 'Model Viewed' : 'Correct';
+          statusPill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+
+          feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+          feedbackBox.innerHTML = `
+            <div class="font-bold text-emerald-800">${revealedModel ? 'Model Transformation:' : 'Excellent! That is grammatically accurate.'}</div>
+            <div><strong>Target sentence:</strong> <span class="font-medium">${ex.modelAnswer}</span></div>
+            <div class="text-emerald-900/90">${ex.explanation}</div>
+          `;
+
+          progressState.practiceCompleted.add(ex.id);
+          if (!revealedModel) {
+            progressState.practiceCorrect.add(ex.id);
+          }
+        } else {
+          card.classList.add('border-rose-300');
+          statusPill.textContent = 'Needs Revision';
+          statusPill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
+
+          feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-950');
+          feedbackBox.innerHTML = `
+            <div class="font-bold text-rose-800">Not quite right — check the structure and try again.</div>
+            <div><strong>Tip:</strong> ${ex.explanation}</div>
+          `;
+        }
+
+        updateGlobalProgress();
+
+        if (progressState.practiceCompleted.size === exercisesData.length) {
+          const banner = document.getElementById('practice-summary-banner');
+          const detail = document.getElementById('practice-summary-detail');
+          banner.classList.remove('hidden');
+          detail.textContent = `You have completed all ${exercisesData.length} exercises (${progressState.practiceCorrect.size} solved directly on your own).`;
+        }
+      }
+
+      document.getElementById('reset-all-practice-btn').addEventListener('click', () => {
+        progressState.practiceCompleted.clear();
+        progressState.practiceCorrect.clear();
+        document.getElementById('practice-summary-banner').classList.add('hidden');
+        renderPracticeExercises();
+        updateGlobalProgress();
+      });
+
+      /* ---------------------------------------------------------
+         INITIALIZE APPLICATION
+      ---------------------------------------------------------- */
+      renderExposureQuestions();
+      renderPracticeExercises();
+      updateGlobalProgress();
+    })();
+  </script>
+</body>
+</html>
