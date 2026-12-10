@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotlight on Grammar: The First Conditional</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display for editorial magazine flair -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#080b18',
+              900: '#0f162c',
+              800: '#182242',
+              700: '#24325e',
+            },
+            spotlight: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            velvet: {
+              500: '#f43f5e',
+              600: '#e11d48',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle animations & scrollbar polish */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.25); }
+      50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.55); }
+    }
+    .spotlight-glow {
+      animation: pulseGlow 3.5s infinite ease-in-out;
+    }
+    .conditional-highlight {
+      background: linear-gradient(120deg, rgba(251, 191, 36, 0.22) 0%, rgba(244, 63, 94, 0.14) 100%);
+      border-bottom: 2px dashed #d97706;
+      padding: 1px 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .conditional-highlight:hover, .conditional-highlight.active-clause {
+      background: rgba(251, 191, 36, 0.42);
+      border-bottom-style: solid;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-midnight-950">
+
+  <!-- =========================================================
+       STICKY TOP PROGRESS BAR & NAVIGATION
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-midnight-950/95 backdrop-blur-md border-b border-amber-500/20 text-white shadow-lg">
+    <!-- Thin animated progress bar -->
+    <div class="w-full h-1.5 bg-midnight-800">
+      <div id="global-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-rose-500 to-amber-300 transition-all duration-500 ease-out" style="width: 10%;"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Navigation Pills -->
+      <nav aria-label="Lesson Sections" class="flex items-center space-x-1.5 sm:space-x-2 overflow-x-auto py-0.5">
+        <a href="#section-exposure" data-nav="exposure" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-amber-400 text-midnight-950 transition flex items-center gap-1.5 shrink-0">
+          <span>1.</span><span>Behind the Scenes</span>
+        </a>
+        <a href="#section-explanation" data-nav="explanation" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-midnight-800 text-slate-300 hover:bg-midnight-700 hover:text-white transition flex items-center gap-1.5 shrink-0">
+          <span>2.</span><span>Rules of the Spotlight</span>
+        </a>
+        <a href="#section-practice" data-nav="practice" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-midnight-800 text-slate-300 hover:bg-midnight-700 hover:text-white transition flex items-center gap-1.5 shrink-0">
+          <span>3.</span><span>Press Tour Challenge</span>
+        </a>
+      </nav>
+
+      <!-- Progress Counter & Audio Toggle -->
+      <div class="flex items-center gap-3 ml-auto sm:ml-0">
+        <span id="progress-label" class="text-xs font-semibold tracking-wide text-amber-300 bg-midnight-800/90 px-2.5 py-1 rounded-full border border-amber-400/20">
+          0 / 13 Completed
+        </span>
+        <button id="sound-toggle-btn" type="button" aria-label="Toggle Sound Effects" title="Toggle Sound Effects"
+          class="p-2 rounded-full bg-midnight-800 hover:bg-midnight-700 text-amber-300 border border-amber-400/20 transition focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <!-- Sound ON SVG -->
+          <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <!-- Sound OFF SVG -->
+          <svg id="icon-sound-off" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO HEADER & ATTRIBUTION
+  ========================================================== -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-midnight-950 via-midnight-900 to-indigo-950 text-white py-12 sm:py-16 px-4 border-b-4 border-amber-400">
+    <!-- Decorative Spotlight Beam SVG -->
+    <svg class="absolute top-0 right-0 w-96 h-96 text-amber-400/10 pointer-events-none transform translate-x-16 -translate-y-16" viewBox="0 0 200 200" fill="currentColor">
+      <polygon points="100,0 200,200 0,200" />
+    </svg>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-widest mb-4">
+        <span>✨ Fame, Media &amp; Future Possibilities</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white drop-shadow-sm">
+        Spotlight on Grammar: <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-rose-400">The First Conditional</span>
+      </h1>
+
+      <!-- Mandatory Exact Attribution Line -->
+      <p class="text-sm text-amber-200/80 mt-2 font-medium tracking-wide">
+        Designed by Babak Alaee
+      </p>
+
+      <p class="mt-5 text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+        Step onto the red carpet and master how to talk about real future possibilities, viral moments, and big career breaks in the entertainment world.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+  ========================================================== -->
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-16">
+
+    <!-- =======================================================
+         SECTION 1: EXPOSURE PHASE ("BEHIND THE SCENES")
+    ======================================================== -->
+    <section id="section-exposure" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-midnight-900 text-amber-400 font-bold shadow">1</span>
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight-950">Behind the Scenes</h2>
+          <p class="text-sm text-slate-500">Read the exclusive backstage interview and notice how the speakers talk about real future plans.</p>
+        </div>
+      </div>
+
+      <!-- Magazine / Podcast Card -->
+      <article class="bg-white rounded-2xl shadow-md border border-slate-200/80 overflow-hidden">
+        <!-- Top Banner -->
+        <div class="bg-midnight-900 px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/30">
+          <div class="flex items-center gap-3">
+            <!-- Custom Microphone / On-Air SVG -->
+            <div class="w-10 h-10 rounded-full bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> Soundcheck Live Podcast
+              </span>
+              <h3 class="text-white font-semibold text-base sm:text-lg">Episode 42: Maya Lin’s Big Debut</h3>
+            </div>
+          </div>
+          <span class="text-xs text-amber-300 bg-midnight-800 px-3 py-1 rounded-full border border-amber-400/20">
+            💡 Tip: Tap any highlighted sentence to inspect it
+          </span>
+        </div>
+
+        <!-- Story / Script Content -->
+        <div class="p-6 sm:p-8 space-y-4 text-slate-700 leading-relaxed text-base">
+          <p>
+            Twenty-two-year-old singer <strong class="text-midnight-900">Maya Lin</strong> is sitting backstage just ten minutes before her first live television performance on <em>Starlight Stage</em>. Her manager, Leo, checks his tablet nervously while makeup artists finish Maya’s look.
+          </p>
+
+          <div class="bg-slate-50 border-l-4 border-amber-400 p-4 rounded-r-xl space-y-3">
+            <p>
+              <strong class="text-midnight-900">Leo (Manager):</strong> “Take a deep breath, Maya. Tonight changes everything. <span class="conditional-highlight" data-tip="Condition: 'If you sing' (Present Simple) → Result: 'the judges will remember' (will + verb)">If you sing with confidence tonight, the judges will remember your name forever.</span>”
+            </p>
+            <p>
+              <strong class="text-rose-600">Maya:</strong> “I’m excited, Leo, just a little nervous! What happens with the single release tomorrow?”
+            </p>
+            <p>
+              <strong class="text-midnight-900">Leo:</strong> “Everything is ready. <span class="conditional-highlight" data-tip="Condition: 'If the studio audience loves' (Present Simple) → Result: 'we'll release' (will + verb)">If the studio audience loves your new song, we’ll release the official music video at midnight.</span> Even better, <span class="conditional-highlight" data-tip="Result comes first: 'your follower count will explode' → Condition second (no comma!): 'if that dance clip goes viral'">your follower count will explode if that dance clip goes viral on social media.</span>”
+            </p>
+            <p>
+              <strong class="text-rose-600">Maya:</strong> “And what about the reporters waiting outside?”
+            </p>
+            <p>
+              <strong class="text-midnight-900">Leo:</strong> “Don’t worry about the paparazzi. <span class="conditional-highlight" data-tip="Negative condition: 'If you don't want' (Present Simple) → Result: 'you won't have to' (will not + verb)">If you don’t want to answer personal questions, you won’t have to talk to them after the show.</span> However, <span class="conditional-highlight" data-tip="Condition: 'if a major music producer offers' (Present Simple) → Result with modal: 'we might sign' (might + verb)">if a major music producer offers us a record deal, we might sign the contract next week!</span>”
+            </p>
+          </div>
+
+          <p>
+            The stage director knocks on the door: <em>“Two minutes, Maya!”</em> Maya smiles at the mirror. She knows that <span class="conditional-highlight" data-tip="Condition: 'if she gives' (Present Simple) → Result: 'her dream career will officially begin' (will + verb)">if she gives her best performance tonight, her dream career will officially begin.</span>
+          </p>
+
+          <!-- Interactive Noticing Banner -->
+          <div id="story-tooltip-box" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-lg">🔍</span>
+              <span id="story-tooltip-text" class="font-medium"></span>
+            </div>
+            <button type="button" onclick="document.getElementById('story-tooltip-box').classList.add('hidden')" class="text-xs font-semibold text-amber-700 hover:text-amber-950 px-2 py-1">Close</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 Interactive Comprehension & Noticing Questions -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="font-bold text-lg text-midnight-950 flex items-center gap-2">
+            <span>🎬</span> Quick Check: Noticing Future Possibilities
+          </h3>
+          <p class="text-sm text-slate-500">Answer these 3 questions based on Maya and Leo’s conversation.</p>
+        </div>
+
+        <div id="comprehension-container" class="space-y-6">
+          <!-- Populated dynamically via JS to avoid answer leaks in HTML -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 2: INTERACTIVE EXPLANATIONS ("RULES OF THE SPOTLIGHT")
+    ======================================================== -->
+    <section id="section-explanation" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-midnight-900 text-amber-400 font-bold shadow">2</span>
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight-950">The Rules of the Spotlight</h2>
+          <p class="text-sm text-slate-500">Explore how we build the First Conditional for real and likely situations in the future.</p>
+        </div>
+      </div>
+
+      <!-- 2A: Clickable Sentence Breakdown Explorer -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-lg text-midnight-950">A. Interactive Sentence Explorer</h3>
+            <p class="text-sm text-slate-500">Tap either half of the sentence below to inspect its grammar structure.</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="selectExplorerSentence(0)" id="exp-tab-0" class="exp-tab px-3 py-1 rounded-full text-xs font-semibold bg-midnight-900 text-amber-300 transition">Example 1</button>
+            <button type="button" onclick="selectExplorerSentence(1)" id="exp-tab-1" class="exp-tab px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Example 2</button>
+            <button type="button" onclick="selectExplorerSentence(2)" id="exp-tab-2" class="exp-tab px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Example 3</button>
+          </div>
+        </div>
+
+        <!-- Formula Pill Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center text-xs sm:text-sm font-semibold">
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900">
+            1. Condition: <span class="underline decoration-indigo-500 decoration-2">If + Present Simple</span>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
+            2. Result: <span class="underline decoration-amber-500 decoration-2">will / won't + Base Verb</span>
+          </div>
+        </div>
+
+        <!-- Interactive Clickable Sentence Stage -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-midnight-950 text-white text-center space-y-4">
+          <div id="explorer-sentence-display" class="text-lg sm:text-2xl font-medium leading-relaxed flex flex-wrap items-center justify-center gap-2">
+            <!-- Injected by JS -->
+          </div>
+          <div id="explorer-detail-panel" class="bg-midnight-800/90 border border-amber-400/30 rounded-xl p-4 text-sm text-slate-200 transition-all">
+            👆 Click on the <span class="text-indigo-300 font-semibold">Condition (If-clause)</span> or the <span class="text-amber-300 font-semibold">Result (Main clause)</span> above to reveal grammar notes!
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B: Interactive Toggles (Common Mistake vs Natural English & Clause Order) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Toggle 1: No "Will" in the If-Clause -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Golden Rule #1</span>
+              <label class="inline-flex items-center cursor-pointer gap-2">
+                <span class="text-xs font-semibold text-slate-500">Compare</span>
+                <input type="checkbox" id="toggle-mistake" class="sr-only peer" checked onchange="updateMistakeToggle()">
+                <div class="relative w-11 h-6 bg-rose-500 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+            <h3 class="font-bold text-lg text-midnight-950">Never put “will” after “if”</h3>
+            <p class="text-sm text-slate-600">Even though we are talking about the future, the verb right after <strong>if</strong> stays in the <strong>Present Simple</strong>.</p>
+          </div>
+
+          <div id="mistake-card-display" class="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 transition-all">
+            <div class="flex items-center gap-2 font-bold text-sm text-emerald-700 mb-1">
+              <span>✅ Natural English</span>
+            </div>
+            <p class="text-base font-medium">“If she <strong class="underline">posts</strong> that selfie, fans <strong class="underline">will love</strong> it.”</p>
+          </div>
+        </div>
+
+        <!-- Toggle 2: Clause Order & Comma Rule -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Golden Rule #2</span>
+              <button type="button" id="toggle-order-btn" onclick="toggleClauseOrder()"
+                class="px-3 py-1 rounded-full text-xs font-semibold bg-midnight-900 text-amber-300 hover:bg-midnight-800 transition shadow-sm">
+                🔄 Swap Clauses
+              </button>
+            </div>
+            <h3 class="font-bold text-lg text-midnight-950">Watch the Comma!</h3>
+            <p class="text-sm text-slate-600">You can start with either clause. Use a <strong>comma</strong> when <em>If</em> comes first; remove it when <em>If</em> is in the middle.</p>
+          </div>
+
+          <div id="order-card-display" class="p-4 rounded-xl bg-indigo-50 border-2 border-indigo-300 text-midnight-950 transition-all">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">If-Clause First → Comma Needed</div>
+            <p class="text-base font-medium">If the movie wins an award<span class="inline-block px-1.5 py-0.5 mx-0.5 bg-amber-300 text-midnight-950 font-bold rounded">,</span> the director will celebrate.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2C: Tap-to-Reveal Nuance Cards -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 space-y-4">
+        <div>
+          <h3 class="font-bold text-lg text-midnight-950">B. Spotlight Variations (Tap a card to flip)</h3>
+          <p class="text-sm text-slate-500">You don’t always have to use <em>will</em>. Tap each card to see other natural options.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Card 1: Might / May -->
+          <button type="button" onclick="toggleNuanceCard(this)" class="nuance-card text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-slate-50 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <div class="front-view space-y-2">
+              <span class="text-2xl">🎲</span>
+              <h4 class="font-bold text-midnight-900">Less Certain? Use <span class="text-rose-600">might / may</span></h4>
+              <p class="text-xs text-slate-500">Tap to see example →</p>
+            </div>
+            <div class="back-view hidden space-y-2">
+              <span class="text-xs font-bold uppercase text-rose-600">Possibility (50/50)</span>
+              <p class="text-sm font-medium text-midnight-950">“If the actor arrives late, the host <strong>might cancel</strong> the interview.”</p>
+            </div>
+          </button>
+
+          <!-- Card 2: Can / Imperative -->
+          <button type="button" onclick="toggleNuanceCard(this)" class="nuance-card text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-slate-50 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <div class="front-view space-y-2">
+              <span class="text-2xl">📣</span>
+              <h4 class="font-bold text-midnight-900">Advice or Ability? Use <span class="text-indigo-600">can / imperative</span></h4>
+              <p class="text-xs text-slate-500">Tap to see example →</p>
+            </div>
+            <div class="back-view hidden space-y-2">
+              <span class="text-xs font-bold uppercase text-indigo-600">Instruction / Permission</span>
+              <p class="text-sm font-medium text-midnight-950">“If you see a celebrity at the premiere, <strong>take</strong> a photo!” / “...you <strong>can ask</strong> for an autograph.”</p>
+            </div>
+          </button>
+
+          <!-- Card 3: Negative Conditions (If + don't / doesn't) -->
+          <button type="button" onclick="toggleNuanceCard(this)" class="nuance-card text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-slate-50 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <div class="front-view space-y-2">
+              <span class="text-2xl">🚫</span>
+              <h4 class="font-bold text-midnight-900">Negative Condition? Use <span class="text-amber-600">if ... don’t / doesn’t</span></h4>
+              <p class="text-xs text-slate-500">Tap to see example →</p>
+            </div>
+            <div class="back-view hidden space-y-2">
+              <span class="text-xs font-bold uppercase text-amber-700">Negative If-Clause</span>
+              <p class="text-sm font-medium text-midnight-950">“<strong>If</strong> the band <strong>doesn’t practice</strong> more, the live concert won’t sound great.”</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 3: PRACTICE EXERCISES ("PRESS TOUR CHALLENGE")
+    ======================================================== -->
+    <section id="section-practice" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-midnight-900 text-amber-400 font-bold shadow">3</span>
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight-950">Press Tour Challenge</h2>
+            <p class="text-sm text-slate-500">Complete all 10 interactive media challenges to earn your VIP Backstage Pass.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Container for the 10 Practice Questions -->
+      <div id="practice-questions-container" class="space-y-6">
+        <!-- Dynamically rendered via JavaScript -->
+      </div>
+
+      <!-- Final Completion Summary Card -->
+      <div id="summary-card" class="bg-gradient-to-br from-midnight-950 via-midnight-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 border-2 border-amber-400/50 shadow-xl spotlight-glow">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center sm:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              Press Tour Scorecard
+            </span>
+            <h3 id="summary-headline" class="font-serif text-2xl sm:text-3xl font-bold">
+              Your Score: <span id="final-score-value" class="text-amber-400">0</span> / 10
+            </h3>
+            <p id="summary-message" class="text-sm text-slate-300 max-w-lg">
+              Complete all 10 challenges above to unlock your final media headline!
+            </p>
+          </div>
+
+          <button type="button" id="reset-practice-btn" onclick="resetAllPractice()"
+            class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-midnight-950 font-bold text-sm shadow-lg transition transform active:scale-95 shrink-0">
+            ↺ Reset Practice
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-midnight-950 text-slate-400 py-8 px-4 text-center text-xs border-t border-midnight-800 mt-16">
+    <p>Spotlight on Grammar: The First Conditional • Interactive ESL Learning Experience</p>
+  </footer>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT LOGIC & WEB AUDIO API
+  ========================================================== -->
+  <script>
+    /* ---------------------------------------------------------
+       1. WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO FILES)
+    ---------------------------------------------------------- */
+    let soundMuted = false;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Pleasant ascending chime for correct responses
+    function playCorrectSound() {
+      if (soundMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freqs = [523.25, 659.25, 783.99]; // C5, E5, G5
+        freqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.07 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.36);
+        });
+      } catch (e) { /* Ignore audio errors on restricted devices */ }
+    }
+
+    // Soft low buzz for incorrect responses
+    function playIncorrectSound() {
+      if (soundMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(165, now);
+        osc.frequency.linearRampToValueAtTime(135, now + 0.25);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } catch (e) { /* Ignore audio errors */ }
+    }
+
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      soundMuted = !soundMuted;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', soundMuted);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', !soundMuted);
+    });
+
+    /* ---------------------------------------------------------
+       2. SECTION 1 INTERACTIVITY: STORY HIGHLIGHTS & COMPREHENSION
+    ---------------------------------------------------------- */
+    document.querySelectorAll('.conditional-highlight').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.conditional-highlight').forEach(item => item.classList.remove('active-clause'));
+        el.classList.add('active-clause');
+        const box = document.getElementById('story-tooltip-box');
+        const text = document.getElementById('story-tooltip-text');
+        text.textContent = el.getAttribute('data-tip');
+        box.classList.remove('hidden');
+      });
+    });
+
+    // Obfuscated key verification helper (prevents plain-text answer snooping)
+    function verifyCode(inputStr, expectedHash) {
+      let h = 2166136261;
+      const clean = String(inputStr).trim().toLowerCase().replace(/\s+/g, ' ');
+      for (let i = 0; i < clean.length; i++) {
+        h ^= clean.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) === expectedHash;
+    }
+
+    const comprehensionItems = [
+      {
+        id: 'comp-1',
+        question: '1. When will Leo release Maya’s official music video?',
+        options: [
+          'If the studio audience loves her new song',
+          'If she avoids all reporters outside the studio',
+          'If she signs a contract tonight'
+        ],
+        hash: 3440196975, // '0'
+        explanation: 'Leo says: "If the studio audience loves your new song, we’ll release the official music video at midnight."'
+      },
+      {
+        id: 'comp-2',
+        question: '2. What happens if Maya doesn’t want to answer personal questions from the paparazzi?',
+        options: [
+          'She will have to cancel her next performance',
+          'She won’t have to talk to them after the show',
+          'Her manager will post an apology online'
+        ],
+        hash: 3423419356, // '1'
+        explanation: 'Leo reassures her: "If you don’t want to answer personal questions, you won’t have to talk to them."'
+      },
+      {
+        id: 'comp-3',
+        question: '3. Look at the verb forms in the story: Which tense is used right after "if"?',
+        options: [
+          'Future with "will" (e.g., if you will sing)',
+          'Past Simple (e.g., if you sang)',
+          'Present Simple (e.g., if you sing / if the audience loves)'
+        ],
+        hash: 3473752213, // '2'
+        explanation: 'In First Conditional sentences, the condition after "if" always uses the Present Simple, even when talking about the future!'
+      }
+    ];
+
+    const compState = { 'comp-1': false, 'comp-2': false, 'comp-3': false };
+
+    function renderComprehension() {
+      const container = document.getElementById('comprehension-container');
+      container.innerHTML = comprehensionItems.map((item, qIdx) => `
+        <div class="space-y-2.5" id="${item.id}-block">
+          <p class="font-semibold text-midnight-900 text-sm sm:text-base">${item.question}</p>
+          <div class="grid grid-cols-1 gap-2">
+            ${item.options.map((opt, optIdx) => `
+              <button type="button"
+                onclick="handleComprehensionAnswer('${item.id}', ${optIdx}, this)"
+                class="comp-opt-${item.id} text-left px-4 py-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-sm font-medium transition flex items-center justify-between">
+                <span>${opt}</span>
+                <span class="status-icon text-xs font-bold"></span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="${item.id}-feedback" class="hidden text-xs sm:text-sm p-3 rounded-xl"></div>
+        </div>
+      `).join('');
+    }
+
+    function handleComprehensionAnswer(id, optIdx, btnEl) {
+      const item = comprehensionItems.find(x => x.id === id);
+      const isCorrect = verifyCode(String(optIdx), item.hash);
+      const fb = document.getElementById(`${id}-feedback`);
+      const siblings = document.querySelectorAll(`.comp-opt-${id}`);
+
+      siblings.forEach(b => {
+        b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+        b.querySelector('.status-icon').textContent = '';
+      });
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+      fb.classList.add('border');
+
+      if (isCorrect) {
+        btnEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        btnEl.querySelector('.status-icon').textContent = '✓ Correct';
+        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+        fb.textContent = '🌟 ' + item.explanation;
+        compState[id] = true;
+        playCorrectSound();
+      } else {
+        btnEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+        btnEl.querySelector('.status-icon').textContent = '✕ Try again';
+        fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+        fb.textContent = 'Not quite—check Maya and Leo’s conversation above and try again!';
+        playIncorrectSound();
+      }
+      updateGlobalProgress();
+    }
+
+    /* ---------------------------------------------------------
+       3. SECTION 2 INTERACTIVITY: EXPLORER, TOGGLES & NUANCE CARDS
+    ---------------------------------------------------------- */
+    const explorerSentences = [
+      {
+        ifPart: 'If the trailer gets a million views,',
+        mainPart: 'the studio will film a sequel.',
+        ifNote: '📘 Condition (If-clause): Uses Present Simple ("gets") for a real future possibility. Notice the comma at the end!',
+        mainNote: '✨ Result (Main clause): Uses "will + base verb" ("will film") to show the expected future consequence.'
+      },
+      {
+        ifPart: 'If you don’t prepare for the press conference,',
+        mainPart: 'journalists will ask difficult questions.',
+        ifNote: '📘 Negative Condition: Uses Present Simple negative ("don’t prepare"). Never use "won’t" in the if-clause!',
+        mainNote: '✨ Result (Main clause): Uses "will + ask" to state the likely outcome.'
+      },
+      {
+        ifPart: 'Tickets will sell out in minutes',
+        mainPart: 'if the band announces a world tour.',
+        ifNote: '✨ Result First: Here the main clause ("will sell out") comes first, so NO comma is needed before "if"!',
+        mainNote: '📘 Condition Second: Still uses Present Simple ("announces") right after "if".'
+      }
+    ];
+
+    function selectExplorerSentence(idx) {
+      document.querySelectorAll('.exp-tab').forEach((t, i) => {
+        if (i === idx) {
+          t.classList.remove('bg-slate-100', 'text-slate-600');
+          t.classList.add('bg-midnight-900', 'text-amber-300');
+        } else {
+          t.classList.add('bg-slate-100', 'text-slate-600');
+          t.classList.remove('bg-midnight-900', 'text-amber-300');
+        }
+      });
+
+      const s = explorerSentences[idx];
+      const display = document.getElementById('explorer-sentence-display');
+      const isSwapped = idx === 2;
+
+      display.innerHTML = `
+        <button type="button" onclick="showExplorerNote(${idx}, 'first')"
+          class="px-3.5 py-2 rounded-xl ${isSwapped ? 'bg-amber-500/20 border-amber-400/50 text-amber-200 hover:bg-amber-500/30' : 'bg-indigo-500/25 border-indigo-400/50 text-indigo-200 hover:bg-indigo-500/35'} border transition cursor-pointer">
+          ${s.ifPart}
+        </button>
+        <button type="button" onclick="showExplorerNote(${idx}, 'second')"
+          class="px-3.5 py-2 rounded-xl ${isSwapped ? 'bg-indigo-500/25 border-indigo-400/50 text-indigo-200 hover:bg-indigo-500/35' : 'bg-amber-500/20 border-amber-400/50 text-amber-200 hover:bg-amber-500/30'} border transition cursor-pointer">
+          ${s.mainPart}
+        </button>
+      `;
+
+      document.getElementById('explorer-detail-panel').innerHTML =
+        '👆 Tap either highlighted block above to inspect its tense and punctuation!';
+    }
+
+    function showExplorerNote(idx, part) {
+      const s = explorerSentences[idx];
+      const panel = document.getElementById('explorer-detail-panel');
+      panel.textContent = part === 'first' ? s.ifNote : s.mainNote;
+    }
+
+    function updateMistakeToggle() {
+      const isNatural = document.getElementById('toggle-mistake').checked;
+      const box = document.getElementById('mistake-card-display');
+      if (isNatural) {
+        box.className = 'p-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 transition-all';
+        box.innerHTML = `
+          <div class="flex items-center gap-2 font-bold text-sm text-emerald-700 mb-1"><span>✅ Natural English</span></div>
+          <p class="text-base font-medium">“If she <strong class="underline">posts</strong> that selfie, fans <strong class="underline">will love</strong> it.”</p>
+        `;
+      } else {
+        box.className = 'p-4 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-950 transition-all';
+        box.innerHTML = `
+          <div class="flex items-center gap-2 font-bold text-sm text-rose-700 mb-1"><span>❌ Common Mistake (Avoid "will" after "if")</span></div>
+          <p class="text-base font-medium line-through decoration-rose-500">“If she will post that selfie, fans will love it.”</p>
+        `;
+      }
+    }
+
+    let clauseOrderSwapped = false;
+    function toggleClauseOrder() {
+      clauseOrderSwapped = !clauseOrderSwapped;
+      const box = document.getElementById('order-card-display');
+      if (!clauseOrderSwapped) {
+        box.className = 'p-4 rounded-xl bg-indigo-50 border-2 border-indigo-300 text-midnight-950 transition-all';
+        box.innerHTML = `
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">If-Clause First → Comma Needed</div>
+          <p class="text-base font-medium">If the movie wins an award<span class="inline-block px-1.5 py-0.5 mx-0.5 bg-amber-300 text-midnight-950 font-bold rounded">,</span> the director will celebrate.</p>
+        `;
+      } else {
+        box.className = 'p-4 rounded-xl bg-amber-50 border-2 border-amber-400 text-midnight-950 transition-all';
+        box.innerHTML = `
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">Result First → No Comma!</div>
+          <p class="text-base font-medium">The director will celebrate <span class="underline decoration-amber-500 font-bold">if</span> the movie wins an award.</p>
+        `;
+      }
+    }
+
+    function toggleNuanceCard(btn) {
+      const front = btn.querySelector('.front-view');
+      const back = btn.querySelector('.back-view');
+      const isFlipped = front.classList.contains('hidden');
+      front.classList.toggle('hidden', !isFlipped);
+      back.classList.toggle('hidden', isFlipped);
+      btn.classList.toggle('bg-amber-50/70', !isFlipped);
+      btn.classList.toggle('border-amber-400', !isFlipped);
+    }
+
+    /* ---------------------------------------------------------
+       4. SECTION 3: 10 INTERACTIVE PRACTICE EXERCISES
+    ---------------------------------------------------------- */
+    // Precomputed FNV-1a hashes for secure client-side validation
+    function fnvHash(str) {
+      let h = 2166136261;
+      const clean = String(str).trim().toLowerCase().replace(/\s+/g, ' ');
+      for (let i = 0; i < clean.length; i++) {
+        h ^= clean.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    const exercises = [
+      // Q1-Q3: Contextual Multiple Choice
+      {
+        num: 1,
+        type: 'mcq',
+        badge: 'Multiple Choice • Red Carpet',
+        prompt: 'If the famous actor _______ on the red carpet tonight, photographers will take hundreds of pictures.',
+        options: ['will arrive', 'arrives', 'arrived'],
+        validHashes: [fnvHash('arrives')],
+        explanation: 'Use the Present Simple ("arrives") in the if-clause for a real future possibility.'
+      },
+      {
+        num: 2,
+        type: 'mcq',
+        badge: 'Multiple Choice • Music Charts',
+        prompt: 'Our podcast _______ a special celebrity guest next week if we reach 50,000 subscribers.',
+        options: ['invites', 'invited', 'will invite'],
+        validHashes: [fnvHash('will invite')],
+        explanation: 'The main result clause takes "will + base verb" ("will invite"). Notice there is no comma when the if-clause comes second.'
+      },
+      {
+        num: 3,
+        type: 'mcq',
+        badge: 'Multiple Choice • Talent Show',
+        prompt: 'If the judges _______ her acoustic guitar solo, she won’t advance to the finals.',
+        options: ["don't like", "won't like", "didn't like"],
+        validHashes: [fnvHash("don't like")],
+        explanation: 'Negative conditions after "if" use Present Simple negative ("don’t like").'
+      },
+
+      // Q4-Q6: Typing Fill-in-the-blank (accepts full forms & contractions)
+      {
+        num: 4,
+        type: 'fill',
+        badge: 'Complete the Verb • Viral Video',
+        promptPrefix: 'If Liam ',
+        verbHint: '(upload)',
+        promptSuffix: ' his behind-the-scenes vlog tonight, his fans will watch it immediately.',
+        placeholder: 'type verb...',
+        validHashes: [fnvHash('uploads')],
+        explanation: 'Third-person singular ("Liam") in the Present Simple takes "-s": "uploads".'
+      },
+      {
+        num: 5,
+        type: 'fill',
+        badge: 'Complete the Verb • Album Launch',
+        promptPrefix: 'The pop star ',
+        verbHint: '(not / cancel)',
+        promptSuffix: ' her stadium concert if her voice feels healthy tomorrow.',
+        placeholder: 'type verb...',
+        validHashes: [fnvHash("won't cancel"), fnvHash('will not cancel')],
+        explanation: 'In the main clause, use "won’t cancel" or "will not cancel" for a negative future result.'
+      },
+      {
+        num: 6,
+        type: 'fill',
+        badge: 'Complete the Verb • Magazine Cover',
+        promptPrefix: 'If you buy the VIP magazine edition, you ',
+        verbHint: '(get)',
+        promptSuffix: ' an exclusive poster of the cast.',
+        placeholder: 'type verb...',
+        validHashes: [fnvHash('will get'), fnvHash("'ll get")],
+        explanation: 'Use "will get" (or contraction "\'ll get") for the future result.'
+      },
+
+      // Q7-Q8: Interactive Word-Tile Sentence Unscrambling
+      {
+        num: 7,
+        type: 'unscramble',
+        badge: 'Sentence Builder • Viral Fame',
+        instruction: 'Tap the word tiles in the correct order to form a First Conditional sentence:',
+        tiles: ['If', 'this', 'song', 'goes', 'viral,', 'she', 'will', 'become', 'famous.'],
+        validHashes: [fnvHash('If this song goes viral, she will become famous.')],
+        explanation: 'Structure: If + Present Simple ("If this song goes viral,") + will + base verb ("she will become famous.").'
+      },
+      {
+        num: 8,
+        type: 'unscramble',
+        badge: 'Sentence Builder • Clause Reversal',
+        instruction: 'Arrange the tiles with the result clause first (notice there is no comma!):',
+        tiles: ['We', 'will', 'watch', 'the', 'premiere', 'if', 'tickets', 'are', 'available.'],
+        validHashes: [fnvHash('We will watch the premiere if tickets are available.')],
+        explanation: 'When the result comes first ("We will watch the premiere"), we connect the condition ("if tickets are available.") without a comma.'
+      },
+
+      // Q9-Q10: Spot & Fix the Error / Logical Clause Matching
+      {
+        num: 9,
+        type: 'spot-error',
+        badge: 'Spot the Mistake • Celebrity Interview',
+        instruction: 'Tap the ONE incorrect word in this sentence:',
+        words: ['If', 'the', 'reporter', 'will', 'ask', 'rude', 'questions,', 'the', 'actor', 'will', 'leave.'],
+        validHashes: [fnvHash('3')], // index 3 is 'will' inside the if-clause
+        explanation: 'We never use "will" inside the if-clause! It should be: "If the reporter asks rude questions, the actor will leave."'
+      },
+      {
+        num: 10,
+        type: 'match',
+        badge: 'Logical Match • Award Night',
+        instruction: 'Choose the most logical result to complete this First Conditional headline:',
+        conditionStem: '“If the young director wins Best Film tonight, ...”',
+        options: [
+          '...every major studio in Hollywood will want to work with her.',
+          '...she directed her first short film five years ago.',
+          '...the cinema was completely empty yesterday.'
+        ],
+        validHashes: [fnvHash('0')],
+        explanation: 'Only the first option expresses a logical future consequence using "will + base verb"!'
+      }
+    ];
+
+    const practiceScores = new Array(10).fill(false);
+    const unscrambleUserLists = { 7: [], 8: [] };
+
+    function renderPracticeExercises() {
+      const container = document.getElementById('practice-questions-container');
+      container.innerHTML = exercises.map((ex, idx) => {
+        let bodyHtml = '';
+
+        if (ex.type === 'mcq') {
+          bodyHtml = `
+            <p class="text-base sm:text-lg font-medium text-midnight-950">${ex.prompt}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              ${ex.options.map(opt => `
+                <button type="button" onclick="checkMCQ(${idx}, '${opt.replace(/'/g, "\\'")}', this)"
+                  class="ex-btn-${idx} px-4 py-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 font-semibold text-sm text-midnight-900 transition">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else if (ex.type === 'fill') {
+          bodyHtml = `
+            <div class="text-base sm:text-lg font-medium text-midnight-950 leading-relaxed">
+              <span>${ex.promptPrefix}</span>
+              <span class="inline-flex flex-wrap items-center gap-1.5 my-1">
+                <input type="text" id="fill-input-${idx}" placeholder="${ex.placeholder}"
+                  onkeydown="if(event.key==='Enter') checkFill(${idx})"
+                  class="px-3 py-1.5 w-40 sm:w-44 rounded-lg border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm sm:text-base font-semibold text-midnight-950 bg-slate-50" />
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md">${ex.verbHint}</span>
+              </span>
+              <span>${ex.promptSuffix}</span>
+            </div>
+            <div class="pt-1">
+              <button type="button" onclick="checkFill(${idx})"
+                class="px-4 py-2 rounded-xl bg-midnight-900 hover:bg-midnight-800 text-amber-300 text-xs sm:text-sm font-bold transition shadow-sm">
+                Check Answer
+              </button>
+            </div>
+          `;
+        } else if (ex.type === 'unscramble') {
+          // Shuffle a copy for initial display
+          const shuffled = [...ex.tiles].sort(() => Math.random() - 0.5);
+          bodyHtml = `
+            <p class="text-sm text-slate-600 font-medium">${ex.instruction}</p>
+            <!-- Answer Drop Zone -->
+            <div id="unscramble-target-${ex.num}"
+              class="min-h-[54px] p-3 rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400 italic">Tap words below to build your sentence...</span>
+            </div>
+            <!-- Available Word Bank -->
+            <div id="unscramble-bank-${ex.num}" class="flex flex-wrap gap-2 pt-1">
+              ${shuffled.map((word, wIdx) => `
+                <button type="button" data-word="${word}" data-tile-id="${ex.num}-${wIdx}"
+                  onclick="toggleWordTile(${ex.num}, this)"
+                  class="px-3.5 py-2 rounded-xl bg-white border-2 border-midnight-900/15 hover:border-amber-400 shadow-sm text-sm font-semibold text-midnight-950 transition active:scale-95">
+                  ${word}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="checkUnscramble(${idx}, ${ex.num})"
+                class="px-4 py-2 rounded-xl bg-midnight-900 hover:bg-midnight-800 text-amber-300 text-xs sm:text-sm font-bold transition shadow-sm">
+                Check Sentence
+              </button>
+              <button type="button" onclick="resetUnscramble(${ex.num})"
+                class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                Clear
+              </button>
+            </div>
+          `;
+        } else if (ex.type === 'spot-error') {
+          bodyHtml = `
+            <p class="text-sm text-slate-600 font-medium">${ex.instruction}</p>
+            <div class="flex flex-wrap gap-2 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              ${ex.words.map((w, wIdx) => `
+                <button type="button" onclick="checkSpotError(${idx}, ${wIdx}, this)"
+                  class="spot-btn-${idx} px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-rose-400 hover:bg-rose-50 text-base font-medium text-midnight-950 transition">
+                  ${w}
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else if (ex.type === 'match') {
+          bodyHtml = `
+            <p class="text-sm text-slate-600 font-medium">${ex.instruction}</p>
+            <div class="p-3.5 rounded-xl bg-midnight-900 text-amber-300 font-serif text-base sm:text-lg font-semibold">
+              ${ex.conditionStem}
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${ex.options.map((opt, optIdx) => `
+                <button type="button" onclick="checkMatch(${idx}, ${optIdx}, this)"
+                  class="match-btn-${idx} text-left px-4 py-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 text-sm font-medium text-midnight-900 transition">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <div id="ex-card-${idx}" class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-5 sm:p-7 space-y-4 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+                Question ${ex.num} of 10 • ${ex.badge}
+              </span>
+              <span id="ex-badge-status-${idx}" class="text-xs font-bold"></span>
+            </div>
+            ${bodyHtml}
+            <div id="ex-feedback-${idx}" class="hidden text-xs sm:text-sm p-3.5 rounded-xl border"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyQuestionFeedback(idx, isCorrect, customMsg) {
+      const ex = exercises[idx];
+      const card = document.getElementById(`ex-card-${idx}`);
+      const fb = document.getElementById(`ex-feedback-${idx}`);
+      const badge = document.getElementById(`ex-badge-status-${idx}`);
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+      card.classList.remove('border-emerald-400', 'border-rose-400');
+
+      if (isCorrect) {
+        practiceScores[idx] = true;
+        card.classList.add('border-emerald-400');
+        badge.innerHTML = '<span class="text-emerald-600">✅ Solved</span>';
+        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+        fb.innerHTML = `<strong>Spot on!</strong> ${ex.explanation}`;
+        playCorrectSound();
+      } else {
+        card.classList.add('border-rose-400');
+        badge.innerHTML = '<span class="text-rose-600">❌ Review</span>';
+        fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+        fb.innerHTML = `<strong>Not quite.</strong> ${customMsg || ex.explanation}`;
+        playIncorrectSound();
+      }
+      updateGlobalProgress();
+    }
+
+    function checkMCQ(idx, chosenText, btnEl) {
+      const ex = exercises[idx];
+      const isCorrect = ex.validHashes.includes(fnvHash(chosenText));
+      document.querySelectorAll(`.ex-btn-${idx}`).forEach(b => {
+        b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+      });
+      if (isCorrect) {
+        btnEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+      } else {
+        btnEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+      }
+      applyQuestionFeedback(idx, isCorrect);
+    }
+
+    function checkFill(idx) {
+      const ex = exercises[idx];
+      const input = document.getElementById(`fill-input-${idx}`);
+      const val = input.value;
+      if (!val.trim()) return;
+      const isCorrect = ex.validHashes.includes(fnvHash(val));
+      input.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+      if (isCorrect) {
+        input.classList.add('border-emerald-500', 'bg-emerald-50');
+      } else {
+        input.classList.add('border-rose-500', 'bg-rose-50');
+      }
+      applyQuestionFeedback(idx, isCorrect);
+    }
+
+    // Unscramble tile logic
+    function toggleWordTile(qNum, btnEl) {
+      const tileId = btnEl.getAttribute('data-tile-id');
+      const word = btnEl.getAttribute('data-word');
+      const list = unscrambleUserLists[qNum];
+      const existingIndex = list.findIndex(item => item.tileId === tileId);
+
+      if (existingIndex > -1) {
+        list.splice(existingIndex, 1);
+        btnEl.classList.remove('opacity-40', 'bg-slate-100');
+      } else {
+        list.push({ tileId, word });
+        btnEl.classList.add('opacity-40', 'bg-slate-100');
+      }
+      renderUnscrambleTarget(qNum);
+    }
+
+    function renderUnscrambleTarget(qNum) {
+      const target = document.getElementById(`unscramble-target-${qNum}`);
+      const list = unscrambleUserLists[qNum];
+      if (list.length === 0) {
+        target.innerHTML = '<span class="text-xs text-slate-400 italic">Tap words below to build your sentence...</span>';
+        return;
+      }
+      target.innerHTML = list.map(item => `
+        <button type="button" onclick="removeWordFromTarget(${qNum}, '${item.tileId}')"
+          class="px-3 py-1.5 rounded-lg bg-midnight-900 text-amber-300 text-sm font-semibold shadow-sm hover:bg-midnight-800 transition">
+          ${item.word}
+        </button>
+      `).join('');
+    }
+
+    function removeWordFromTarget(qNum, tileId) {
+      const list = unscrambleUserLists[qNum];
+      const idx = list.findIndex(item => item.tileId === tileId);
+      if (idx > -1) list.splice(idx, 1);
+      const bankBtn = document.querySelector(`#unscramble-bank-${qNum} [data-tile-id="${tileId}"]`);
+      if (bankBtn) bankBtn.classList.remove('opacity-40', 'bg-slate-100');
+      renderUnscrambleTarget(qNum);
+    }
+
+    function resetUnscramble(qNum) {
+      unscrambleUserLists[qNum] = [];
+      document.querySelectorAll(`#unscramble-bank-${qNum} button`).forEach(b => {
+        b.classList.remove('opacity-40', 'bg-slate-100');
+      });
+      renderUnscrambleTarget(qNum);
+    }
+
+    function checkUnscramble(idx, qNum) {
+      const ex = exercises[idx];
+      const sentence = unscrambleUserLists[qNum].map(item => item.word).join(' ');
+      if (!sentence) return;
+      const isCorrect = ex.validHashes.includes(fnvHash(sentence));
+      applyQuestionFeedback(idx, isCorrect, 'Check the word order: If-clause + result clause, and watch the capitalization and period.');
+    }
+
+    function checkSpotError(idx, wordIdx, btnEl) {
+      const ex = exercises[idx];
+      const isCorrect = ex.validHashes.includes(fnvHash(String(wordIdx)));
+      document.querySelectorAll(`.spot-btn-${idx}`).forEach(b => {
+        b.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-950', 'border-rose-500', 'bg-rose-100', 'text-rose-950');
+      });
+      if (isCorrect) {
+        btnEl.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-950');
+      } else {
+        btnEl.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-950');
+      }
+      applyQuestionFeedback(idx, isCorrect, 'Look closely at the verb right after "If" — should "will" be there?');
+    }
+
+    function checkMatch(idx, optIdx, btnEl) {
+      const ex = exercises[idx];
+      const isCorrect = ex.validHashes.includes(fnvHash(String(optIdx)));
+      document.querySelectorAll(`.match-btn-${idx}`).forEach(b => {
+        b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+      });
+      if (isCorrect) {
+        btnEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+      } else {
+        btnEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+      }
+      applyQuestionFeedback(idx, isCorrect);
+    }
+
+    /* ---------------------------------------------------------
+       5. GLOBAL PROGRESS TRACKING & RESET
+    ---------------------------------------------------------- */
+    function updateGlobalProgress() {
+      const compDone = Object.values(compState).filter(Boolean).length;
+      const pracDone = practiceScores.filter(Boolean).length;
+      const totalDone = compDone + pracDone; // out of 13 interactive items
+      const pct = Math.max(8, Math.round((totalDone / 13) * 100));
+
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-label').textContent = `${totalDone} / 13 Completed`;
+
+      // Update Scorecard
+      document.getElementById('final-score-value').textContent = pracDone;
+      const msgEl = document.getElementById('summary-message');
+      if (pracDone === 10) {
+        msgEl.textContent = '🏆 Headliner Status! You mastered every First Conditional challenge on the Press Tour!';
+      } else if (pracDone >= 7) {
+        msgEl.textContent = '🌟 Rising Star! Great command of the First Conditional—review any remaining items to hit 10/10.';
+      } else if (pracDone > 0) {
+        msgEl.textContent = `🎤 Soundcheck in progress! You have solved ${pracDone} of 10 challenges so far.`;
+      } else {
+        msgEl.textContent = 'Complete all 10 challenges above to unlock your final media headline!';
+      }
+    }
+
+    function resetAllPractice() {
+      practiceScores.fill(false);
+      unscrambleUserLists[7] = [];
+      unscrambleUserLists[8] = [];
+      renderPracticeExercises();
+      updateGlobalProgress();
+      document.getElementById('section-practice').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Highlight active section pill on scroll
+    window.addEventListener('scroll', () => {
+      const sections = [
+        { id: 'section-exposure', nav: 'exposure' },
+        { id: 'section-explanation', nav: 'explanation' },
+        { id: 'section-practice', nav: 'practice' }
+      ];
+      let current = 'exposure';
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (el && window.scrollY >= el.offsetTop - 160) {
+          current = s.nav;
+        }
+      }
+      document.querySelectorAll('.nav-pill').forEach(pill => {
+        if (pill.getAttribute('data-nav') === current) {
+          pill.classList.remove('bg-midnight-800', 'text-slate-300');
+          pill.classList.add('bg-amber-400', 'text-midnight-950');
+        } else {
+          pill.classList.add('bg-midnight-800', 'text-slate-300');
+          pill.classList.remove('bg-amber-400', 'text-midnight-950');
+        }
+      });
+    });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderComprehension();
+      selectExplorerSentence(0);
+      renderPracticeExercises();
+      updateGlobalProgress();
+    });
+  </script>
+</body>
+</html>
