@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linking Ideas: Fast Food & Health</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .tooltip-container { position: relative; display: inline-block; }
+    .tooltip-box {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      transform: translateY(4px);
+      z-index: 40;
+    }
+    .tooltip-container:hover .tooltip-box,
+    .tooltip-container:focus-within .tooltip-box {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .drag-chip {
+      touch-action: none;
+      user-select: none;
+    }
+    .drag-chip.selected {
+      outline: 3px solid #f59e0b;
+      transform: scale(1.04);
+    }
+    .drop-zone.drag-over {
+      background-color: #fef3c7;
+      border-color: #f59e0b;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.25s ease-out; }
+  </style>
+</head>
+<body class="bg-amber-50/60 text-slate-800 min-h-screen font-sans antialiased">
+
+  <!-- Sticky Header & Progress Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-amber-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+            <span>🍔</span> Linking Ideas: Fast Food &amp; Health <span>🥗</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-gray-500 font-medium">Designed by Babak Alaee</p>
+        </div>
+        <nav class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+          <a href="#exposure" class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 hover:bg-amber-200 transition">1. Exposure</a>
+          <a href="#explanation" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">2. Rules</a>
+          <a href="#practice" class="px-3 py-1.5 rounded-full bg-rose-100 text-rose-800 hover:bg-rose-200 transition">3. Practice</a>
+        </nav>
+      </div>
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="flex justify-between text-xs font-medium text-slate-500 mb-1">
+          <span id="progress-label">Progress: Explore the article &amp; complete the tasks</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-rose-500 to-emerald-500 transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-12">
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-r from-rose-600 to-amber-500 rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row items-center gap-6">
+      <div class="flex-1 space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold uppercase tracking-wider">Interactive Grammar Lab</span>
+        <h2 class="text-2xl sm:text-3xl font-bold leading-tight">Connect your ideas clearly about fast food and health.</h2>
+        <p class="text-white/90 text-sm sm:text-base">Learn how conjunctions, adverbials, and prepositions link clauses, show cause and result, add points, contrast ideas, and organize arguments.</p>
+      </div>
+      <div class="shrink-0 bg-white/15 p-4 rounded-2xl border border-white/25">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="#fef3c7" opacity="0.25"/>
+          <path d="M25 56 C25 32, 95 32, 95 56 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+          <rect x="22" y="56" width="76" height="8" rx="4" fill="#10b981"/>
+          <rect x="24" y="64" width="72" height="11" rx="4" fill="#92400e"/>
+          <rect x="22" y="75" width="76" height="6" rx="3" fill="#fde047"/>
+          <path d="M25 81 L95 81 C95 92, 25 92, 25 81 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+          <circle cx="44" cy="44" r="2.2" fill="#fef3c7"/>
+          <circle cx="60" cy="40" r="2.2" fill="#fef3c7"/>
+          <circle cx="76" cy="45" r="2.2" fill="#fef3c7"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 1: EXPOSURE -->
+    <section id="exposure" class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-amber-50 border-b border-amber-200 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Phase 1: Exposure — Fast Food in Modern Life</h2>
+          <p class="text-sm text-slate-600">Read the article below. Notice the highlighted words that link ideas together, then answer the 3 quick check questions.</p>
+        </div>
+        <span class="text-2xl">📖</span>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <article class="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6 leading-relaxed text-slate-800 space-y-4 text-sm sm:text-base">
+          <p>
+            Fast food has become a staple meal in busy cities,
+            <span class="font-semibold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">but</span>
+            doctors are increasingly worried about its impact on public health.
+            <span class="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Firstly</span>,
+            burgers and fries are often packed with saturated fat and salt.
+            <span class="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Consequently</span>,
+            eating them regularly can raise blood pressure and increase the risk of heart disease.
+            <span class="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Moreover</span>,
+            large sugary drinks add hundreds of empty calories
+            <span class="font-semibold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">as well as</span>
+            causing sudden spikes in blood sugar.
+          </p>
+          <p>
+            <span class="font-semibold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">Although</span>
+            many restaurants now print calorie counts on their menus, consumers still choose unhealthy options
+            <span class="font-semibold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">because of</span>
+            their low prices and convenience.
+            <span class="font-semibold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">In spite of</span>
+            knowing the risks, busy office workers often grab a quick sandwich
+            <span class="font-semibold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">instead</span>
+            when they have only twenty minutes for lunch.
+            <span class="font-semibold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">For example</span>,
+            a meal deal with a burger, chips, and soda is usually faster and cheaper than preparing a fresh salad.
+          </p>
+          <p>
+            <span class="font-semibold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">However</span>,
+            change is possible. People are
+            <span class="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">therefore</span>
+            starting to demand healthier choices.
+            <span class="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">First</span>,
+            many chains introduced grilled chicken wraps;
+            <span class="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">then</span>,
+            they added fruit cups and water to children's meals.
+            <span class="font-semibold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">In other words</span>,
+            the industry is slowly adapting
+            <span class="font-semibold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">due to the fact that</span>
+            customers care more about nutrition today.
+          </p>
+        </article>
+
+        <!-- Exposure Questions -->
+        <div class="space-y-4">
+          <h3 class="font-bold text-slate-900">Quick Context Check</h3>
+          <div id="exposure-questions" class="grid gap-4 md:grid-cols-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE EXPLANATIONS -->
+    <section id="explanation" class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-50 border-b border-emerald-200 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Phase 2: Interactive Grammar Guide</h2>
+          <p class="text-sm text-slate-600">Switch between tabs to explore every way of linking ideas, hover words for tips, and toggle correct vs. incorrect sentences.</p>
+        </div>
+        <span class="text-2xl">🧩</span>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist">
+          <button data-tab="ways" class="exp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 text-white transition">1. Ways of Linking</button>
+          <button data-tab="adding" class="exp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. Adding &amp; Sequencing</button>
+          <button data-tab="cause" class="exp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Cause, Reason &amp; Result</button>
+          <button data-tab="contrast" class="exp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. Contrasting</button>
+          <button data-tab="examples" class="exp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5. Giving Examples</button>
+          <button data-tab="style" class="exp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">6. Written vs. Spoken Style</button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div id="tab-ways" class="exp-panel space-y-5 pop-in">
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+              <h4 class="font-bold text-amber-900">Conjunctions</h4>
+              <p class="text-sm text-slate-700">Join <strong>two clauses in one sentence</strong> (e.g., <em>but, because, so, although</em>).</p>
+              <div class="bg-white p-2.5 rounded-lg text-xs border border-amber-100">
+                <span class="bg-sky-100 px-1 rounded">Fast food tastes good</span>, <strong class="text-rose-700">but</strong> <span class="bg-emerald-100 px-1 rounded">it is high in salt</span>.
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+              <h4 class="font-bold text-emerald-900">Adverbial Expressions</h4>
+              <p class="text-sm text-slate-700">Connect ideas in <strong>separate sentences</strong> (e.g., <em>consequently, however, therefore, also</em>).</p>
+              <p class="text-xs text-slate-600">Usually at the start, though <em>therefore, however, also</em> can move positions:</p>
+              <div class="flex flex-wrap gap-1 mt-1" id="pos-buttons">
+                <button onclick="setAdverbPos(0)" class="pos-btn text-xs px-2 py-1 rounded bg-emerald-600 text-white font-semibold">Start</button>
+                <button onclick="setAdverbPos(1)" class="pos-btn text-xs px-2 py-1 rounded bg-white border border-emerald-300 text-emerald-800">Before verb</button>
+                <button onclick="setAdverbPos(2)" class="pos-btn text-xs px-2 py-1 rounded bg-white border border-emerald-300 text-emerald-800">Mid-clause</button>
+              </div>
+              <div id="pos-preview" class="bg-white p-2.5 rounded-lg text-xs border border-emerald-100 font-medium">
+                <strong class="text-emerald-700">Therefore,</strong> doctors are unsure how to reverse rising obesity rates.
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+              <h4 class="font-bold text-rose-900">Prepositions</h4>
+              <p class="text-sm text-slate-700">Used before a <strong>noun phrase</strong> or an <strong>-ing form</strong> (e.g., <em>because of, in spite of, despite, due to</em>).</p>
+              <div class="bg-white p-2.5 rounded-lg text-xs border border-rose-100">
+                Many clinics are busy <strong class="text-rose-700">because of</strong> <span class="underline decoration-dotted">poor diets</span>.<br/>
+                <strong class="text-rose-700">In spite of</strong> <span class="underline decoration-dotted">reading the label</span>, he bought the soda.
+              </div>
+            </div>
+          </div>
+
+          <!-- Correct vs Incorrect Toggle -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Interactive Grammar Check: Preposition + Clause</p>
+              <p id="toggle-sentence-1" class="text-sm sm:text-base font-medium text-emerald-800">✅ The restaurant closed early <strong>because of the power cut</strong>.</p>
+              <p id="toggle-note-1" class="text-xs text-slate-600 mt-1">Correct! Prepositions like <em>because of</em> take a noun phrase or <em>-ing</em> form.</p>
+            </div>
+            <button onclick="toggleExample(1)" class="shrink-0 px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition">Compare Wrong vs. Right</button>
+          </div>
+        </div>
+
+        <div id="tab-adding" class="exp-panel hidden space-y-5 pop-in">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2">
+              <h4 class="font-bold text-indigo-900">Adding Information</h4>
+              <p class="text-xs text-slate-600">Hover any expression to see its grammar type:</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-indigo-800 cursor-help">and<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Conjunction</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-indigo-800 cursor-help">as well as<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Conjunction (+ -ing/noun)</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-800 cursor-help">also<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Adverbial</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-800 cursor-help">anyway<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Adverbial (spoken)</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-800 cursor-help">besides<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Adverbial</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-800 cursor-help">furthermore<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Adverbial (formal)</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-800 cursor-help">in addition<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Adverbial (formal)</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-800 cursor-help">likewise<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Adverbial</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-800 cursor-help">moreover<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Adverbial (formal)</span></span>
+                <span class="tooltip-container bg-white border border-indigo-200 px-2.5 py-1 rounded-full text-xs font-semibold text-emerald-800 cursor-help">similarly<span class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-32 bg-slate-900 text-white text-[11px] rounded p-1.5 text-center">Adverbial</span></span>
+              </div>
+              <p class="text-xs text-slate-700 pt-2">Example: <em>Fried food raises cholesterol. <strong>Moreover</strong>, it contains trans fats.</em></p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
+              <h4 class="font-bold text-amber-900">Sequencing</h4>
+              <div class="bg-white p-3 rounded-lg border border-amber-100 text-xs space-y-1">
+                <p class="font-semibold text-slate-800">Ordering points in an argument:</p>
+                <p><strong>Firstly</strong>, fast food lacks fiber. <strong>Secondly</strong>, it is high in sugar. <strong>Finally</strong>, it encourages overeating.</p>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-amber-100 text-xs space-y-1">
+                <p class="font-semibold text-slate-800">Ordering activities in a process:</p>
+                <p><strong>First</strong>, the potatoes are washed. <strong>Next</strong>, they are sliced. <strong>After that</strong>, they are fried. <strong>Then</strong>, salt is added.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-cause" class="exp-panel hidden space-y-5 pop-in">
+          <div class="grid md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+              <h4 class="font-bold text-sky-900">Conjunctions</h4>
+              <p class="text-xs"><strong>because</strong> introduces the <em>reason</em>; <strong>so</strong> introduces the <em>result</em>.</p>
+              <p class="text-xs bg-white p-2 rounded border border-sky-100">He felt tired <strong>because</strong> he skipped breakfast.</p>
+              <p class="text-xs bg-white p-2 rounded border border-sky-100">He skipped breakfast, <strong>so</strong> he felt tired.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+              <h4 class="font-bold text-emerald-900">Adverbials (Result)</h4>
+              <p class="text-xs"><em>therefore, consequently, so, thus, as a result</em></p>
+              <p class="text-xs bg-white p-2 rounded border border-emerald-100">Portion sizes grew. <strong>As a result</strong>, daily calorie intake increased.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+              <h4 class="font-bold text-amber-900">Prepositions (Reason)</h4>
+              <p class="text-xs"><em>because of, due to, on account of, owing to</em> (+ noun / -ing)</p>
+              <p class="text-xs bg-white p-2 rounded border border-amber-100">His diabetes worsened <strong>owing to</strong> a high-sugar diet.</p>
+              <p class="text-xs text-amber-900 font-medium">▲ Add <strong>the fact that</strong> before a full clause: <em>due to the fact that he drank soda daily</em>.</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Interactive Check: Using "the fact that"</p>
+              <p id="toggle-sentence-2" class="text-sm sm:text-base font-medium text-emerald-800">✅ He gained weight <strong>due to the fact that</strong> he ate takeout every night.</p>
+              <p id="toggle-note-2" class="text-xs text-slate-600 mt-1">Correct! <em>due to / on account of / owing to + the fact that</em> allows a full clause (subject + verb).</p>
+            </div>
+            <button onclick="toggleExample(2)" class="shrink-0 px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition">Compare Wrong vs. Right</button>
+          </div>
+        </div>
+
+        <div id="tab-contrast" class="exp-panel hidden space-y-5 pop-in">
+          <div class="grid md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+              <h4 class="font-bold text-rose-900">Conjunctions</h4>
+              <p class="text-xs"><em>but, although, though</em></p>
+              <p class="text-xs bg-white p-2 rounded border border-rose-100"><strong>Although</strong> fast food is cheap, it has serious health costs.</p>
+              <p class="text-xs bg-white p-2 rounded border border-rose-100">It has serious health costs, <strong>although</strong> it is cheap.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2">
+              <h4 class="font-bold text-indigo-900">Adverbials</h4>
+              <p class="text-xs"><em>alternatively, however, in contrast, nevertheless, on the contrary, on the other hand, yet</em></p>
+              <p class="text-xs bg-white p-2 rounded border border-indigo-100">Burgers are high in fat. <strong>In contrast</strong>, a vegetable soup is light and nutritious.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+              <h4 class="font-bold text-amber-900">Prepositions</h4>
+              <p class="text-xs"><em>in spite of, despite</em> (+ noun / -ing)</p>
+              <p class="text-xs bg-white p-2 rounded border border-amber-100">She orders fries <strong>despite</strong> knowing the health risks.</p>
+              <p class="text-xs text-amber-900 font-medium">▲ With a clause, use <strong>the fact that</strong>: <em>despite the fact that she knows the risks</em>.</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Interactive Check: Despite / In spite of</p>
+              <p id="toggle-sentence-3" class="text-sm sm:text-base font-medium text-emerald-800">✅ He ate the pizza <strong>in spite of</strong> not being very hungry.</p>
+              <p id="toggle-note-3" class="text-xs text-slate-600 mt-1">Correct! Use an <em>-ing</em> form or noun phrase directly after <em>despite / in spite of</em>.</p>
+            </div>
+            <button onclick="toggleExample(3)" class="shrink-0 px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition">Compare Wrong vs. Right</button>
+          </div>
+        </div>
+
+        <!-- SEPARATED TAB 5: GIVING EXAMPLES -->
+        <div id="tab-examples" class="exp-panel hidden space-y-5 pop-in">
+          <div class="p-5 rounded-xl bg-sky-50 border border-sky-200 space-y-3">
+            <h4 class="font-bold text-sky-900 text-lg">Giving Examples &amp; Rephrasing</h4>
+            <p class="text-sm text-slate-700">We use these adverbial expressions to link two clauses that give the same information in a different way, or to introduce specific examples:</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-white border border-sky-200 px-3 py-1 rounded-full text-xs font-semibold text-sky-800">that is to say</span>
+              <span class="bg-white border border-sky-200 px-3 py-1 rounded-full text-xs font-semibold text-sky-800">in other words</span>
+              <span class="bg-white border border-sky-200 px-3 py-1 rounded-full text-xs font-semibold text-sky-800">that is (i.e.)</span>
+              <span class="bg-white border border-sky-200 px-3 py-1 rounded-full text-xs font-semibold text-sky-800">for example</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm">
+              <div class="bg-white p-3.5 rounded-lg border border-sky-100 space-y-1">
+                <p class="font-bold text-sky-900">Giving an example:</p>
+                <p>Processed foods contain hidden sodium. <strong>For example</strong>, one cheeseburger can hold nearly half a day's limit.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-sky-100 space-y-1">
+                <p class="font-bold text-sky-900">Rephrasing the same idea:</p>
+                <p>He has high blood pressure — <strong>in other words</strong>, his heart has to work much harder.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEPARATED TAB 6: WRITTEN VS. SPOKEN STYLE -->
+        <div id="tab-style" class="exp-panel hidden space-y-5 pop-in">
+          <div class="p-5 rounded-xl bg-slate-100 border border-slate-300 space-y-4">
+            <div>
+              <h4 class="font-bold text-slate-900 text-lg">Written vs. Spoken English</h4>
+              <p class="text-sm text-slate-600">Some linking expressions are more common in either formal written English or everyday spoken English.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+              <div class="bg-white p-4 rounded-xl border border-indigo-200 space-y-2">
+                <p class="font-bold text-indigo-800">📝 Written (Formal)</p>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">thus</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">therefore</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">finally</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">furthermore</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">hence</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">moreover</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">nevertheless</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">in addition</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">firstly</span>
+                  <span class="bg-indigo-50 text-indigo-800 px-2 py-1 rounded font-medium">secondly</span>
+                </div>
+                <p class="text-xs text-slate-600 pt-1">Example: <em><strong>Furthermore</strong>, regular fast-food meals can lower your overall energy levels.</em></p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-2">
+                <p class="font-bold text-amber-800">💬 Spoken (Informal)</p>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  <span class="bg-amber-50 text-amber-800 px-2 py-1 rounded font-medium">so</span>
+                  <span class="bg-amber-50 text-amber-800 px-2 py-1 rounded font-medium">then</span>
+                  <span class="bg-amber-50 text-amber-800 px-2 py-1 rounded font-medium">anyway</span>
+                </div>
+                <p class="text-xs text-slate-600 pt-1">Example: <em>It's not very healthy, <strong>so</strong> I try not to eat it during the week.</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRACTICE EXERCISES (15 TASKS) -->
+    <section id="practice" class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-rose-50 border-b border-rose-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Phase 3: Practice Exercises (15 Tasks)</h2>
+          <p class="text-sm text-slate-600">Complete all 10 core exercises plus 5 sentence transformation challenges with instant feedback and audio cues.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-white border border-rose-200 text-sm font-bold text-rose-700">Score: <span id="score-display">0</span> / 15</span>
+          <span class="text-2xl">🎯</span>
+        </div>
+      </div>
+
+      <div id="exercises-container" class="p-6 space-y-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="completion-banner" class="hidden mx-6 mb-6 p-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-center space-y-2 pop-in">
+        <p class="text-2xl font-extrabold">🎉 Great work! You completed all 15 tasks!</p>
+        <p class="text-sm text-white/90">Final score: <span id="final-score">0</span> out of 15. Scroll up to review any rule whenever you like.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ---------- Web Audio API Feedback ----------
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      return audioCtx;
+    }
+
+    function playSound(isCorrect) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    // ---------- Progress Tracking ----------
+    const TOTAL_EXERCISES = 15;
+    const TOTAL_TABS = 6;
+    const state = {
+      exposureDone: new Set(),
+      tabsVisited: new Set(['ways']),
+      practiceDone: new Set(),
+      score: 0
+    };
+
+    function updateProgress() {
+      const expPoints = state.exposureDone.size; // max 3
+      const tabPoints = Math.min(state.tabsVisited.size, TOTAL_TABS); // max 6
+      const pracPoints = state.practiceDone.size; // max 15
+      const total = 3 + TOTAL_TABS + TOTAL_EXERCISES;
+      const pct = Math.round(((expPoints + tabPoints + pracPoints) / total) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-percent').textContent = pct + '%';
+      document.getElementById('score-display').textContent = state.score;
+
+      if (pracPoints === TOTAL_EXERCISES) {
+        document.getElementById('completion-banner').classList.remove('hidden');
+        document.getElementById('final-score').textContent = state.score;
+        document.getElementById('progress-label').textContent = 'All phases completed!';
+      }
+    }
+
+    // ---------- Section 1: Exposure Questions ----------
+    const exposureItems = [
+      {
+        q: 'In the article, which word links a clause to a reason using a noun phrase?',
+        opts: ['because of', 'although', 'firstly'],
+        ans: 0,
+        fb: '"because of" is a preposition followed by a noun phrase ("their low prices and convenience").'
+      },
+      {
+        q: 'What is the purpose of "Moreover" in the first paragraph?',
+        opts: ['To contrast ideas', 'To add another point', 'To show the result'],
+        ans: 1,
+        fb: '"Moreover" is a formal adverbial used to add extra information.'
+      },
+      {
+        q: 'Which phrase introduces an example or rephrasing in the last paragraph?',
+        opts: ['Consequently', 'In other words', 'In spite of'],
+        ans: 1,
+        fb: '"In other words" rephrases the previous idea in a clearer way.'
+      }
+    ];
+
+    const expContainer = document.getElementById('exposure-questions');
+    exposureItems.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-3';
+      card.innerHTML = `<p class="text-sm font-semibold text-slate-800">${idx + 1}. ${item.q}</p>`;
+      const btnWrap = document.createElement('div');
+      btnWrap.className = 'flex flex-col gap-2';
+      const fb = document.createElement('p');
+      fb.className = 'text-xs hidden';
+
+      item.opts.forEach((opt, oIdx) => {
+        const b = document.createElement('button');
+        b.className = 'text-left text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 transition font-medium';
+        b.textContent = opt;
+        b.onclick = () => {
+          const isOk = oIdx === item.ans;
+          playSound(isOk);
+          btnWrap.querySelectorAll('button').forEach(x => {
+            x.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+          });
+          b.classList.add(isOk ? 'bg-emerald-100' : 'bg-rose-100', isOk ? 'border-emerald-500' : 'border-rose-500', isOk ? 'text-emerald-900' : 'text-rose-900');
+          fb.textContent = (isOk ? '✅ ' : '❌ ') + item.fb;
+          fb.className = 'text-xs ' + (isOk ? 'text-emerald-700' : 'text-rose-700');
+          state.exposureDone.add(idx);
+          updateProgress();
+        };
+        btnWrap.appendChild(b);
+      });
+      card.appendChild(btnWrap);
+      card.appendChild(fb);
+      expContainer.appendChild(card);
+    });
+
+    // ---------- Section 2: Tabs & Interactive Controls ----------
+    document.querySelectorAll('.exp-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        state.tabsVisited.add(target);
+        updateProgress();
+        document.querySelectorAll('.exp-tab').forEach(b => {
+          b.className = 'exp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        });
+        btn.className = 'exp-tab px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 text-white transition';
+        document.querySelectorAll('.exp-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+      });
+    });
+
+    const adverbPositions = [
+      '<strong class="text-emerald-700">Therefore,</strong> doctors are unsure how to reverse rising obesity rates.',
+      'Doctors <strong class="text-emerald-700">therefore</strong> are unsure how to reverse rising obesity rates.',
+      'Doctors are <strong class="text-emerald-700">therefore</strong> unsure how to reverse rising obesity rates.'
+    ];
+    function setAdverbPos(i) {
+      document.getElementById('pos-preview').innerHTML = adverbPositions[i];
+      document.querySelectorAll('.pos-btn').forEach((b, idx) => {
+        b.className = idx === i
+          ? 'pos-btn text-xs px-2 py-1 rounded bg-emerald-600 text-white font-semibold'
+          : 'pos-btn text-xs px-2 py-1 rounded bg-white border border-emerald-300 text-emerald-800';
+      });
+    }
+
+    const toggleState = { 1: true, 2: true, 3: true };
+    const toggleData = {
+      1: {
+        right: ['✅ The restaurant closed early <strong>because of the power cut</strong>.', 'Correct! Prepositions like <em>because of</em> take a noun phrase or <em>-ing</em> form.'],
+        wrong: ['❌ The restaurant closed early <strong>because of there was a power cut</strong>.', 'Incorrect! Do not put a full clause (subject + verb) directly after <em>because of</em>.']
+      },
+      2: {
+        right: ['✅ He gained weight <strong>due to the fact that</strong> he ate takeout every night.', 'Correct! <em>due to / on account of / owing to + the fact that</em> allows a full clause.'],
+        wrong: ['❌ He gained weight <strong>due to he ate takeout every night</strong>.', 'Incorrect! Without <em>the fact that</em>, you must use a noun phrase or <em>-ing</em> form.']
+      },
+      3: {
+        right: ['✅ He ate the pizza <strong>in spite of</strong> not being very hungry.', 'Correct! Use an <em>-ing</em> form or noun phrase directly after <em>despite / in spite of</em>.'],
+        wrong: ['❌ He ate the pizza <strong>in spite of he was not hungry</strong>.', 'Incorrect! Use <em>although</em> or add <em>the fact that</em> before a clause.']
+      }
+    };
+    function toggleExample(num) {
+      toggleState[num] = !toggleState[num];
+      const pair = toggleState[num] ? toggleData[num].right : toggleData[num].wrong;
+      const el = document.getElementById('toggle-sentence-' + num);
+      el.innerHTML = pair[0];
+      el.className = 'text-sm sm:text-base font-medium ' + (toggleState[num] ? 'text-emerald-800' : 'text-rose-700');
+      document.getElementById('toggle-note-' + num).innerHTML = pair[1];
+    }
+
+    // ---------- Section 3: 15 Interactive Practice Exercises ----------
+    const exContainer = document.getElementById('exercises-container');
+    function recordResult(exNum, isCorrect, feedbackEl, msg) {
+      playSound(isCorrect);
+      feedbackEl.textContent = (isCorrect ? '✅ ' : '❌ ') + msg;
+      feedbackEl.className = 'text-xs sm:text-sm font-medium mt-2 p-2.5 rounded-lg ' +
+        (isCorrect ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200');
+      if (!state.practiceDone.has(exNum)) {
+        state.practiceDone.add(exNum);
+        if (isCorrect) state.score += 1;
+        updateProgress();
+      }
+    }
+
+    function createCard(num, typeLabel, promptText) {
+      const card = document.createElement('div');
+      card.className = 'p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">Exercise ${num} • ${typeLabel}</span>
+        </div>
+        <p class="text-sm sm:text-base font-semibold text-slate-900">${promptText}</p>
+      `;
+      return card;
+    }
+
+    // Exercises 1-4: Contextual Multiple Choice
+    const mcData = [
+      {
+        num: 1, type: 'Multiple Choice',
+        prompt: 'Fast food is very convenient; ______, it is often linked to obesity and high cholesterol.',
+        opts: ['however', 'because', 'despite'],
+        ans: 0,
+        ok: 'Correct! "however" is an adverbial connecting two contrasting sentences.',
+        no: 'Not quite. Notice the punctuation (semicolon + comma): "however" fits best.'
+      },
+      {
+        num: 2, type: 'Multiple Choice',
+        prompt: 'He developed tooth decay ______ drinking three cans of soda every day.',
+        opts: ['because', 'owing to', 'although'],
+        ans: 1,
+        ok: 'Correct! "owing to" is a preposition followed by an -ing form ("drinking").',
+        no: 'Try "owing to" — a preposition followed by the -ing phrase.'
+      },
+      {
+        num: 3, type: 'Multiple Choice',
+        prompt: 'Many teens skip vegetables ______ the fact that they prefer salty snacks.',
+        opts: ['in spite of', 'because', 'due to'],
+        ans: 2,
+        ok: 'Correct! "due to the fact that" introduces a reason clause.',
+        no: 'Check the meaning: it gives the reason, so "due to" is needed before "the fact that".'
+      },
+      {
+        num: 4, type: 'Multiple Choice',
+        prompt: 'In an essay (formal written English), which expression best adds a second point?',
+        opts: ['anyway', 'furthermore', 'so'],
+        ans: 1,
+        ok: 'Correct! "furthermore" is common in formal written English.',
+        no: '"anyway" and "so" are more common in spoken English; "furthermore" is formal.'
+      }
+    ];
+
+    mcData.forEach(item => {
+      const card = createCard(item.num, item.type, item.prompt);
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-wrap gap-2';
+      const fb = document.createElement('div');
+      fb.className = 'hidden';
+
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 text-sm font-medium transition';
+        b.textContent = opt;
+        b.onclick = () => {
+          const isOk = i === item.ans;
+          wrap.querySelectorAll('button').forEach(x => { x.disabled = true; x.classList.add('opacity-70'); });
+          b.classList.remove('opacity-70');
+          b.classList.add(isOk ? 'bg-emerald-100' : 'bg-rose-100', isOk ? 'border-emerald-500' : 'border-rose-500', isOk ? 'text-emerald-900' : 'text-rose-900');
+          recordResult(item.num, isOk, fb, isOk ? item.ok : item.no);
+        };
+        wrap.appendChild(b);
+      });
+      card.appendChild(wrap);
+      card.appendChild(fb);
+      exContainer.appendChild(card);
+    });
+
+    // Exercises 5-6: Fill-in-the-blank (Select Dropdown)
+    const selectData = [
+      {
+        num: 5, type: 'Contextual Fill',
+        prompt: 'Complete the sentence with the correct linker:',
+        before: 'She ordered a large milkshake ',
+        after: ' knowing she is lactose intolerant.',
+        opts: ['choose...', 'despite', 'although', 'consequently'],
+        ans: 'despite',
+        ok: 'Correct! "despite" is followed directly by an -ing form ("knowing").',
+        no: 'Before an -ing form, use the preposition "despite".'
+      },
+      {
+        num: 6, type: 'Contextual Fill',
+        prompt: 'Choose the best sequencing word for this cooking process:',
+        before: 'First, wash the lettuce. ',
+        after: ', chop the tomatoes and cucumbers.',
+        opts: ['choose...', 'Next', 'Firstly', 'Nevertheless'],
+        ans: 'Next',
+        ok: 'Correct! "Next" orders activities in a process (after "First").',
+        no: 'For steps in a process, use "Next", "After that", or "Then".'
+      }
+    ];
+
+    selectData.forEach(item => {
+      const card = createCard(item.num, item.type, item.prompt);
+      const row = document.createElement('div');
+      row.className = 'flex flex-wrap items-center gap-2 text-sm sm:text-base';
+      const sel = document.createElement('select');
+      sel.className = 'px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400';
+      item.opts.forEach(o => {
+        const op = document.createElement('option');
+        op.value = o;
+        op.textContent = o;
+        sel.appendChild(op);
+      });
+      const checkBtn = document.createElement('button');
+      checkBtn.textContent = 'Check';
+      checkBtn.className = 'px-4 py-1.5 rounded-lg bg-slate-800 text-white text-sm font-semibold hover:bg-slate-700 transition';
+      const fb = document.createElement('div');
+      fb.className = 'hidden';
+
+      checkBtn.onclick = () => {
+        if (sel.value === 'choose...') return;
+        const isOk = sel.value === item.ans;
+        sel.disabled = true;
+        checkBtn.disabled = true;
+        checkBtn.classList.add('opacity-50');
+        sel.classList.add(isOk ? 'bg-emerald-100' : 'bg-rose-100', isOk ? 'border-emerald-500' : 'border-rose-500');
+        recordResult(item.num, isOk, fb, isOk ? item.ok : item.no);
+      };
+      row.append(document.createTextNode(item.before), sel, document.createTextNode(item.after), checkBtn);
+      card.appendChild(row);
+      card.appendChild(fb);
+      exContainer.appendChild(card);
+    });
+
+    // Exercise 7: Drag & Drop / Tap-to-Categorize
+    (function () {
+      const card = createCard(7, 'Categorize (Drag or Tap)', 'Sort each linking expression into the right category.');
+      const items = [
+        { word: 'moreover', cat: 'add' },
+        { word: 'as a result', cat: 'result' },
+        { word: 'nevertheless', cat: 'contrast' }
+      ];
+      let selectedChip = null;
+      const bank = document.createElement('div');
+      bank.className = 'flex flex-wrap gap-2 min-h-[40px]';
+      const zonesWrap = document.createElement('div');
+      zonesWrap.className = 'grid sm:grid-cols-3 gap-3';
+      const cats = [
+        { id: 'add', label: '➕ Adding Info' },
+        { id: 'result', label: '➡️ Result' },
+        { id: 'contrast', label: '⚖️ Contrast' }
+      ];
+      const placed = {};
+
+      items.forEach(it => {
+        const chip = document.createElement('button');
+        chip.textContent = it.word;
+        chip.draggable = true;
+        chip.className = 'drag-chip px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-sm font-semibold cursor-grab';
+        chip.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', it.word);
+        });
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('selected'));
+          selectedChip = it.word;
+          chip.classList.add('selected');
+        });
+        chip.id = 'chip-' + it.word.replace(/\s+/g, '-');
+        bank.appendChild(chip);
+      });
+
+      cats.forEach(c => {
+        const z = document.createElement('div');
+        z.className = 'drop-zone p-3 rounded-xl border-2 border-dashed border-slate-300 bg-white min-h-[76px] flex flex-col gap-2 cursor-pointer transition';
+        z.innerHTML = `<span class="text-xs font-bold text-slate-600">${c.label}</span><div class="zone-items flex flex-wrap gap-1"></div>`;
+        const putWord = (word) => {
+          const chipEl = document.getElementById('chip-' + word.replace(/\s+/g, '-'));
+          if (!chipEl) return;
+          chipEl.classList.remove('selected');
+          z.querySelector('.zone-items').appendChild(chipEl);
+          placed[word] = c.id;
+          selectedChip = null;
+        };
+        z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('drag-over'); });
+        z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
+        z.addEventListener('drop', e => {
+          e.preventDefault();
+          z.classList.remove('drag-over');
+          const word = e.dataTransfer.getData('text/plain');
+          putWord(word);
+        });
+        z.addEventListener('click', () => {
+          if (selectedChip) putWord(selectedChip);
+        });
+        zonesWrap.appendChild(z);
+      });
+
+      const checkBtn = document.createElement('button');
+      checkBtn.textContent = 'Check Sorting';
+      checkBtn.className = 'px-4 py-1.5 rounded-lg bg-slate-800 text-white text-sm font-semibold hover:bg-slate-700 transition';
+      const fb = document.createElement('div');
+      fb.className = 'hidden';
+
+      checkBtn.onclick = () => {
+        if (Object.keys(placed).length < items.length) {
+          fb.textContent = 'Please place all 3 words into a category first.';
+          fb.className = 'text-xs text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200';
+          return;
+        }
+        const allOk = items.every(it => placed[it.word] === it.cat);
+        checkBtn.disabled = true;
+        checkBtn.classList.add('opacity-50');
+        recordResult(7, allOk, fb, allOk
+          ? 'Correct! moreover = Adding, as a result = Result, nevertheless = Contrast.'
+          : 'Almost! Correct match: moreover (Adding), as a result (Result), nevertheless (Contrast).');
+      };
+
+      card.append(bank, zonesWrap, checkBtn, fb);
+      exContainer.appendChild(card);
+    })();
+
+    // Exercise 8: Unscramble Sentence
+    (function () {
+      const card = createCard(8, 'Unscramble', 'Tap the words in the correct order to form a sentence.');
+      const target = 'Although burgers are tasty, they contain too much salt.';
+      const words = ['they', 'burgers', 'salt.', 'Although', 'contain', 'tasty,', 'are', 'too', 'much'];
+      const output = document.createElement('div');
+      output.className = 'min-h-[44px] p-2.5 rounded-lg bg-white border border-slate-300 flex flex-wrap gap-1.5 items-center text-sm font-medium';
+      const bank = document.createElement('div');
+      bank.className = 'flex flex-wrap gap-1.5';
+      const chosen = [];
+
+      const render = () => {
+        output.innerHTML = chosen.length ? '' : '<span class="text-slate-400 text-xs">Tap words below to build your sentence...</span>';
+        chosen.forEach((w, idx) => {
+          const b = document.createElement('button');
+          b.className = 'px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-semibold';
+          b.textContent = w;
+          b.onclick = () => { chosen.splice(idx, 1); render(); };
+          output.appendChild(b);
+        });
+      };
+
+      words.forEach(w => {
+        const b = document.createElement('button');
+        b.className = 'px-2.5 py-1 rounded bg-white border border-slate-300 hover:bg-amber-50 text-xs font-semibold';
+        b.textContent = w;
+        b.onclick = () => { chosen.push(w); render(); };
+        bank.appendChild(b);
+      });
+
+      const checkBtn = document.createElement('button');
+      checkBtn.textContent = 'Check Order';
+      checkBtn.className = 'px-4 py-1.5 rounded-lg bg-slate-800 text-white text-sm font-semibold hover:bg-slate-700 transition';
+      const fb = document.createElement('div');
+      fb.className = 'hidden';
+
+      checkBtn.onclick = () => {
+        const built = chosen.join(' ');
+        const isOk = built === target;
+        checkBtn.disabled = true;
+        checkBtn.classList.add('opacity-50');
+        recordResult(8, isOk, fb, isOk
+          ? 'Correct! Perfect placement of "Although" with the comma between clauses.'
+          : 'Target sentence: "' + target + '"');
+      };
+
+      render();
+      card.append(output, bank, checkBtn, fb);
+      exContainer.appendChild(card);
+    })();
+
+    // Exercises 9-10: Sentence Writing / Short Text Input
+    const writeData = [
+      {
+        num: 9, type: 'Complete the Sentence',
+        prompt: 'Rewrite the linker using one word: "He felt sick ______ he ate three cheeseburgers." (gives a reason)',
+        accept: ['because', 'since', 'as'],
+        ok: 'Correct! "because" introduces the reason clause.',
+        no: 'Best answer: "because" (a conjunction introducing the reason).'
+      },
+      {
+        num: 10, type: 'Complete the Sentence',
+        prompt: 'Fill in the missing word in this phrase: "The clinic is busy on account ______ poor eating habits."',
+        accept: ['of'],
+        ok: 'Correct! The full preposition is "on account of".',
+        no: 'The missing word is "of" ("on account of").'
+      }
+    ];
+
+    writeData.forEach(item => {
+      const card = createCard(item.num, item.type, item.prompt);
+      const row = document.createElement('div');
+      row.className = 'flex flex-wrap gap-2';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.placeholder = 'Type your answer...';
+      inp.className = 'flex-1 min-w-[180px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400';
+      const checkBtn = document.createElement('button');
+      checkBtn.textContent = 'Check';
+      checkBtn.className = 'px-4 py-2 rounded-lg bg-slate-800 text-white text-sm font-semibold hover:bg-slate-700 transition';
+      const fb = document.createElement('div');
+      fb.className = 'hidden';
+
+      checkBtn.onclick = () => {
+        const val = inp.value.trim().toLowerCase();
+        if (!val) return;
+        const isOk = item.accept.includes(val);
+        inp.disabled = true;
+        checkBtn.disabled = true;
+        checkBtn.classList.add('opacity-50');
+        inp.classList.add(isOk ? 'bg-emerald-100' : 'bg-rose-100', isOk ? 'border-emerald-500' : 'border-rose-500');
+        recordResult(item.num, isOk, fb, isOk ? item.ok : item.no);
+      };
+
+      row.append(inp, checkBtn);
+      card.append(row, fb);
+      exContainer.appendChild(card);
+    });
+
+    // Divider before Sentence Transformation Section
+    const transformHeader = document.createElement('div');
+    transformHeader.className = 'pt-4 border-t border-slate-200';
+    transformHeader.innerHTML = `
+      <h3 class="text-lg font-bold text-slate-900">Sentence Transformation (Exercises 11–15)</h3>
+      <p class="text-sm text-slate-600">Rewrite each sentence using the word in brackets. Pay attention to punctuation and whether the linker needs a clause, a noun phrase, or an <em>-ing</em> form.</p>
+    `;
+    exContainer.appendChild(transformHeader);
+
+    // Exercises 11-15: Sentence Transformations
+    const normalize = str => str.toLowerCase().replace(/[.;,!?]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    const transformData = [
+      {
+        num: 11,
+        original: 'Fast food is cheap, but it often causes health problems.',
+        keyword: 'HOWEVER',
+        prompt: 'Rewrite using the adverbial "however":',
+        acceptIncludes: ['however'],
+        sample: 'Fast food is cheap. However, it often causes health problems.',
+        checkFn: (val) => {
+          const n = normalize(val);
+          return n.includes('however') && n.includes('cheap') && (n.includes('health problems') || n.includes('causes'));
+        }
+      },
+      {
+        num: 12,
+        original: 'He gained weight because he ate fried food every night.',
+        keyword: 'THEREFORE',
+        prompt: 'Rewrite using the adverbial "therefore":',
+        sample: 'He ate fried food every night. Therefore, he gained weight.',
+        checkFn: (val) => {
+          const n = normalize(val);
+          return n.includes('therefore') && n.includes('fried food') && n.includes('gained weight');
+        }
+      },
+      {
+        num: 13,
+        original: 'Although she knows soda is bad for her teeth, she drinks it daily.',
+        keyword: 'DESPITE',
+        prompt: 'Rewrite using the preposition "despite" (use -ing or "the fact that"):',
+        sample: 'Despite knowing soda is bad for her teeth, she drinks it daily.',
+        checkFn: (val) => {
+          const n = normalize(val);
+          return n.includes('despite') && (n.includes('knowing') || n.includes('the fact that')) && n.includes('drinks it daily');
+        }
+      },
+      {
+        num: 14,
+        original: 'The clinic was overcrowded because there was a rise in fast-food-related illnesses.',
+        keyword: 'DUE TO',
+        prompt: 'Rewrite using the preposition "due to":',
+        sample: 'The clinic was overcrowded due to a rise in fast-food-related illnesses.',
+        checkFn: (val) => {
+          const n = normalize(val);
+          return n.includes('due to') && (n.includes('a rise') || n.includes('the fact that')) && n.includes('overcrowded');
+        }
+      },
+      {
+        num: 15,
+        original: 'Burgers are high in saturated fat, and they contain a lot of salt.',
+        keyword: 'MOREOVER',
+        prompt: 'Rewrite using the formal adverbial "moreover":',
+        sample: 'Burgers are high in saturated fat. Moreover, they contain a lot of salt.',
+        checkFn: (val) => {
+          const n = normalize(val);
+          return n.includes('moreover') && n.includes('saturated fat') && n.includes('salt');
+        }
+      }
+    ];
+
+    transformData.forEach(item => {
+      const card = createCard(item.num, 'Sentence Transformation • ' + item.keyword, item.prompt);
+      const origBox = document.createElement('p');
+      origBox.className = 'text-sm text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2 italic';
+      origBox.textContent = '"' + item.original + '"';
+
+      const row = document.createElement('div');
+      row.className = 'flex flex-col sm:flex-row gap-2';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.placeholder = 'Write your transformed sentence here...';
+      inp.className = 'flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400';
+      const checkBtn = document.createElement('button');
+      checkBtn.textContent = 'Check';
+      checkBtn.className = 'px-4 py-2 rounded-lg bg-slate-800 text-white text-sm font-semibold hover:bg-slate-700 transition shrink-0';
+      const fb = document.createElement('div');
+      fb.className = 'hidden';
+
+      checkBtn.onclick = () => {
+        const val = inp.value.trim();
+        if (!val) return;
+        const isOk = item.checkFn(val);
+        inp.disabled = true;
+        checkBtn.disabled = true;
+        checkBtn.classList.add('opacity-50');
+        inp.classList.add(isOk ? 'bg-emerald-100' : 'bg-rose-100', isOk ? 'border-emerald-500' : 'border-rose-500');
+        recordResult(item.num, isOk, fb, isOk
+          ? 'Correct! Model answer: "' + item.sample + '"'
+          : 'Not quite. Model answer: "' + item.sample + '"');
+      };
+
+      row.append(inp, checkBtn);
+      card.append(origBox, row, fb);
+      exContainer.appendChild(card);
+    });
+  </script>
+</body>
+</html>
